@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AETHER // Infrastructure Console</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    /* Matte Obsidian Glass Palette */
+    [data-glass="dark"] {
+      --bg-canvas: #000000;
+      --bg-backdrop:
+        radial-gradient(ellipse 65% 40% at 50% -5%, rgba(255, 255, 255, 0.045), transparent 60%),
+        radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.035), transparent 45%),
+        #000000;
+      --bar-bg: rgba(8, 8, 10, 0.85);
+      --strip-bg: rgba(8, 8, 10, 0.70);
+      --card-bg: rgba(8, 8, 10, 0.70);
+      --card-hover: rgba(16, 16, 20, 0.78);
+      --rail-bg: rgba(8, 8, 10, 0.82);
+      --icon-bg: rgba(255, 255, 255, 0.03);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-card: rgba(255, 255, 255, 0.10);
+      --border-hover: rgba(255, 255, 255, 0.25);
+      --border-footer: rgba(255, 255, 255, 0.07);
+      --bracket: rgba(255, 255, 255, 0.20);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.90);
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --text-faint: #52525B;
+      --emerald: #22C55E;
+      --emerald-text: #4ADE80;
+      --cyan: #38BDF8;
+      --gold: #F59E0B;
+      --crimson: #EF4444;
+      --grid: rgba(255, 255, 255, 0.03);
+      --seg-bg: rgba(255, 255, 255, 0.04);
+      --seg-active: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Matching White Transparent Glass Counterpart (Inverted Zinc Scale) */
+    [data-glass="light"] {
+      --bg-canvas: #F4F4F5;
+      --bg-backdrop:
+        radial-gradient(ellipse 65% 40% at 50% -5%, rgba(255, 255, 255, 0.95), transparent 60%),
+        radial-gradient(circle at 18% 22%, rgba(239, 68, 68, 0.04), transparent 45%),
+        linear-gradient(180deg, #F8FAFC 0%, #EEF0F4 100%);
+      --bar-bg: rgba(255, 255, 255, 0.78);
+      --strip-bg: rgba(255, 255, 255, 0.72);
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --card-hover: rgba(255, 255, 255, 0.92);
+      --rail-bg: rgba(255, 255, 255, 0.78);
+      --icon-bg: rgba(9, 9, 11, 0.035);
+      --border-subtle: rgba(9, 9, 11, 0.09);
+      --border-card: rgba(9, 9, 11, 0.10);
+      --border-hover: rgba(9, 9, 11, 0.25);
+      --border-footer: rgba(9, 9, 11, 0.08);
+      --bracket: rgba(9, 9, 11, 0.20);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow: 0 18px 42px -22px rgba(9, 9, 11, 0.18);
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --text-faint: #A1A1AA;
+      --emerald: #16A34A;
+      --emerald-text: #15803D;
+      --cyan: #0284C7;
+      --gold: #D97706;
+      --crimson: #DC2626;
+      --grid: rgba(9, 9, 11, 0.035);
+      --seg-bg: rgba(9, 9, 11, 0.045);
+      --seg-active: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .canvas {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 4 Selectable Atmospheric Backdrops (Configured in Settings -> Themes) */
+    #backdrop-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: background 240ms ease, opacity 240ms ease;
+    }
+
+    /* 1. Matte — Pure matte obsidian / alabaster + whisper zenith bloom */
+    [data-glass="dark"][data-bg="matte"] #backdrop-layer {
+      background: radial-gradient(ellipse 75% 42% at 50% -12%, rgba(255, 255, 255, 0.06), transparent 68%), #040406;
+    }
+    [data-glass="light"][data-bg="matte"] #backdrop-layer {
+      background: radial-gradient(ellipse 75% 42% at 50% -12%, rgba(255, 255, 255, 1), transparent 68%), #EFF1F5;
+    }
+
+    /* 2. Dots — Precision calibration dot matrix + subtle crimson horizon */
+    [data-glass="dark"][data-bg="dots"] #backdrop-layer {
+      background-color: #040406;
+      background-image:
+        radial-gradient(ellipse 65% 40% at 85% 95%, rgba(239, 68, 68, 0.10), transparent 62%),
+        radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 26px 26px;
+    }
+    [data-glass="light"][data-bg="dots"] #backdrop-layer {
+      background-color: #F2F4F8;
+      background-image:
+        radial-gradient(ellipse 65% 40% at 85% 95%, rgba(220, 38, 38, 0.07), transparent 62%),
+        radial-gradient(rgba(9, 9, 11, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 26px 26px;
+    }
+
+    /* 3. Horizon — Deep cosmos horizon + warm amber & cool edge light */
+    [data-glass="dark"][data-bg="horizon"] #backdrop-layer {
+      background:
+        radial-gradient(ellipse 55% 40% at 15% 12%, rgba(245, 158, 11, 0.11), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 85% 85%, rgba(56, 189, 248, 0.09), transparent 62%),
+        radial-gradient(ellipse 65% 35% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 60%),
+        #040507;
+    }
+    [data-glass="light"][data-bg="horizon"] #backdrop-layer {
+      background:
+        radial-gradient(ellipse 55% 40% at 15% 12%, rgba(217, 119, 6, 0.08), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 85% 85%, rgba(2, 132, 199, 0.10), transparent 62%),
+        linear-gradient(180deg, #F8FAFC 0%, #EAEEF5 100%);
+    }
+
+    /* 4. Topology + Horizon (Default) */
+    #topo-svg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    [data-bg="topology-horizon"] #topo-svg { display: block; }
+    [data-glass="dark"][data-bg="topology-horizon"] #backdrop-layer {
+      background:
+        radial-gradient(ellipse 55% 40% at 15% 10%, rgba(239, 68, 68, 0.11), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 85% 85%, rgba(56, 189, 248, 0.09), transparent 62%),
+        radial-gradient(ellipse 65% 35% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 60%),
+        #040507;
+    }
+    [data-glass="light"][data-bg="topology-horizon"] #backdrop-layer {
+      background:
+        radial-gradient(ellipse 55% 40% at 15% 10%, rgba(220, 38, 38, 0.08), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 85% 85%, rgba(2, 132, 199, 0.10), transparent 62%),
+        linear-gradient(180deg, #F8FAFC 0%, #EAEEF5 100%);
+    }
+
+    .console-topbar {
+      background: var(--bar-bg);
+      backdrop-filter: blur(20px) saturate(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(120%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .console-strip {
+      background: var(--strip-bg);
+      backdrop-filter: blur(20px) saturate(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(120%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--specular);
+    }
+
+    /* Band Divider with Subtle Luminous Center Emphasis */
+    .band-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 2px 0;
+    }
+    .band-divider::before,
+    .band-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+    }
+    [data-glass="dark"] .band-divider::before {
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 70%, rgba(239, 68, 68, 0.38) 100%);
+    }
+    [data-glass="dark"] .band-divider::after {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.38) 0%, rgba(255, 255, 255, 0.14) 30%, transparent 100%);
+    }
+    [data-glass="light"] .band-divider::before {
+      background: linear-gradient(90deg, transparent 0%, rgba(9, 9, 11, 0.14) 70%, rgba(220, 38, 38, 0.35) 100%);
+    }
+    [data-glass="light"] .band-divider::after {
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.35) 0%, rgba(9, 9, 11, 0.14) 30%, transparent 100%);
+    }
+    .band-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* 3D Perspective Stage for the 6 Workspace Bookmarks */
+    .bookmarks-stage {
+      perspective: 1200px;
+    }
+
+    /* Machined 3D Optical Glass HudModuleFrame */
+    .hud-module {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      border: 1px solid var(--border-card);
+      border-bottom-color: rgba(0, 0, 0, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.11),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+        0 20px 44px -18px rgba(0, 0, 0, 0.92),
+        0 6px 14px -6px rgba(0, 0, 0, 0.65);
+      border-radius: 1rem;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 180ms ease,
+                  border-color 180ms ease,
+                  box-shadow 220ms ease;
+      overflow: hidden;
+    }
+
+    [data-glass="light"] .hud-module {
+      border-bottom-color: rgba(9, 9, 11, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -2px 0 rgba(9, 9, 11, 0.08),
+        0 20px 38px -18px rgba(9, 9, 11, 0.22),
+        0 4px 10px -4px rgba(9, 9, 11, 0.08);
+    }
+
+    /* Cursor-tracking subtle optical sheen across 3D glass face */
+    .hud-module::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms ease;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.09), transparent 65%);
+    }
+    [data-glass="light"] .hud-module::after {
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.65), transparent 65%);
+    }
+    .hud-module:hover::after {
+      opacity: 1;
+    }
+
+    .hud-module:hover {
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.55),
+        0 28px 58px -16px rgba(0, 0, 0, 0.95),
+        0 0 0 1px rgba(255, 255, 255, 0.10);
+    }
+
+    [data-glass="light"] .hud-module:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -2px 0 rgba(9, 9, 11, 0.10),
+        0 26px 46px -16px rgba(9, 9, 11, 0.26);
+    }
+
+    .hud-lift {
+      transform: translateZ(18px);
+    }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+    }
+    .kpi-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+    .kpi-clock {
+      border-top: 1px solid rgba(52, 211, 153, 0.42);
+    }
+
+    .activity-body tr + tr {
+      border-top: 1px solid rgba(255, 255, 255, 0.045);
+    }
+    [data-glass="light"] .activity-body tr + tr {
+      border-top: 1px solid rgba(9, 9, 11, 0.055);
+    }
+
+    /* Matte Obsidian / White Glass Slim Scrollbar */
+    .activity-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .activity-scroll::-webkit-scrollbar-track { background: transparent; }
+    .activity-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 9999px; }
+    .activity-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.26); }
+    [data-glass="light"] .activity-scroll::-webkit-scrollbar-thumb { background: rgba(9, 9, 11, 0.16); }
+
+    .console-popover {
+      background: var(--bar-bg);
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--specular), 0 24px 60px -12px rgba(0, 0, 0, 0.85);
+    }
+    [data-glass="light"] .console-popover {
+      box-shadow: var(--specular), 0 24px 48px -14px rgba(9, 9, 11, 0.22);
+    }
+    .popover-tile {
+      border: 1px solid var(--border-subtle);
+      background: var(--seg-bg);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .popover-tile:hover {
+      background: var(--seg-active);
+      border-color: var(--border-hover);
+    }
+
+    .console-footer {
+      background: var(--bar-bg);
+      backdrop-filter: blur(20px) saturate(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(120%);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .hud-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--icon-bg);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .hud-module:hover .hud-icon {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    .hud-module:hover .hud-arrow {
+      color: var(--text-primary);
+      transform: translateX(2px);
+    }
+
+    .hud-arrow {
+      color: var(--text-muted);
+      transition: color 160ms ease, transform 160ms ease;
+    }
+
+    /* TacticalCornerBrackets (inset-2, never collides with p-6 content) */
+    .brk { position: absolute; width: 9px; height: 9px; pointer-events: none; }
+    .brk-tl { top: 8px; left: 8px; border-top: 1px solid var(--bracket); border-left: 1px solid var(--bracket); }
+    .brk-tr { top: 8px; right: 8px; border-top: 1px solid var(--bracket); border-right: 1px solid var(--bracket); }
+    .brk-bl { bottom: 8px; left: 8px; border-bottom: 1px solid var(--bracket); border-left: 1px solid var(--bracket); }
+    .brk-br { bottom: 8px; right: 8px; border-bottom: 1px solid var(--bracket); border-right: 1px solid var(--bracket); }
+
+    .inline-lnk {
+      color: var(--text-secondary);
+      transition: color 140ms ease;
+    }
+    .inline-lnk:hover { color: var(--text-primary); }
+
+    .rail {
+      background: var(--rail-bg);
+      backdrop-filter: blur(20px) saturate(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(120%);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .mono-data {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="topology-horizon" class="canvas flex flex-col lg:h-screen lg:overflow-hidden">
+    <div id="backdrop-layer" aria-hidden="true"></div>
+    <svg id="topo-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1">
+        <path d="M -80 620 Q 360 320 740 460 T 1520 260"/>
+        <path d="M -60 240 Q 420 520 820 340 T 1500 640"/>
+        <path d="M 180 -40 Q 520 420 960 520 T 1360 940"/>
+        <circle cx="360" cy="430" r="140"/>
+        <circle cx="1060" cy="390" r="210"/>
+      </g>
+      <g fill="currentColor" fill-opacity="0.14">
+        <circle cx="360" cy="430" r="3"/><circle cx="740" cy="460" r="3"/>
+        <circle cx="1060" cy="390" r="3"/><circle cx="820" cy="340" r="2.5"/>
+        <circle cx="520" cy="420" r="2.5"/><circle cx="1180" cy="540" r="2.5"/>
+      </g>
+    </svg>
+
+    <!-- Single-Row Top Scope Bar -->
+    <header class="console-topbar sticky top-0 z-30 h-11 px-4 lg:px-6 flex items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="showLanding()" class="flex items-center gap-2 whitespace-nowrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--text-primary);">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <circle cx="12" cy="11" r="2.2" fill="var(--crimson)" stroke="none"/>
+          </svg>
+          <span class="font-semibold tracking-[0.04em]">AETHER</span>
+        </button>
+
+        <div class="relative">
+          <button id="console-trigger" onclick="toggleConsoleMenu(event)"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors"
+                  style="border: 1px solid var(--border-subtle); background: var(--seg-bg); color: var(--text-primary);">
+            <span>⊞</span>
+            <span id="console-label">Platform Console</span>
+            <span style="color: var(--text-muted);">&#x25BE;</span>
+          </button>
+
+          <!-- Platform Console Dropdown Popover -->
+          <div id="console-menu" class="console-popover hidden absolute left-0 mt-2 w-[380px] max-w-[92vw] rounded-2xl p-3.5 z-50 space-y-3">
+            <!-- Top Full-Width Home Button -->
+            <button onclick="showLanding(); closeConsoleMenu();" class="popover-tile w-full rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-medium">
+              <span class="inline-flex items-center gap-2.5" style="color: var(--cyan);">
+                <span>⊞</span>
+                <span>All Topics (Platform Console)</span>
+              </span>
+              <span class="mono-data" style="color: var(--text-muted);">/</span>
+            </button>
+
+            <!-- 2×3 Topic Grid -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="openSilo('inventory'); closeConsoleMenu();" class="popover-tile rounded-xl px-3 py-2.5 flex items-center gap-2.5 text-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--cyan);"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/></svg>
+                <span class="truncate font-medium">Inventory</span>
+              </button>
+              <button onclick="openSilo('dns'); closeConsoleMenu();" class="popover-tile rounded-xl px-3 py-2.5 flex items-center gap-2.5 text-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--cyan);"><circle cx="12" cy="12" r="9"/><line x1="3.6" y1="9" x2="20.4" y2="9"/><line x1="3.6" y1="15" x2="20.4" y2="15"/></svg>
+                <span class="truncate font-medium">DNS &amp; Adblock</span>
+              </button>
+              <button onclick="openSilo('network'); closeConsoleMenu();" class="popover-tile rounded-xl px-3 py-2.5 flex items-center gap-2.5 text-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--cyan);"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                <span class="truncate font-medium">DHCP &amp; Time</span>
+              </button>
+              <button onclick="openSilo('identity'); closeConsoleMenu();" class="popover-tile rounded-xl px-3 py-2.5 flex items-center gap-2.5 text-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--cyan);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span class="truncate font-medium">Identity</span>
+              </button>
+              <button onclick="openSilo('messaging'); closeConsoleMenu();" class="popover-tile rounded-xl px-3 py-2.5 flex items-center gap-2.5 text-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--cyan);"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m21.5 7-9.5 6.5L2.5 7"/></svg>
+                <span class="truncate font-medium">Messaging</span>
+              </button>
+              <button onclick="openSilo('incidents'); closeConsoleMenu();" class="popover-tile rounded-xl px-3 py-2.5 flex items-center gap-2.5 text-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--cyan);"><path d="M9 11l3 3L21 5"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="truncate font-medium">Incidents</span>
+              </button>
+            </div>
+
+            <!-- Bottom Utility Links -->
+            <div class="pt-2.5 grid grid-cols-2 gap-2 text-xs" style="border-top: 1px solid var(--border-footer);">
+              <button onclick="openSilo('incidents', 'Timeline'); closeConsoleMenu();" class="inline-lnk px-2 py-1 flex items-center gap-2 text-left">
+                <span style="color: var(--text-muted);">&#x223F;</span>
+                <span>Audit &amp; Activity</span>
+              </button>
+              <button onclick="openGodsEye(); closeConsoleMenu();" class="inline-lnk px-2 py-1 flex items-center gap-2 text-left" style="color: var(--cyan);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.5" y1="7.5" x2="10.8" y2="15.3"/><line x1="15.5" y1="7.5" x2="13.2" y2="15.3"/><line x1="9" y1="6" x2="15" y2="6"/></svg>
+                <span>Topology</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 whitespace-nowrap" style="color: var(--text-secondary);">
+        <div class="relative hidden lg:block">
+          <button id="site-trigger" onclick="toggleSiteMenu(event)" class="inline-flex items-center gap-1 inline-lnk">
+            <span>Site:</span>
+            <strong id="active-site-label" style="color: var(--text-primary);">primary-site</strong>
+            <span style="color: var(--text-muted);">&#x25BE;</span>
+          </button>
+          <div id="site-menu" class="console-popover hidden absolute right-0 mt-2 w-44 rounded-xl p-1.5 z-50 text-xs">
+            <button data-site="All Sites" onclick="selectSite('All Sites')" class="site-opt block w-full text-left px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">All Sites</button>
+            <button data-site="primary-site" onclick="selectSite('primary-site')" class="site-opt block w-full text-left px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors font-semibold" style="color: var(--cyan);">primary-site</button>
+            <button data-site="edge-site-1" onclick="selectSite('edge-site-1')" class="site-opt block w-full text-left px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">edge-site-1</button>
+          </div>
+        </div>
+        <button onclick="openSilo('admin', 'Edge HA Cluster')" class="hidden md:inline inline-lnk">Downloads</button>
+        <button onclick="openSilo('admin', 'Webhooks')" class="hidden md:inline mono-data inline-lnk">&lt;/&gt; API</button>
+        <button onclick="openSilo('admin', 'Themes')" class="inline-flex items-center gap-1 font-medium" style="color: var(--cyan);">
+          <span>Settings</span>
+        </button>
+
+        <span class="hidden sm:inline" style="color: var(--text-primary);">Platform Admin</span>
+      </div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- LANDING PAGE — BALANCED 3-BAND LAYOUT (FIT TO FRAME + FOOTER)    -->
+    <!-- ================================================================ -->
+    <main id="landing" class="relative z-10 flex-1 min-h-0 w-full p-4 lg:px-6 lg:py-4 flex flex-col gap-3.5">
+
+      <!-- BAND 1 (TOP): 5-Card Executive Telemetry Header (Assets · Agents · Live Time · Tickets · Incidents) -->
+      <section class="shrink-0 grid grid-cols-2 md:grid-cols-5 gap-4" aria-label="System overview">
+        <!-- 1. Assets -->
+        <button onclick="openSilo('inventory', 'Assets')" class="console-strip kpi-card rounded-xl px-5 py-4 text-left flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between text-xs" style="color: var(--text-muted);">
+            <span class="uppercase tracking-wider mono-data">Assets</span>
+            <span class="h-1.5 w-1.5 rounded-full" style="background: var(--gold);"></span>
+          </div>
+          <div class="text-2xl font-semibold tracking-tight mono-data">48</div>
+          <div class="text-xs mono-data truncate" style="color: var(--text-secondary);">46 in sync &middot; 2 drifting</div>
+        </button>
+
+        <!-- 2. Agents & Edge -->
+        <button onclick="openSilo('admin', 'Edge HA Cluster')" class="console-strip kpi-card rounded-xl px-5 py-4 text-left flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between text-xs" style="color: var(--text-muted);">
+            <span class="uppercase tracking-wider mono-data">Agents</span>
+            <span class="h-1.5 w-1.5 rounded-full" style="background: var(--emerald);"></span>
+          </div>
+          <div class="text-2xl font-semibold tracking-tight mono-data">12<span class="text-sm font-normal" style="color: var(--text-muted);">/12</span></div>
+          <div class="text-xs mono-data truncate" style="color: var(--text-secondary);">2/2 HA &middot; HEALTHY</div>
+        </button>
+
+        <!-- 3. Time (Centered Live NTPv4 / NTS Clock) -->
+        <button onclick="openSilo('network', 'NTP')" class="console-strip kpi-card kpi-clock rounded-xl px-5 py-4 text-left md:text-center flex flex-col justify-between gap-2 col-span-2 md:col-span-1">
+          <div class="flex items-center justify-between md:justify-center gap-2 text-xs" style="color: var(--text-muted);">
+            <span class="h-1.5 w-1.5 rounded-full" style="background: var(--emerald);"></span>
+            <span class="uppercase tracking-wider mono-data">Stratum 2 &middot; Locked</span>
+          </div>
+          <div id="live-ntp-clock" class="text-2xl font-semibold tracking-tight mono-data">--:--:--</div>
+          <div class="text-xs mono-data truncate" style="color: var(--emerald-text);">&plusmn;0.42ms &middot; NTS-KE :4460</div>
+        </button>
+
+        <!-- 4. Tickets -->
+        <button onclick="openSilo('incidents', 'Tickets')" class="console-strip kpi-card rounded-xl px-5 py-4 text-left flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between text-xs" style="color: var(--text-muted);">
+            <span class="uppercase tracking-wider mono-data">Tickets</span>
+            <span class="h-1.5 w-1.5 rounded-full" style="background: var(--cyan);"></span>
+          </div>
+          <div class="text-2xl font-semibold tracking-tight mono-data">2</div>
+          <div class="text-xs mono-data truncate" style="color: var(--text-secondary);">1 maint &middot; 1 drift case</div>
+        </button>
+
+        <!-- 5. Incidents -->
+        <button onclick="openSilo('incidents', 'Timeline')" class="console-strip kpi-card rounded-xl px-5 py-4 text-left flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between text-xs" style="color: var(--text-muted);">
+            <span class="uppercase tracking-wider mono-data">Incidents</span>
+            <span class="h-1.5 w-1.5 rounded-full" style="background: var(--emerald);"></span>
+          </div>
+          <div class="text-2xl font-semibold tracking-tight mono-data">0</div>
+          <div class="text-xs mono-data truncate" style="color: var(--text-secondary);">3 mail held &middot; #88412</div>
+        </button>
+      </section>
+
+      <!-- Luminous Divider 1 -->
+      <div class="band-divider" aria-hidden="true">
+        <span class="band-label">Topics</span>
+      </div>
+
+      <!-- BAND 2 (MIDDLE): 3×2 Grid of 3D Optical Glass Workspace Bookmarks -->
+      <div class="bookmarks-stage shrink-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- 1. INVENTORY -->
+        <div onclick="openSilo('inventory')" class="hud-module cursor-pointer p-6 h-[248px] flex flex-col justify-between">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="flex items-center justify-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/>
+                <line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+              </svg>
+            </div>
+            <span class="hud-arrow text-sm">↗</span>
+          </div>
+
+          <div class="my-auto py-2 min-w-0">
+            <h2 class="text-[20px] font-semibold tracking-tight leading-snug">Inventory</h2>
+            <p class="mt-1 text-xs leading-relaxed truncate" style="color: var(--text-secondary);">Assets, racks, IPAM prefixes, VLANs, and live wire drift.</p>
+            <div class="mt-2.5 flex items-center gap-2 mono-data text-xs" style="color: var(--text-secondary);">
+              <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background: var(--gold);"></span>
+              <span class="truncate">48 assets &middot; 46 in sync &middot; 2 drifting</span>
+            </div>
+          </div>
+
+          <div class="pt-3.5 flex items-center justify-between gap-3 text-xs" style="border-top: 1px solid var(--border-footer);">
+            <div class="flex items-center gap-2 truncate">
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('inventory', 'Assets')">Assets</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('inventory', 'Racks')">Racks</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('inventory', 'IPAM')">IPAM</span>
+            </div>
+            <span class="font-medium shrink-0" style="color: var(--text-primary);">Open →</span>
+          </div>
+        </div>
+
+        <!-- 2. DNS & ADBLOCK -->
+        <div onclick="openSilo('dns')" class="hud-module cursor-pointer p-6 h-[248px] flex flex-col justify-between">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="flex items-center justify-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9"/><line x1="3.6" y1="9" x2="20.4" y2="9"/><line x1="3.6" y1="15" x2="20.4" y2="15"/>
+                <path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/>
+              </svg>
+            </div>
+            <span class="hud-arrow text-sm">↗</span>
+          </div>
+
+          <div class="my-auto py-2 min-w-0">
+            <h2 class="text-[20px] font-semibold tracking-tight leading-snug">DNS &amp; Adblock</h2>
+            <p class="mt-1 text-xs leading-relaxed truncate" style="color: var(--text-secondary);">Recursive DNSSEC zones, DoT/DoH/DoQ, and filter lists.</p>
+            <div class="mt-2.5 flex items-center gap-2 mono-data text-xs" style="color: var(--text-secondary);">
+              <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background: var(--emerald);"></span>
+              <span class="truncate">142.8k/24h &middot; 28.4% blocked &middot; 6 zones</span>
+            </div>
+          </div>
+
+          <div class="pt-3.5 flex items-center justify-between gap-3 text-xs" style="border-top: 1px solid var(--border-footer);">
+            <div class="flex items-center gap-2 truncate">
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('dns', 'Zones')">Zones</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('dns', 'Queries')">Queries</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('dns', 'dig')">dig</span>
+            </div>
+            <span class="font-medium shrink-0" style="color: var(--text-primary);">Open →</span>
+          </div>
+        </div>
+
+        <!-- 3. DHCP & TIME -->
+        <div onclick="openSilo('network')" class="hud-module cursor-pointer p-6 h-[248px] flex flex-col justify-between">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="flex items-center justify-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+            </div>
+            <span class="hud-arrow text-sm">↗</span>
+          </div>
+
+          <div class="my-auto py-2 min-w-0">
+            <h2 class="text-[20px] font-semibold tracking-tight leading-snug">DHCP &amp; Time</h2>
+            <p class="mt-1 text-xs leading-relaxed truncate" style="color: var(--text-secondary);">Subnet scopes, static leases, and Stratum-2 NTP / NTS.</p>
+            <div class="mt-2.5 flex items-center gap-2 mono-data text-xs" style="color: var(--text-secondary);">
+              <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background: var(--emerald);"></span>
+              <span class="truncate">64 leases &middot; S2 locked &middot; &plusmn;0.42ms</span>
+            </div>
+          </div>
+
+          <div class="pt-3.5 flex items-center justify-between gap-3 text-xs" style="border-top: 1px solid var(--border-footer);">
+            <div class="flex items-center gap-2 truncate">
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('network', 'Scopes')">Scopes</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('network', 'Leases')">Leases</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('network', 'NTP')">NTP</span>
+            </div>
+            <span class="font-medium shrink-0" style="color: var(--text-primary);">Open →</span>
+          </div>
+        </div>
+
+        <!-- 4. IDENTITY -->
+        <div onclick="openSilo('identity')" class="hud-module cursor-pointer p-6 h-[248px] flex flex-col justify-between">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="flex items-center justify-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <span class="hud-arrow text-sm">↗</span>
+          </div>
+
+          <div class="my-auto py-2 min-w-0">
+            <h2 class="text-[20px] font-semibold tracking-tight leading-snug">Identity</h2>
+            <p class="mt-1 text-xs leading-relaxed truncate" style="color: var(--text-secondary);">Native OIDC &amp; SAML 2.0 SSO, Passkeys, and JWKS.</p>
+            <div class="mt-2.5 flex items-center gap-2 mono-data text-xs" style="color: var(--text-secondary);">
+              <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background: var(--emerald);"></span>
+              <span class="truncate">14 apps &middot; 6 sessions &middot; Ed25519 JWKS</span>
+            </div>
+          </div>
+
+          <div class="pt-3.5 flex items-center justify-between gap-3 text-xs" style="border-top: 1px solid var(--border-footer);">
+            <div class="flex items-center gap-2 truncate">
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('identity', 'Apps')">Apps</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('identity', 'Users')">Users</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('identity', 'JWKS')">JWKS</span>
+            </div>
+            <span class="font-medium shrink-0" style="color: var(--text-primary);">Open →</span>
+          </div>
+        </div>
+
+        <!-- 5. MESSAGING -->
+        <div onclick="openSilo('messaging')" class="hud-module cursor-pointer p-6 h-[248px] flex flex-col justify-between">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="flex items-center justify-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m21.5 7-9.5 6.5L2.5 7"/>
+              </svg>
+            </div>
+            <span class="hud-arrow text-sm">↗</span>
+          </div>
+
+          <div class="my-auto py-2 min-w-0">
+            <h2 class="text-[20px] font-semibold tracking-tight leading-snug">Messaging</h2>
+            <p class="mt-1 text-xs leading-relaxed truncate" style="color: var(--text-secondary);">Read-only operational mail, quarantine isolation, and routing rules.</p>
+            <div class="mt-2.5 flex items-center gap-2 mono-data text-xs" style="color: var(--text-secondary);">
+              <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background: var(--gold);"></span>
+              <span class="truncate">9 mailboxes &middot; 3 quarantined &middot; 0 dead</span>
+            </div>
+          </div>
+
+          <div class="pt-3.5 flex items-center justify-between gap-3 text-xs" style="border-top: 1px solid var(--border-footer);">
+            <div class="flex items-center gap-2 truncate">
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('messaging', 'Inbox')">Inbox</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('messaging', 'Quarantine')">Quarantine</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('messaging', 'Rules')">Rules</span>
+            </div>
+            <span class="font-medium shrink-0" style="color: var(--text-primary);">Open →</span>
+          </div>
+        </div>
+
+        <!-- 6. INCIDENTS -->
+        <div onclick="openSilo('incidents')" class="hud-module cursor-pointer p-6 h-[248px] flex flex-col justify-between">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="flex items-center justify-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M9 11l3 3L21 5"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>
+              </svg>
+            </div>
+            <span class="hud-arrow text-sm">↗</span>
+          </div>
+
+          <div class="my-auto py-2 min-w-0">
+            <h2 class="text-[20px] font-semibold tracking-tight leading-snug">Incidents</h2>
+            <p class="mt-1 text-xs leading-relaxed truncate" style="color: var(--text-secondary);">Service tickets, incident timelines, and log archives.</p>
+            <div class="mt-2.5 flex items-center gap-2 mono-data text-xs" style="color: var(--text-secondary);">
+              <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background: var(--emerald);"></span>
+              <span class="truncate">2 tickets &middot; 0 active &middot; 12 monitors</span>
+            </div>
+          </div>
+
+          <div class="pt-3.5 flex items-center justify-between gap-3 text-xs" style="border-top: 1px solid var(--border-footer);">
+            <div class="flex items-center gap-2 truncate">
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('incidents', 'Tickets')">Tickets</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('incidents', 'Timeline')">Timeline</span>
+              <span style="color: var(--text-faint);">&middot;</span>
+              <span class="inline-lnk" onclick="event.stopPropagation(); openSilo('incidents', 'Archives')">Archives</span>
+            </div>
+            <span class="font-medium shrink-0" style="color: var(--text-primary);">Open →</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Luminous Divider 2 -->
+      <div class="band-divider" aria-hidden="true">
+        <span class="band-label">Live Signals</span>
+      </div>
+
+      <!-- BAND 3 (BOTTOM): Complimentary Telemetry Splash (3 Crisp Frosted-Glass Panels) -->
+      <section class="shrink-0 grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs" aria-label="Complimentary telemetry">
+        <!-- 1. DNS & Adblock Breakdown (Protocol Clarity) -->
+        <div class="console-strip rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="uppercase tracking-wider mono-data" style="color: var(--text-muted);">DNS Response Split (24h)</span>
+            <span class="mono-data" style="color: var(--text-primary);">142.8k &middot; 1.4ms</span>
+          </div>
+          <div class="h-2 w-full rounded-full overflow-hidden flex gap-0.5" style="background: var(--seg-bg);">
+            <div style="width: 48%; background: var(--emerald);" title="Cached / NoError"></div>
+            <div style="width: 20%; background: var(--cyan);" title="Authoritative / Recursive"></div>
+            <div style="width: 28%; background: var(--crimson);" title="Blocked"></div>
+            <div style="width: 4%; background: var(--gold);" title="NXDomain / ServFail"></div>
+          </div>
+          <div class="flex items-center justify-between mono-data" style="color: var(--text-secondary);">
+            <span>NoErr 68%</span>
+            <span>Auth 14%</span>
+            <span style="color: var(--crimson);">Blk 28.4%</span>
+            <span>NXD 3.8%</span>
+          </div>
+        </div>
+
+        <!-- 2. IPAM & DHCP Subnet Pools -->
+        <div class="console-strip rounded-xl p-5 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between">
+            <span class="uppercase tracking-wider mono-data" style="color: var(--text-muted);">IPAM &amp; DHCP Pools</span>
+            <button onclick="openSilo('inventory', 'IPAM')" class="inline-lnk mono-data">Prefixes →</button>
+          </div>
+          <div class="space-y-2 mono-data">
+            <div class="flex items-center gap-3">
+              <span class="w-24 truncate" style="color: var(--text-secondary);">VLAN 10 Core</span>
+              <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--seg-bg);">
+                <div class="h-full rounded-full" style="width: 62%; background: var(--emerald);"></div>
+              </div>
+              <span class="w-8 text-right">62%</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-24 truncate" style="color: var(--text-secondary);">VLAN 20 IoT</span>
+              <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--seg-bg);">
+                <div class="h-full rounded-full" style="width: 84%; background: var(--gold);"></div>
+              </div>
+              <span class="w-8 text-right">84%</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-24 truncate" style="color: var(--text-secondary);">VLAN 30 Guest</span>
+              <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--seg-bg);">
+                <div class="h-full rounded-full" style="width: 18%; background: var(--cyan);"></div>
+              </div>
+              <span class="w-8 text-right">18%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Patching SLA Compliance Circular Gauge -->
+        <button onclick="openSilo('inventory', 'Patching')" class="console-strip kpi-card rounded-xl p-5 text-left flex items-center justify-between gap-4">
+          <div class="flex flex-col justify-between h-full gap-2 min-w-0">
+            <span class="uppercase tracking-wider mono-data" style="color: var(--text-muted);">Patching SLA</span>
+            <div class="space-y-1 mono-data">
+              <div class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background: var(--crimson);"></span>
+                <span><strong>3</strong> security</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background: var(--gold);"></span>
+                <span><strong>2</strong> reboots &middot; <strong>1</strong> stale .so</span>
+              </div>
+            </div>
+            <span class="mono-data truncate" style="color: var(--text-secondary);">45/48 within 7d SLA</span>
+          </div>
+          <!-- Crisp SVG Circular Compliance Gauge (94%) -->
+          <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-label="94 percent patching SLA compliance">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="var(--border-subtle)" stroke-width="6"/>
+              <circle cx="40" cy="40" r="32" fill="none" stroke="var(--emerald)" stroke-width="6"
+                      stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="12.06"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center mono-data">
+              <span class="text-base font-semibold leading-none">94%</span>
+              <span class="text-[9px] uppercase mt-0.5" style="color: var(--emerald-text);">SLA</span>
+            </div>
+          </div>
+        </button>
+      </section>
+
+      <!-- BAND 3B (BOTTOM FILL): Scrollable Recent Activity Table (Fills Exact Remaining Viewport) -->
+      <section class="console-strip flex-1 min-h-[160px] rounded-xl overflow-hidden flex flex-col text-xs" aria-label="Recent activity">
+        <div class="px-5 py-2.5 flex items-center justify-between gap-3 shrink-0" style="border-bottom: 1px solid var(--border-footer);">
+          <span class="uppercase tracking-wider mono-data" style="color: var(--text-muted);">Recent Activity</span>
+          <button onclick="openSilo('incidents', 'Timeline')" class="inline-lnk mono-data">Audit Log →</button>
+        </div>
+        <div class="activity-scroll flex-1 min-h-0 overflow-y-auto overflow-x-auto">
+          <table class="w-full text-left mono-data text-xs">
+            <thead class="sticky top-0 z-10" style="background: var(--bar-bg); color: var(--text-muted); border-bottom: 1px solid var(--border-footer);">
+              <tr>
+                <th class="px-5 py-2 font-medium w-24 whitespace-nowrap">Time</th>
+                <th class="px-3 py-2 font-medium w-28">Topic</th>
+                <th class="px-3 py-2 font-medium w-44">Target</th>
+                <th class="px-3 py-2 font-medium">Event</th>
+                <th class="px-5 py-2 font-medium text-right w-28">Status</th>
+              </tr>
+            </thead>
+            <tbody class="activity-body">
+              <tr class="hover:bg-white/[0.025] transition-colors">
+                <td class="px-5 py-2.5 whitespace-nowrap" style="color: var(--text-muted);">2m ago</td>
+                <td class="px-3 py-2.5" style="color: var(--cyan);">Inventory</td>
+                <td class="px-3 py-2.5">hv-node-03</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">Discovered host detected on 192.0.2.33 via DHCP + Syslog</td>
+                <td class="px-5 py-2.5 text-right"><button onclick="this.textContent='Pinned'; this.style.color='var(--emerald-text)';" class="font-semibold" style="color: var(--cyan);">Pin →</button></td>
+              </tr>
+              <tr class="hover:bg-white/[0.025] transition-colors">
+                <td class="px-5 py-2.5 whitespace-nowrap" style="color: var(--text-muted);">4m ago</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">DNS</td>
+                <td class="px-3 py-2.5">example.local</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">Authoritative zone serial 2026121604 synced (84 records)</td>
+                <td class="px-5 py-2.5 text-right" style="color: var(--emerald-text);">Synced</td>
+              </tr>
+              <tr class="hover:bg-white/[0.025] transition-colors">
+                <td class="px-5 py-2.5 whitespace-nowrap" style="color: var(--text-muted);">18m ago</td>
+                <td class="px-3 py-2.5" style="color: var(--gold);">Patching</td>
+                <td class="px-3 py-2.5">hv-01.example.local</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">postgresql.service holding deleted libssl.so.3 in RAM</td>
+                <td class="px-5 py-2.5 text-right" style="color: var(--gold);">Restart</td>
+              </tr>
+              <tr class="hover:bg-white/[0.025] transition-colors">
+                <td class="px-5 py-2.5 whitespace-nowrap" style="color: var(--text-muted);">32m ago</td>
+                <td class="px-3 py-2.5" style="color: var(--gold);">Inventory</td>
+                <td class="px-3 py-2.5">iot-cam-04</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">Observed DHCP IP drifted 198.51.100.41 → 198.51.100.44</td>
+                <td class="px-5 py-2.5 text-right" style="color: var(--gold);">Drifting</td>
+              </tr>
+              <tr class="hover:bg-white/[0.025] transition-colors">
+                <td class="px-5 py-2.5 whitespace-nowrap" style="color: var(--text-muted);">1h ago</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">Time</td>
+                <td class="px-3 py-2.5">nts-ke :4460</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">NTS cookie master key epoch #14 rotated cleanly</td>
+                <td class="px-5 py-2.5 text-right" style="color: var(--emerald-text);">OK</td>
+              </tr>
+              <tr class="hover:bg-white/[0.025] transition-colors">
+                <td class="px-5 py-2.5 whitespace-nowrap" style="color: var(--text-muted);">2h ago</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">Identity</td>
+                <td class="px-3 py-2.5">Hypervisor Cluster</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">operator authenticated via OIDC PKCE + Passkey</td>
+                <td class="px-5 py-2.5 text-right" style="color: var(--emerald-text);">Verified</td>
+              </tr>
+              <tr class="hover:bg-white/[0.025] transition-colors">
+                <td class="px-5 py-2.5 whitespace-nowrap" style="color: var(--text-muted);">3h ago</td>
+                <td class="px-3 py-2.5" style="color: var(--gold);">Messaging</td>
+                <td class="px-3 py-2.5">smtp-relay :25</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">Quarantined external probe (DMARC fail · 0 delivered)</td>
+                <td class="px-5 py-2.5 text-right" style="color: var(--gold);">Held</td>
+              </tr>
+              <tr class="hover:bg-white/[0.025] transition-colors">
+                <td class="px-5 py-2.5 whitespace-nowrap" style="color: var(--text-muted);">5h ago</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">DHCP</td>
+                <td class="px-3 py-2.5">VLAN 10 Core</td>
+                <td class="px-3 py-2.5" style="color: var(--text-secondary);">Static reservation synced for nas-01 (192.0.2.20)</td>
+                <td class="px-5 py-2.5 text-right" style="color: var(--emerald-text);">Bound</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- TOPIC-ISOLATED WORKSPACE (Left Rail Appears Only Inside Product) -->
+    <!-- ================================================================ -->
+    <div id="workspace" class="hidden relative z-10 flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto">
+      <aside class="rail w-full lg:w-56 shrink-0 p-4 space-y-3">
+        <div id="ws-header" class="px-2 pb-2.5" style="border-bottom: 1px solid var(--border-subtle);"></div>
+        <nav id="ws-nav" class="space-y-0.5 text-xs"></nav>
+      </aside>
+      <main id="ws-main" class="flex-1 p-6 space-y-4 min-w-0"></main>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- OBSIDIAN-STYLE GOD'S EYE GRAPH VIEW (/graph)                     -->
+    <!-- ================================================================ -->
+    <div id="godseye-view" class="hidden relative z-10 flex-1 min-h-0 flex overflow-hidden">
+      <div class="relative flex-1 min-w-0 h-full">
+        <canvas id="godseye-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+        <!-- Floating Top-Left Glass Filter & Controls Bar -->
+        <div class="console-strip absolute top-4 left-4 rounded-xl px-3.5 py-2 flex flex-wrap items-center gap-2 text-xs">
+          <span class="mono-data uppercase tracking-wider mr-1" style="color: var(--text-muted);">Topology</span>
+          <button data-gf="all" onclick="setGraphFilter('all')" class="gf-btn px-2 py-0.5 rounded-md font-medium" style="background: var(--seg-active); color: var(--text-primary);">All</button>
+          <button data-gf="metal" onclick="setGraphFilter('metal')" class="gf-btn px-2 py-0.5 rounded-md" style="color: var(--text-secondary);">Metal</button>
+          <button data-gf="fabric" onclick="setGraphFilter('fabric')" class="gf-btn px-2 py-0.5 rounded-md" style="color: var(--text-secondary);">Fabric</button>
+          <button data-gf="workload" onclick="setGraphFilter('workload')" class="gf-btn px-2 py-0.5 rounded-md" style="color: var(--text-secondary);">Workloads</button>
+          <button data-gf="signal" onclick="setGraphFilter('signal')" class="gf-btn px-2 py-0.5 rounded-md" style="color: var(--text-secondary);">Signals</button>
+          <span class="mx-1" style="color: var(--border-hover);">|</span>
+          <div class="inline-flex rounded-md p-0.5" style="background: var(--seg-bg); border: 1px solid var(--border-subtle);">
+            <button id="gfm-hide" onclick="setGraphFilterMode('hide')" class="px-2 py-0.5 rounded text-[11px] font-medium" style="background: var(--seg-active); color: var(--text-primary);">Hide</button>
+            <button id="gfm-fade" onclick="setGraphFilterMode('fade')" class="px-2 py-0.5 rounded text-[11px] font-medium" style="color: var(--text-muted);">Fade</button>
+          </div>
+          <button onclick="resetGraphCamera()" class="inline-lnk mono-data px-1.5 py-0.5">Reset View</button>
+          <button id="clear-sim-btn" onclick="clearOutageSim()" class="hidden mono-data px-2 py-0.5 rounded-md font-semibold" style="background: rgba(239,68,68,0.16); color: var(--crimson);">Clear Sim</button>
+        </div>
+
+        <!-- Floating Bottom-Left Inventory AssetKind Legend -->
+        <div class="console-strip absolute bottom-4 left-4 rounded-xl px-3.5 py-2 flex flex-wrap items-center gap-3.5 text-[11px] mono-data" style="color: var(--text-secondary);">
+          <span>Icons by Inventory AssetKind:</span>
+          <span style="color: var(--text-primary);">Hypervisor</span>
+          <span style="color: var(--text-primary);">Storage</span>
+          <span style="color: var(--text-primary);">Network</span>
+          <span style="color: var(--text-primary);">UPS</span>
+          <span style="color: var(--text-primary);">Service/VM</span>
+          <span style="color: var(--text-primary);">Appliance</span>
+          <span style="color: var(--text-primary);">Case</span>
+          <span style="color: var(--text-muted);">&middot; Scroll to zoom &middot; Drag to pan</span>
+        </div>
+      </div>
+
+      <!-- Right Frosted-Glass Node Inspector -->
+      <aside id="godseye-inspector" class="rail w-72 shrink-0 p-5 flex flex-col justify-between gap-4 text-xs">
+        <div id="godseye-inspector-body" class="space-y-4">
+          <div class="mono-data uppercase tracking-wider" style="color: var(--text-muted);">Node Inspector</div>
+          <p style="color: var(--text-secondary);">Click any node in the constellation to inspect its live cross-pillar state, IPAM binding, NTP drift, and dependencies.</p>
+        </div>
+        <button onclick="showLanding()" class="popover-tile w-full rounded-lg py-2 text-center mono-data font-medium">← Back to Platform Console</button>
+      </aside>
+    </div>
+
+    <!-- Clean Operational App Footer -->
+    <footer class="console-footer relative z-20 shrink-0 h-9 px-4 lg:px-6 flex items-center justify-between gap-4 text-[11px] mono-data" style="color: var(--text-muted);">
+      <div class="flex items-center gap-3 whitespace-nowrap">
+        <span style="color: var(--text-secondary);">AETHER v0.1.0</span>
+        <span class="hidden sm:inline">&middot;</span>
+        <span class="hidden sm:inline">console-hub-01</span>
+      </div>
+      <div class="flex items-center gap-4 whitespace-nowrap">
+        <button onclick="openSilo('admin', 'General')" class="inline-lnk">Docs</button>
+        <button onclick="openSilo('admin', 'Webhooks')" class="inline-lnk">API</button>
+        <button onclick="openSilo('admin', 'Edge HA Cluster')" class="inline-lnk">System Status</button>
+        <span>AGPL-3.0</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const WORKSPACES = {
+      inventory: {
+        title: 'Inventory',
+        nav: ['Assets', 'Discovered', 'Locations', 'Racks & Elevations', 'IPAM Prefixes', 'VLANs', 'IP Allocations', 'Topology', 'Discovery', 'Exports'],
+        rows: [
+          ['hv-01.example.local', 'Hypervisor · Rack 1 U4', '192.0.2.10 · VLAN 10', 'In Sync'],
+          ['nas-01.example.local', 'StoragePool · Rack 1 U6', '192.0.2.20 · VLAN 10', 'In Sync'],
+          ['sensor-04.example.local', 'Appliance · VLAN 20', '198.51.100.44', 'Drifting']
+        ]
+      },
+      dns: {
+        title: 'DNS & Adblock',
+        nav: ['Overview', 'Query Log', 'Zones', 'Split-Horizon', 'Upstreams', 'Blocklists', 'Rules', 'Policy Groups', 'DNS Client (dig)', 'Cache'],
+        rows: [
+          ['example.local', 'Primary + DNSSEC', '84 records', 'CMDB Synced'],
+          ['2.0.192.in-addr.arpa', 'Reverse PTR', '48 records', 'Auto'],
+          ['corp.vpn.example', 'Conditional Fwd', 'DoT 203.0.113.1:853', 'Split-Horizon']
+        ]
+      },
+      network: {
+        title: 'DHCP & Time',
+        nav: ['DHCP Scopes', 'Active Leases', 'Reservations', 'Options', 'NTP Sync', 'LAN Clients', 'NTS-KE (:4460)'],
+        rows: [
+          ['Core VLAN 10', '192.0.2.100–.220', '31 active · 14 resv', 'Opt 6/42 Auto'],
+          ['* time.cloudflare.com', 'Stratum 1 · NTS', 'Reach 377', '-0.31ms'],
+          ['+ nts.netnod.se', 'Stratum 1 · NTS', 'Reach 377', '+0.44ms']
+        ]
+      },
+      identity: {
+        title: 'Identity',
+        nav: ['App Portal', 'Applications', 'Scopes & Claims', 'Users', 'Groups & Roles', 'Signing Keys (JWKS)', 'Active Sessions', 'Policies', 'Audit Log'],
+        rows: [
+          ['Hypervisor Cluster', 'OIDC · PKCE S256', 'Platform Admins', 'hv-01.example.local'],
+          ['Git Server', 'OIDC · PKCE S256', 'Operators', 'git.example.local'],
+          ['Ed25519 #04', 'JWKS Active', 'Verify + Sign', '90d rotation']
+        ]
+      },
+      messaging: {
+        title: 'Messaging',
+        nav: ['Inbox & Tracking', 'Quarantine', 'Routing Rules', 'Mailboxes & Protection', 'Webhooks & DKIM'],
+        rows: [
+          ['storage-smart@alerts.example.local', 'STARTTLS :587', 'Bound: nas-01.example.local', 'Clean'],
+          ['ups-monitor@alerts.example.local', 'SMTPS :465', 'Bound: ups-rack1', 'Clean'],
+          ['unknown-probe@ext.net', 'Inbound :25', 'DMARC fail · 0 delivered', 'Quarantined']
+        ]
+      },
+      incidents: {
+        title: 'Incidents',
+        nav: ['Tickets', 'Timeline', 'Change Ledger', 'Log Archive', 'Snapshots', 'Heartbeats'],
+        rows: [
+          ['CASE-104 · Fan replacement hv-01', 'Maintenance', 'hv-01.example.local', 'Scheduled'],
+          ['CASE-103 · IoT IP drift', 'Auto-opened', 'sensor-04.example.local', 'Open'],
+          ['hv-backup-nightly', 'Scheduled Job', 'HEALTHY', 'Receipt #88412']
+        ]
+      },
+      admin: {
+        title: 'Settings',
+        nav: ['General', 'Themes', 'Ingestion', 'Webhooks', 'Plugins', 'Scoped Tokens', 'Edge HA Cluster', 'Certificates', 'Backup'],
+        rows: [
+          ['console-hub-01', 'Primary (all)', 'control.db + WAL', 'Healthy'],
+          ['console-edge-02', 'Edge Standby', 'DNS/DHCP/NTP synced', 'Lease 22h'],
+          ['Webhook Relay', 'Outbound HTTPS', 'HMAC Signed', 'Active']
+        ]
+      }
+    };
+
+    const BACKDROPS = [
+      { id: 'topology-horizon', name: 'Topology + Horizon (Default)', ref: 'Topology + Horizon', desc: 'Combined orbital topology arcs & nodes layered over a soft crimson-and-cyan horizon glow.' },
+      { id: 'matte', name: 'Matte', ref: 'Clean Canvas', desc: 'Pure matte obsidian or alabaster with a whisper-soft zenith probability bloom.' },
+      { id: 'horizon', name: 'Horizon Glow', ref: 'Atmospheric Glow', desc: 'Deep cosmos horizon with faint dying-star amber and cool stellar edge light.' },
+      { id: 'dots', name: 'Calibration Dots', ref: 'Dot Matrix', desc: 'Precision planetary calibration dot matrix with a restrained Mars-crimson horizon.' }
+    ];
+
+    let currentGlass = 'dark';
+    let currentBg = 'topology-horizon';
+
+    function setGlass(mode) {
+      currentGlass = mode;
+      document.getElementById('app').setAttribute('data-glass', mode);
+      if (document.getElementById('theme-studio')) renderThemesView();
+    }
+
+    function setBg(mode) {
+      currentBg = mode;
+      document.getElementById('app').setAttribute('data-bg', mode);
+      if (document.getElementById('theme-studio')) renderThemesView();
+    }
+
+    function renderThemesView() {
+      const studio = document.getElementById('theme-studio');
+      if (!studio) return;
+      const glassBtns = [
+        { id: 'dark', label: 'Black Transparent Glass', sub: 'Matte obsidian glass' },
+        { id: 'light', label: 'White Transparent Glass', sub: 'Inverted zinc frosted glass' }
+      ].map(g => `
+        <button onclick="setGlass('${g.id}')" class="hud-module text-left p-4 flex items-center justify-between"
+                style="border-color: ${currentGlass === g.id ? 'var(--border-hover)' : 'var(--border-card)'};">
+          <div>
+            <div class="text-sm font-semibold">${g.label}</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-secondary);">${g.sub}</div>
+          </div>
+          <span class="mono-data text-xs" style="color: ${currentGlass === g.id ? 'var(--emerald-text)' : 'var(--text-muted)'};">${currentGlass === g.id ? 'Active' : 'Select'}</span>
+        </button>
+      `).join('');
+
+      const bgCards = BACKDROPS.map(b => `
+        <button onclick="setBg('${b.id}')" class="hud-module text-left p-5 flex flex-col justify-between gap-3"
+                style="border-color: ${currentBg === b.id ? 'var(--border-hover)' : 'var(--border-card)'};">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold">${b.name}</span>
+            <span class="mono-data text-[11px]" style="color: ${currentBg === b.id ? 'var(--emerald-text)' : 'var(--text-muted)'};">${currentBg === b.id ? 'Active' : b.ref}</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${b.desc}</p>
+        </button>
+      `).join('');
+
+      studio.innerHTML = `
+        <div class="space-y-2">
+          <div class="text-xs mono-data uppercase tracking-wider" style="color: var(--text-muted);">Glass Surface</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${glassBtns}</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs mono-data uppercase tracking-wider" style="color: var(--text-muted);">Atmospheric Backdrops</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${bgCards}</div>
+        </div>
+      `;
+    }
+
+    function toggleConsoleMenu(e) {
+      e.stopPropagation();
+      closeSiteMenu();
+      document.getElementById('console-menu').classList.toggle('hidden');
+    }
+
+    function closeConsoleMenu() {
+      document.getElementById('console-menu').classList.add('hidden');
+    }
+
+    function toggleSiteMenu(e) {
+      e.stopPropagation();
+      closeConsoleMenu();
+      document.getElementById('site-menu').classList.toggle('hidden');
+    }
+
+    function closeSiteMenu() {
+      const m = document.getElementById('site-menu');
+      if (m) m.classList.add('hidden');
+    }
+
+    function selectSite(name) {
+      document.getElementById('active-site-label').textContent = name;
+      document.querySelectorAll('.site-opt').forEach(btn => {
+        const active = btn.getAttribute('data-site') === name;
+        btn.style.color = active ? 'var(--cyan)' : 'var(--text-secondary)';
+        btn.style.fontWeight = active ? '600' : '400';
+      });
+      closeSiteMenu();
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('console-menu');
+      const trigger = document.getElementById('console-trigger');
+      if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !trigger.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+      const smenu = document.getElementById('site-menu');
+      const strigger = document.getElementById('site-trigger');
+      if (smenu && !smenu.classList.contains('hidden') && !smenu.contains(e.target) && (!strigger || !strigger.contains(e.target))) {
+        smenu.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeConsoleMenu();
+        closeSiteMenu();
+      }
+    });
+
+    function showLanding() {
+      document.getElementById('landing').classList.remove('hidden');
+      document.getElementById('workspace').classList.add('hidden');
+      document.getElementById('godseye-view').classList.add('hidden');
+      document.getElementById('console-label').textContent = 'Platform Console';
+      stopGodsEye();
+    }
+
+    function openSilo(key, sub) {
+      stopGodsEye();
+      const ws = WORKSPACES[key];
+      document.getElementById('landing').classList.add('hidden');
+      document.getElementById('godseye-view').classList.add('hidden');
+      document.getElementById('workspace').classList.remove('hidden');
+      document.getElementById('console-label').textContent = ws.title;
+
+      document.getElementById('ws-header').innerHTML = `<div class="text-sm font-semibold tracking-tight">${ws.title}</div>`;
+
+      const activeLabel = sub || ws.nav[0];
+      document.getElementById('ws-nav').innerHTML = ws.nav.map(item => {
+        const isActive = item.toLowerCase().includes(activeLabel.toLowerCase());
+        return `<div onclick="openSilo('${key}', '${item}')" class="px-2.5 py-1.5 rounded-md cursor-pointer transition-colors"
+                     style="${isActive ? 'background: var(--seg-active); color: var(--text-primary); font-weight: 600;' : 'color: var(--text-secondary);'}">${item}</div>`;
+      }).join('');
+
+      if (key === 'admin' && activeLabel.toLowerCase().includes('theme')) {
+        document.getElementById('ws-main').innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <h1 class="text-base font-semibold tracking-tight">Settings <span style="color: var(--text-faint);">/</span> Themes</h1>
+            <button onclick="showLanding()" class="inline-lnk text-xs mono-data">← Platform Console</button>
+          </div>
+          <div id="theme-studio" class="space-y-6"></div>
+        `;
+        renderThemesView();
+        return;
+      }
+
+      const rows = ws.rows.map(r => `
+        <tr>
+          <td class="px-5 py-3 mono-data font-medium">${r[0]}</td>
+          <td class="px-4 py-3 mono-data" style="color: var(--text-secondary);">${r[1]}</td>
+          <td class="px-4 py-3" style="color: var(--text-secondary);">${r[2]}</td>
+          <td class="px-5 py-3 mono-data text-right" style="color: var(--text-muted);">${r[3]}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('ws-main').innerHTML = `
+        <div class="flex items-center justify-between gap-3">
+          <h1 class="text-base font-semibold tracking-tight">${ws.title} <span style="color: var(--text-faint);">/</span> ${activeLabel}</h1>
+          <button onclick="showLanding()" class="inline-lnk text-xs mono-data">← Platform Console</button>
+        </div>
+        <div class="console-strip rounded-xl overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead style="border-bottom: 1px solid var(--border-subtle); color: var(--text-muted);">
+              <tr>
+                <th class="px-5 py-2.5 font-medium">Object</th>
+                <th class="px-4 py-2.5 font-medium">Scope</th>
+                <th class="px-4 py-2.5 font-medium">Detail</th>
+                <th class="px-5 py-2.5 font-medium text-right">State</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--border-subtle);">${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateClock() {
+      const el = document.getElementById('live-ntp-clock');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    function bind3DTilt() {
+      document.querySelectorAll('.bookmarks-stage .hud-module').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / rect.height) - 0.5) * -7;
+          const ry = ((x / rect.width) - 0.5) * 7;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    /* ================================================================
+       GOD'S EYE CONCENTRIC TOPOLOGY ENGINE (LIVE PULSES + BLAST RADIUS)
+       ================================================================ */
+    // ring: 0=Core, 1=Fabric, 2=Metal, 3=Workloads & Signals
+    // assetKind maps 1:1 to inventory AssetKind (hypervisor, storage_pool, network_device, ups, service, appliance, identity, mail, case)
+    const GRAPH_NODES = [
+      { id: 'console-core', label: 'Control Core', ring: 0, angle: 0, group: 'fabric', assetKind: 'core', r: 20, status: 'ok', detail: 'Platform Control Core · 2/2 HA', target: 'admin' },
+
+      // Ring 1 — Network & Identity Fabric
+      { id: 'vlan-10', label: 'VLAN 10 Core', ring: 1, angle: -2.5, group: 'fabric', assetKind: 'network_device', r: 15, status: 'ok', detail: '192.0.2.0/24 · 62% utilized · Opt 6/42 Auto', target: 'network' },
+      { id: 'vlan-20', label: 'VLAN 20 IoT', ring: 1, angle: -1.45, group: 'fabric', assetKind: 'network_device', r: 15, status: 'warn', detail: '198.51.100.0/24 · 84% utilized · IoT-Strict DNS', target: 'network' },
+      { id: 'dns-core', label: 'DNS & Adblock', ring: 1, angle: -0.45, group: 'fabric', assetKind: 'dns', r: 16, status: 'ok', detail: '142.8k/24h · 28.4% blocked · 6 DNSSEC zones', target: 'dns' },
+      { id: 'ntp-s2', label: 'NTP S2 / NTS', ring: 1, angle: 0.55, group: 'fabric', assetKind: 'ntp', r: 15, status: 'ok', detail: 'Stratum 2 Locked · ±0.42ms · 18 NTS-KE clients', target: 'network' },
+      { id: 'idp-oidc', label: 'OIDC / Passkeys', ring: 1, angle: 1.55, group: 'fabric', assetKind: 'identity', r: 16, status: 'ok', detail: '14 Apps · Native PKCE & SAML · 6 Active Sessions', target: 'identity' },
+      { id: 'mail-wall', label: 'Mail Filter', ring: 1, angle: 2.55, group: 'fabric', assetKind: 'mail', r: 15, status: 'warn', detail: '9 Mailboxes · 3 Held · 0 delivered', target: 'messaging' },
+
+      // Ring 2 — Physical Metal & Power
+      { id: 'hv-01', label: 'hv-01.example.local', ring: 2, angle: -2.75, group: 'metal', assetKind: 'hypervisor', r: 17, status: 'warn', detail: 'Hypervisor · Rack 1 U4 · 192.0.2.10 · stale libssl.so.3', target: 'inventory' },
+      { id: 'hv-02', label: 'hv-02.example.local', ring: 2, angle: -2.15, group: 'metal', assetKind: 'hypervisor', r: 16, status: 'ok', detail: 'Hypervisor · Rack 1 U6 · 192.0.2.11 · In Sync', target: 'inventory' },
+      { id: 'nas-01', label: 'nas-01.example.local', ring: 2, angle: 2.8, group: 'metal', assetKind: 'storage_pool', r: 17, status: 'ok', detail: 'ZFS Storage · Rack 1 U8 · 192.0.2.20 · SMART Bound', target: 'inventory' },
+      { id: 'ups-rack1', label: 'ups-rack1', ring: 2, angle: 2.2, group: 'metal', assetKind: 'ups', r: 15, status: 'ok', detail: 'NUT Power · 412W load · 42m runtime', target: 'inventory' },
+      { id: 'edge-gw-01', label: 'edge-gw-01', ring: 2, angle: -0.95, group: 'metal', assetKind: 'network_device', r: 16, status: 'ok', detail: 'Edge Firewall · 192.0.2.1 · WAN + VLAN Trunk', target: 'inventory' },
+      { id: 'hv-node-03', label: 'hv-node-03', ring: 2, angle: -1.65, group: 'signal', assetKind: 'hypervisor', r: 15, status: 'cyan', detail: 'Discovered · 192.0.2.33 · DHCP + Syslog', target: 'inventory' },
+
+      // Ring 3 — Workloads, Apps & Active Signals
+      { id: 'git-srv', label: 'Git Server', ring: 3, angle: 1.9, group: 'workload', assetKind: 'service', r: 14, status: 'ok', detail: 'OIDC PKCE S256 · Runs on hv-01.example.local', target: 'identity' },
+      { id: 'postgres', label: 'pg-primary', ring: 3, angle: -2.95, group: 'workload', assetKind: 'storage_pool', r: 14, status: 'warn', detail: 'PostgreSQL 16 · Holding deleted libssl.so.3', target: 'inventory' },
+      { id: 'grafana', label: 'Grafana', ring: 3, angle: 1.25, group: 'workload', assetKind: 'service', r: 14, status: 'ok', detail: 'OIDC App · Runs on hv-02.example.local · Metrics Tap', target: 'identity' },
+      { id: 'iot-gw', label: 'IoT Gateway', ring: 3, angle: -1.25, group: 'workload', assetKind: 'service', r: 14, status: 'ok', detail: 'Runs on hv-02.example.local · Bridges VLAN 20 IoT', target: 'inventory' },
+      { id: 'iot-cam-04', label: 'iot-cam-04', ring: 3, angle: -1.65, group: 'signal', assetKind: 'appliance', r: 14, status: 'warn', detail: 'Drifting · DHCP IP shifted .41 → .44', target: 'inventory' },
+      { id: 'case-103', label: 'CASE-103 Drift', ring: 3, angle: -1.95, group: 'signal', assetKind: 'case', r: 13, status: 'warn', detail: 'Auto-opened · Linked to iot-cam-04', target: 'incidents' },
+      { id: 'case-104', label: 'CASE-104 Patch', ring: 3, angle: -2.55, group: 'signal', assetKind: 'case', r: 13, status: 'cyan', detail: 'Maintenance · Kernel 6.8.12-4 on hv-01', target: 'incidents' }
+    ];
+
+    // Directed dependency edges: [provider, dependent, tone, seenRps (0 = idle structural edge, no sprites), protocolLabel]
+    const GRAPH_EDGES = [
+      ['console-core', 'vlan-10', 'cyan', 38, 'DNS/DHCP'], ['console-core', 'vlan-20', 'cyan', 24, 'DNS/DHCP'],
+      ['console-core', 'dns-core', 'cyan', 62, 'DNS :53/DoH'], ['console-core', 'ntp-s2', 'ok', 8, 'NTP :123'],
+      ['console-core', 'idp-oidc', 'cyan', 4, 'OIDC PKCE'], ['console-core', 'mail-wall', 'warn', 2, 'SMTP :587'],
+      ['edge-gw-01', 'vlan-10', 'cyan', 45, 'L3 Trunk'], ['edge-gw-01', 'vlan-20', 'warn', 19, 'L3 Trunk'],
+      ['edge-gw-01', 'dns-core', 'cyan', 51, 'DoT :853'], ['vlan-10', 'hv-01', 'cyan', 28, 'OTLP'],
+      ['vlan-10', 'hv-02', 'cyan', 22, 'OTLP'], ['vlan-10', 'nas-01', 'cyan', 14, 'Syslog/SMB'],
+      ['vlan-10', 'hv-node-03', 'cyan', 3, 'DHCP'], ['vlan-20', 'iot-cam-04', 'warn', 11, 'DNS/DHCP'],
+      ['ups-rack1', 'hv-01', 'ok', 0, 'Power (Idle)'], ['ups-rack1', 'nas-01', 'ok', 0, 'Power (Idle)'],
+      ['nas-01', 'hv-01', 'ok', 18, 'NFS/iSCSI'], ['nas-01', 'mail-wall', 'warn', 1, 'SMART Mail'],
+      ['ntp-s2', 'hv-01', 'ok', 4, 'NTS :123'], ['ntp-s2', 'hv-02', 'ok', 4, 'NTS :123'], ['ntp-s2', 'nas-01', 'ok', 2, 'NTP :123'],
+      ['hv-01', 'postgres', 'warn', 34, 'OTLP/SQL'], ['hv-01', 'git-srv', 'cyan', 16, 'HTTPS/SSH'],
+      ['hv-02', 'grafana', 'cyan', 12, 'OTLP Tee'], ['hv-02', 'iot-gw', 'cyan', 9, 'MQTT/HTTP'],
+      ['idp-oidc', 'git-srv', 'cyan', 3, 'OIDC'], ['idp-oidc', 'grafana', 'cyan', 2, 'OIDC'],
+      ['vlan-20', 'iot-gw', 'cyan', 15, 'mDNS/IoT'], ['iot-cam-04', 'case-103', 'warn', 0, 'Case Link'],
+      ['hv-01', 'case-104', 'cyan', 0, 'Case Link'], ['postgres', 'case-104', 'warn', 0, 'Case Link']
+    ];
+
+    const RING_RADII = [0, 118, 226, 326];
+    const RING_LABELS = ['', 'FABRIC', 'METAL', 'WORKLOADS & SIGNALS'];
+
+    let graphRaf = null;
+    let graphFilter = 'all';
+    let graphFilterMode = 'hide'; // 'hide' (disappear) | 'fade' (dehighlight)
+    let hoveredNode = null;
+    let selectedNode = null;
+    let draggedNode = null;
+    let isPanning = false;
+    let panStart = { x: 0, y: 0 };
+    let cam = { x: 0, y: 0, zoom: 1 };
+    let outageOrigin = null;
+    let outageImpacted = new Set();
+    let graphInitialized = false;
+
+    function layoutConcentric() {
+      GRAPH_NODES.forEach(n => {
+        const rad = RING_RADII[n.ring] || 0;
+        n.x = Math.cos(n.angle) * rad;
+        n.y = Math.sin(n.angle) * rad;
+      });
+      graphInitialized = true;
+    }
+
+    function resetGraphCamera() {
+      cam = { x: 0, y: 0, zoom: 1 };
+      layoutConcentric();
+    }
+
+    function simulateOutage(nodeId) {
+      outageOrigin = nodeId;
+      outageImpacted = new Set([nodeId]);
+      const queue = [nodeId];
+      while (queue.length > 0) {
+        const cur = queue.shift();
+        GRAPH_EDGES.forEach(([src, dst]) => {
+          if (src === cur && !outageImpacted.has(dst)) {
+            outageImpacted.add(dst);
+            queue.push(dst);
+          }
+        });
+      }
+      document.getElementById('clear-sim-btn').classList.remove('hidden');
+      const originNode = GRAPH_NODES.find(n => n.id === nodeId);
+      if (originNode) inspectGraphNode(originNode);
+    }
+
+    function clearOutageSim() {
+      outageOrigin = null;
+      outageImpacted.clear();
+      document.getElementById('clear-sim-btn').classList.add('hidden');
+      if (selectedNode) inspectGraphNode(selectedNode);
+    }
+
+    function setGraphFilter(f) {
+      graphFilter = f;
+      document.querySelectorAll('.gf-btn').forEach(btn => {
+        const active = btn.getAttribute('data-gf') === f;
+        btn.style.background = active ? 'var(--seg-active)' : 'transparent';
+        btn.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
+      });
+    }
+
+    function setGraphFilterMode(mode) {
+      graphFilterMode = mode;
+      ['hide', 'fade'].forEach(m => {
+        const btn = document.getElementById('gfm-' + m);
+        if (!btn) return;
+        const active = m === mode;
+        btn.style.background = active ? 'var(--seg-active)' : 'transparent';
+        btn.style.color = active ? 'var(--text-primary)' : 'var(--text-muted)';
+      });
+    }
+
+    function isNodeVisible(n) {
+      if (graphFilter === 'all') return true;
+      return n.group === graphFilter;
+    }
+
+    function inspectGraphNode(n) {
+      selectedNode = n;
+      const downstream = GRAPH_EDGES.filter(([a]) => a === n.id).map(([, b]) => b);
+      const upstream = GRAPH_EDGES.filter(([, b]) => b === n.id).map(([a]) => a);
+      const simActive = outageOrigin === n.id;
+      const blastCount = simActive ? outageImpacted.size - 1 : downstream.length;
+
+      document.getElementById('godseye-inspector-body').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="mono-data uppercase tracking-wider" style="color: var(--text-muted);">${n.assetKind.replace('_', ' ')}</span>
+          ${simActive ? '<span class="mono-data font-semibold" style="color: var(--crimson);">SIMULATING</span>' : ''}
+        </div>
+        <div class="text-base font-semibold tracking-tight">${n.label}</div>
+        <p class="leading-relaxed" style="color: var(--text-secondary);">${n.detail}</p>
+        <div class="pt-3 space-y-2" style="border-top: 1px solid var(--border-footer);">
+          <div class="mono-data text-[11px]" style="color: var(--text-muted);">Depends On (${upstream.length})</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${upstream.length ? upstream.map(u => `<span class="px-2 py-0.5 rounded mono-data text-[11px]" style="background: var(--seg-bg); border: 1px solid var(--border-subtle);">${u}</span>`).join('') : '<span style="color: var(--text-faint);">Root / Core</span>'}
+          </div>
+          <div class="mono-data text-[11px] pt-1" style="color: var(--text-muted);">${simActive ? `Total Blast Radius (${blastCount} impacted)` : `Direct Dependents (${downstream.length})`}</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${(simActive ? Array.from(outageImpacted).filter(id => id !== n.id) : downstream).map(d => `<span class="px-2 py-0.5 rounded mono-data text-[11px]" style="background: ${simActive ? 'rgba(239,68,68,0.14)' : 'var(--seg-bg)'}; border: 1px solid ${simActive ? 'rgba(239,68,68,0.4)' : 'var(--border-subtle)'}; color: ${simActive ? 'var(--crimson)' : 'var(--text-primary)'};">${d}</span>`).join('') || '<span style="color: var(--text-faint);">Leaf node</span>'}
+          </div>
+        </div>
+        <div class="pt-2 space-y-2">
+          <button onclick="${simActive ? 'clearOutageSim()' : `simulateOutage('${n.id}')`}" class="popover-tile w-full rounded-lg py-2 font-medium mono-data" style="color: ${simActive ? 'var(--text-primary)' : 'var(--crimson)'};">
+            ${simActive ? 'Stop Outage Simulation' : 'Simulate Outage Cascade'}
+          </button>
+          <button onclick="openSilo('${n.target}')" class="popover-tile w-full rounded-lg py-2 font-medium" style="color: var(--cyan);">Open in ${n.target} →</button>
+        </div>
+      `;
+    }
+
+    // Draw recognizable Inventory AssetKind vector glyph centered at (x, y)
+    function drawAssetKindIcon(ctx, kind, x, y, s, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 1.45;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (kind === 'hypervisor') {
+        // Dual rack server blades
+        ctx.strokeRect(x - s * 0.65, y - s * 0.55, s * 1.3, s * 0.45);
+        ctx.strokeRect(x - s * 0.65, y + s * 0.1, s * 1.3, s * 0.45);
+        ctx.beginPath();
+        ctx.arc(x - s * 0.35, y - s * 0.32, 1.1, 0, Math.PI * 2);
+        ctx.arc(x - s * 0.35, y + s * 0.32, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (kind === 'storage_pool') {
+        // Database / ZFS cylinder stack
+        ctx.beginPath();
+        ctx.ellipse(x, y - s * 0.42, s * 0.58, s * 0.22, 0, 0, Math.PI * 2);
+        ctx.moveTo(x - s * 0.58, y - s * 0.42); ctx.lineTo(x - s * 0.58, y + s * 0.42);
+        ctx.ellipse(x, y + s * 0.42, s * 0.58, s * 0.22, 0, 0, Math.PI);
+        ctx.moveTo(x + s * 0.58, y - s * 0.42); ctx.lineTo(x + s * 0.58, y + s * 0.42);
+        ctx.stroke();
+      } else if (kind === 'ups') {
+        // Lightning bolt (Power / UPS)
+        ctx.beginPath();
+        ctx.moveTo(x + s * 0.1, y - s * 0.68);
+        ctx.lineTo(x - s * 0.42, y + s * 0.06);
+        ctx.lineTo(x + s * 0.04, y + s * 0.06);
+        ctx.lineTo(x - s * 0.12, y + s * 0.68);
+        ctx.lineTo(x + s * 0.42, y - s * 0.08);
+        ctx.lineTo(x - s * 0.04, y - s * 0.08);
+        ctx.closePath();
+        ctx.stroke();
+      } else if (kind === 'network_device') {
+        // Switch / VLAN router box with ports
+        ctx.strokeRect(x - s * 0.65, y - s * 0.25, s * 1.3, s * 0.55);
+        ctx.beginPath();
+        ctx.moveTo(x - s * 0.35, y - s * 0.25); ctx.lineTo(x - s * 0.35, y - s * 0.6);
+        ctx.moveTo(x + s * 0.35, y - s * 0.25); ctx.lineTo(x + s * 0.35, y - s * 0.6);
+        ctx.stroke();
+      } else if (kind === 'dns') {
+        // Globe (DNS)
+        ctx.beginPath();
+        ctx.arc(x, y, s * 0.6, 0, Math.PI * 2);
+        ctx.moveTo(x - s * 0.6, y); ctx.lineTo(x + s * 0.6, y);
+        ctx.ellipse(x, y, s * 0.28, s * 0.6, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (kind === 'ntp') {
+        // Clock (NTP / Time)
+        ctx.beginPath();
+        ctx.arc(x, y, s * 0.6, 0, Math.PI * 2);
+        ctx.moveTo(x, y - s * 0.38); ctx.lineTo(x, y); ctx.lineTo(x + s * 0.32, y + s * 0.18);
+        ctx.stroke();
+      } else if (kind === 'identity' || kind === 'core') {
+        // Shield (Identity / Core)
+        ctx.beginPath();
+        ctx.moveTo(x, y - s * 0.65);
+        ctx.lineTo(x + s * 0.55, y - s * 0.38);
+        ctx.lineTo(x + s * 0.55, y + s * 0.05);
+        ctx.quadraticCurveTo(x + s * 0.5, y + s * 0.52, x, y + s * 0.68);
+        ctx.quadraticCurveTo(x - s * 0.5, y + s * 0.52, x - s * 0.55, y + s * 0.05);
+        ctx.lineTo(x - s * 0.55, y - s * 0.38);
+        ctx.closePath();
+        ctx.stroke();
+      } else if (kind === 'mail') {
+        // Envelope (Messaging)
+        ctx.strokeRect(x - s * 0.62, y - s * 0.42, s * 1.24, s * 0.84);
+        ctx.beginPath();
+        ctx.moveTo(x - s * 0.62, y - s * 0.42); ctx.lineTo(x, y + s * 0.06); ctx.lineTo(x + s * 0.62, y - s * 0.42);
+        ctx.stroke();
+      } else if (kind === 'service') {
+        // Container / App window
+        ctx.strokeRect(x - s * 0.55, y - s * 0.52, s * 1.1, s * 1.04);
+        ctx.beginPath();
+        ctx.moveTo(x - s * 0.55, y - s * 0.18); ctx.lineTo(x + s * 0.55, y - s * 0.18);
+        ctx.stroke();
+      } else if (kind === 'appliance') {
+        // IoT Camera / Appliance lens
+        ctx.beginPath();
+        ctx.arc(x, y, s * 0.55, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, s * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Case / Incident alert mark
+        ctx.beginPath();
+        ctx.moveTo(x, y - s * 0.52); ctx.lineTo(x, y + s * 0.12);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y + s * 0.45, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function openGodsEye() {
+      document.getElementById('landing').classList.add('hidden');
+      document.getElementById('workspace').classList.add('hidden');
+      document.getElementById('godseye-view').classList.remove('hidden');
+      document.getElementById('console-label').textContent = 'Topology';
+
+      const canvas = document.getElementById('godseye-canvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!graphInitialized) layoutConcentric();
+
+      function toWorld(sx, sy) {
+        return {
+          x: (sx - rect.width / 2 - cam.x) / cam.zoom,
+          y: (sy - rect.height / 2 - cam.y) / cam.zoom
+        };
+      }
+
+      function findNode(sx, sy) {
+        const p = toWorld(sx, sy);
+        return GRAPH_NODES.find(n => {
+          if (graphFilterMode === 'hide' && !isNodeVisible(n)) return false;
+          return Math.hypot(n.x - p.x, n.y - p.y) <= (n.r + 7) / Math.min(cam.zoom, 1.2);
+        }) || null;
+      }
+
+      canvas.onwheel = (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.91;
+        cam.zoom = Math.max(0.45, Math.min(2.6, cam.zoom * factor));
+      };
+
+      canvas.onmousedown = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const sx = e.clientX - r.left, sy = e.clientY - r.top;
+        const hit = findNode(sx, sy);
+        if (hit) {
+          draggedNode = hit;
+          inspectGraphNode(hit);
+        } else {
+          isPanning = true;
+          panStart = { x: sx - cam.x, y: sy - cam.y };
+        }
+      };
+
+      canvas.onmousemove = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const sx = e.clientX - r.left, sy = e.clientY - r.top;
+        if (draggedNode) {
+          const p = toWorld(sx, sy);
+          draggedNode.x = p.x; draggedNode.y = p.y;
+        } else if (isPanning) {
+          cam.x = sx - panStart.x; cam.y = sy - panStart.y;
+        } else {
+          hoveredNode = findNode(sx, sy);
+        }
+      };
+
+      window.onmouseup = () => { draggedNode = null; isPanning = false; };
+
+      function step(ts) {
+        const w = rect.width, h = rect.height;
+        const t = ts * 0.001;
+        const isLight = currentGlass === 'light';
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        ctx.translate(w / 2 + cam.x, h / 2 + cam.y);
+        ctx.scale(cam.zoom, cam.zoom);
+
+        // 1. Concentric Tactical Calibration Reticle Rings
+        for (let i = 1; i < RING_RADII.length; i++) {
+          const rad = RING_RADII[i];
+          ctx.beginPath();
+          ctx.setLineDash([4, 6]);
+          ctx.arc(0, 0, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = isLight ? 'rgba(9,9,11,0.08)' : 'rgba(255,255,255,0.065)';
+          ctx.lineWidth = 1 / cam.zoom;
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillStyle = isLight ? 'rgba(9,9,11,0.32)' : 'rgba(255,255,255,0.22)';
+          ctx.textAlign = 'center';
+          ctx.fillText(RING_LABELS[i], 0, -rad + 13);
+        }
+
+        const focus = hoveredNode || selectedNode;
+        const connected = new Set();
+        if (focus) {
+          connected.add(focus.id);
+          GRAPH_EDGES.forEach(([a, b]) => {
+            if (a === focus.id) connected.add(b);
+            if (b === focus.id) connected.add(a);
+          });
+        }
+
+        // 2. Draw Edges + Seen-Traffic-Driven Signal Sprites (Idle edges = 0 sprites)
+        GRAPH_EDGES.forEach(([idA, idB, tone, seenRps], idx) => {
+          const a = GRAPH_NODES.find(n => n.id === idA);
+          const b = GRAPH_NODES.find(n => n.id === idB);
+          const aVis = isNodeVisible(a);
+          const bVis = isNodeVisible(b);
+          if (graphFilterMode === 'hide' && (!aVis || !bVis)) return;
+
+          const edgeDimmed = graphFilterMode === 'fade' && (!aVis || !bVis);
+          const inOutage = outageOrigin && outageImpacted.has(a.id) && outageImpacted.has(b.id);
+          const hi = inOutage || (focus && (a.id === focus.id || b.id === focus.id));
+
+          ctx.save();
+          if (edgeDimmed) ctx.globalAlpha = 0.14;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = inOutage
+            ? 'rgba(239,68,68,0.75)'
+            : hi
+              ? (isLight ? 'rgba(2,132,199,0.55)' : 'rgba(56,189,248,0.55)')
+              : (isLight ? 'rgba(9,9,11,0.11)' : 'rgba(255,255,255,0.09)');
+          ctx.lineWidth = (hi ? 1.6 : 1) / cam.zoom;
+          ctx.stroke();
+
+          // Emit sprites ONLY when observed traffic > 0 (or during simulated outage cascade)
+          const activeRate = inOutage ? 40 : (seenRps || 0);
+          if (activeRate > 0 && !edgeDimmed && (!focus || hi || inOutage)) {
+            const speed = inOutage ? 0.52 : Math.min(0.42, 0.10 + (activeRate / 180));
+            const pulseCount = inOutage ? 2 : (activeRate >= 30 ? 2 : 1);
+            const pColor = inOutage ? '#EF4444' : tone === 'warn' ? '#F59E0B' : tone === 'ok' ? '#22C55E' : '#38BDF8';
+            for (let k = 0; k < pulseCount; k++) {
+              const prog = ((t * speed) + (idx * 0.17) + (k / pulseCount)) % 1;
+              const px = a.x + (b.x - a.x) * prog;
+              const py = a.y + (b.y - a.y) * prog;
+              ctx.beginPath();
+              ctx.arc(px, py, (inOutage ? 2.8 : 2.1) / cam.zoom, 0, Math.PI * 2);
+              ctx.fillStyle = pColor;
+              ctx.shadowColor = pColor;
+              ctx.shadowBlur = 8;
+              ctx.fill();
+              ctx.shadowBlur = 0;
+            }
+          }
+          ctx.restore();
+        });
+
+        // 3. Draw Shaped Nodes + Pulsing Outage Ripples
+        GRAPH_NODES.forEach(n => {
+          const vis = isNodeVisible(n);
+          if (graphFilterMode === 'hide' && !vis) return;
+          const filteredOut = !vis;
+          const inOutage = outageOrigin && outageImpacted.has(n.id);
+          const dimmed = filteredOut || (outageOrigin ? !inOutage : (focus && !connected.has(n.id)));
+          const color = inOutage ? '#EF4444' : n.status === 'warn' ? '#F59E0B' : n.status === 'cyan' ? '#38BDF8' : '#22C55E';
+
+          ctx.save();
+          ctx.globalAlpha = dimmed ? 0.18 : 1;
+
+          // Pulsing blast-radius ripple ring on impacted nodes
+          if (inOutage) {
+            const ripple = n.r + ((t * 18) % 16);
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, ripple, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(239,68,68,${(1 - ((ripple - n.r) / 16)) * 0.7})`;
+            ctx.lineWidth = 1.5 / cam.zoom;
+            ctx.stroke();
+          }
+
+          // Obsidian Glass Medallion with Inventory AssetKind Vector Icon
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = isLight ? 'rgba(255,255,255,0.94)' : 'rgba(10,12,16,0.94)';
+          ctx.fill();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = (inOutage || (focus && n.id === focus.id) ? 2.2 : 1.5) / cam.zoom;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = inOutage || (focus && n.id === focus.id) ? 16 : 6;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          drawAssetKindIcon(ctx, n.assetKind, n.x, n.y, n.r * 0.62, color);
+
+          // Crisp Label
+          ctx.font = `${n.ring === 0 ? '600 12px' : '11px'} ui-monospace, SFMono-Regular, Menlo, monospace`;
+          ctx.fillStyle = isLight ? '#09090B' : '#E4E4E7';
+          ctx.textAlign = 'center';
+          ctx.fillText(n.label, n.x, n.y + n.r + 14);
+          ctx.restore();
+        });
+
+        ctx.restore();
+        graphRaf = requestAnimationFrame(step);
+      }
+
+      stopGodsEye();
+      graphRaf = requestAnimationFrame(step);
+    }
+
+    function stopGodsEye() {
+      if (graphRaf) { cancelAnimationFrame(graphRaf); graphRaf = null; }
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    bind3DTilt();
+
+    setGlass('dark');
+    setBg('topology-horizon');
+    showLanding();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en" data-hud-theme="gold" data-hud-style="hybrid" data-hud-bg="canvas-live" data-glass="glass" data-hud-archetype="temporal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONOS // Spatial Intelligence &amp; Temporal OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================================================
+       CHRONOS // Film-Grade Optical Glass HUD + Full Multi-View Site Map
+       ======================================================================== */
+    :root {
+      color-scheme: dark;
+
+      --hud-hue: 39;
+      --hud-accent: #EFC26A;
+      --hud-accent-rgb: 239, 194, 106;
+      --hud-accent-2: #52D6B8;
+      --hud-accent-2-rgb: 82, 214, 184;
+      --hud-accent-contrast: #120C03;
+
+      --hud-bg: #040507;
+      --hud-text: #F5F2EB;
+      --hud-text-secondary: #A9A295;
+      --hud-text-muted: #706B61;
+
+      --hud-ok: #52D6B8;
+      --hud-warn: #EFC26A;
+      --hud-alert: #E56B6F;
+
+      /* Luxury Optical Glass Material (VisionOS / Territory Studio grade) */
+      --hud-glass-bg: rgba(11, 12, 15, 0.44);
+      --hud-glass-bg-elevated: rgba(14, 15, 19, 0.62);
+      --hud-glass-bg-solid: #0E0F13;
+      --hud-glass-blur: 24px;
+      --hud-glass-saturate: 1.6;
+      --hud-glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.58), 0 2px 10px rgba(0, 0, 0, 0.35);
+      --hud-surface-subtle: rgba(255, 255, 255, 0.032);
+      --hud-surface-hover: rgba(var(--hud-accent-rgb), 0.085);
+      --hud-hairline: rgba(255, 255, 255, 0.075);
+      --hud-hairline-accent: rgba(var(--hud-accent-rgb), 0.28);
+
+      --hud-radius: 18px;
+      --hud-radius-sm: 10px;
+      --hud-chamfer: 0px;
+
+      --hud-font-display: "Cinzel", Georgia, serif;
+      --hud-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --hud-font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --hud-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --px: 0;
+      --py: 0;
+      --hud-wing-angle: 9deg;
+    }
+
+    /* 6 Refined Color Palettes */
+    :root[data-hud-theme="gold"]    { --hud-hue: 39;  --hud-accent: #EFC26A; --hud-accent-rgb: 239, 194, 106; --hud-accent-2: #52D6B8; --hud-accent-2-rgb: 82, 214, 184;  --hud-accent-contrast: #120C03; }
+    :root[data-hud-theme="emerald"] { --hud-hue: 158; --hud-accent: #52D6B8; --hud-accent-rgb: 82, 214, 184;  --hud-accent-2: #EFC26A; --hud-accent-2-rgb: 239, 194, 106; --hud-accent-contrast: #031510; }
+    :root[data-hud-theme="cyan"]    { --hud-hue: 194; --hud-accent: #6AD8F5; --hud-accent-rgb: 106, 216, 245; --hud-accent-2: #A78BFA; --hud-accent-2-rgb: 167, 139, 250; --hud-accent-contrast: #031117; }
+    :root[data-hud-theme="crimson"] { --hud-hue: 356; --hud-accent: #E87478; --hud-accent-rgb: 232, 116, 120; --hud-accent-2: #EFC26A; --hud-accent-2-rgb: 239, 194, 106; --hud-accent-contrast: #180506; }
+    :root[data-hud-theme="cobalt"]  { --hud-hue: 217; --hud-accent: #74A8F8; --hud-accent-rgb: 116, 168, 248; --hud-accent-2: #52D6B8; --hud-accent-2-rgb: 82, 214, 184;  --hud-accent-contrast: #040D1B; }
+    :root[data-hud-theme="frost"]   { --hud-hue: 210; --hud-accent: #E5E9F0; --hud-accent-rgb: 229, 233, 240; --hud-accent-2: #EFC26A; --hud-accent-2-rgb: 239, 194, 106; --hud-accent-contrast: #0A0C10; }
+
+    /* 3 Glass Canopy Geometries */
+    :root[data-hud-style="hybrid"] {
+      --hud-radius: 18px;
+      --hud-radius-sm: 10px;
+      --hud-glass-blur: 24px;
+      --hud-glass-bg: rgba(11, 12, 15, 0.44);
+    }
+    :root[data-hud-style="liquid"] {
+      --hud-radius: 28px;
+      --hud-radius-sm: 16px;
+      --hud-glass-blur: 30px;
+      --hud-glass-saturate: 1.85;
+      --hud-glass-bg: rgba(18, 20, 26, 0.30);
+    }
+    :root[data-hud-style="tactical"] {
+      --hud-radius: 3px;
+      --hud-radius-sm: 3px;
+      --hud-chamfer: 14px;
+      --hud-glass-blur: 16px;
+      --hud-glass-bg: rgba(9, 10, 13, 0.56);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--hud-bg);
+      color: var(--hud-text);
+      font-family: var(--hud-font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================================================
+       LAYER 0: Volumetric 3D WebGL Stage + Ambient Depth + Subtle Film Grain
+       ======================================================================== */
+    .hud-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(55% 48% at 50% 48%, rgba(var(--hud-accent-rgb), 0.11), #040507 74%);
+    }
+    .hud-stage > * { position: absolute; inset: 0; transition: opacity 420ms var(--hud-ease); }
+    #three-canvas { width: 100%; height: 100%; display: block; }
+
+    .hud-bg-mesh {
+      pointer-events: none;
+      background:
+        radial-gradient(48% 42% at 50% 50%, rgba(var(--hud-accent-rgb), 0.14), transparent 72%),
+        radial-gradient(38% 36% at 18% 76%, rgba(var(--hud-accent-2-rgb), 0.08), transparent 70%),
+        radial-gradient(38% 36% at 82% 24%, rgba(var(--hud-accent-rgb), 0.07), transparent 70%);
+    }
+    .hud-bg-grid {
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(var(--hud-accent-rgb), 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(var(--hud-accent-rgb), 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 68% at 50% 50%, #000 18%, transparent 100%);
+      mask-image: radial-gradient(ellipse 75% 68% at 50% 50%, #000 18%, transparent 100%);
+    }
+
+    .hud-bg-scene {
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(95% 75% at 50% 52%, rgba(var(--hud-accent-rgb), 0.22) 0%, rgba(var(--hud-accent-2-rgb), 0.10) 35%, rgba(6, 8, 12, 0.94) 70%, #030406 100%);
+    }
+    .hud-bg-scene svg { width: 100%; height: 100%; display: block; }
+
+    :root[data-hud-bg="canvas-live"] .hud-bg-scene { opacity: 0; }
+    :root[data-hud-bg="canvas-live"] #three-canvas { opacity: 1; }
+    :root[data-hud-bg="mesh-grid"] #three-canvas   { opacity: 0.28; }
+    :root[data-hud-bg="mesh-grid"] .hud-bg-scene   { opacity: 0; }
+    :root[data-hud-bg="scene-depth"] .hud-bg-scene { opacity: 1; }
+    :root[data-hud-bg="scene-depth"] #three-canvas { opacity: 0.92; mix-blend-mode: screen; }
+
+    /* Atmospheric Vignette + Micro-Grain (eliminates flat digital banding) */
+    .hud-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, transparent 44%, rgba(2, 3, 5, 0.78) 100%);
+    }
+
+    /* ========================================================================
+       Beveled Optical Glass Surface (Gradient Rim + Specular Top Edge)
+       ======================================================================== */
+    .hud-glass {
+      pointer-events: auto;
+      position: relative;
+      background: var(--hud-glass-bg);
+      -webkit-backdrop-filter: blur(var(--hud-glass-blur)) saturate(var(--hud-glass-saturate));
+      backdrop-filter: blur(var(--hud-glass-blur)) saturate(var(--hud-glass-saturate));
+      border-radius: var(--hud-radius);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(var(--hud-accent-rgb), 0.08),
+        var(--hud-glass-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color 240ms var(--hud-ease), background 240ms var(--hud-ease), border-radius 240ms var(--hud-ease);
+    }
+
+    /* Subtle directional optical sheen across the glass edge */
+    .hud-glass::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(var(--hud-accent-rgb), 0.22) 28%,
+        rgba(255, 255, 255, 0.03) 60%,
+        rgba(var(--hud-accent-2-rgb), 0.14) 100%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    :root[data-hud-style="tactical"] .hud-glass {
+      clip-path: polygon(
+        var(--hud-chamfer) 0, 100% 0, 100% calc(100% - var(--hud-chamfer)),
+        calc(100% - var(--hud-chamfer)) 100%, 0 100%, 0 var(--hud-chamfer)
+      );
+      border-radius: 0;
+    }
+
+    .hud-inner {
+      background: var(--hud-surface-subtle);
+      border: 1px solid var(--hud-hairline);
+      border-radius: var(--hud-radius-sm);
+      transition: background 160ms var(--hud-ease), border-color 160ms var(--hud-ease);
+    }
+    .hud-inner--interactive { cursor: pointer; }
+    .hud-inner--interactive:hover { background: var(--hud-surface-hover); border-color: var(--hud-hairline-accent); }
+    .hud-inner--active { background: rgba(var(--hud-accent-rgb), 0.11); border-color: rgba(var(--hud-accent-rgb), 0.45); }
+
+    .hud-mono { font-family: var(--hud-font-mono); font-variant-numeric: tabular-nums; }
+
+    /* ========================================================================
+       LAYER 1: Delicate Visor Optical Scale (Shown on Overview, dimmed on Sub-views)
+       ======================================================================== */
+    .visor-optics {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 320ms var(--hud-ease);
+    }
+    :root[data-hud-optics="off"] .visor-optics { opacity: 0; }
+    body[data-route]:not([data-route="overview"]) .visor-optics { opacity: 0.16; }
+
+    .chrono-ruler {
+      position: absolute;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 54vw);
+      height: 24px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(var(--hud-accent-rgb), 0.18);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    }
+    .chrono-track {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 28px;
+      height: 100%;
+      padding-bottom: 4px;
+      font-family: var(--hud-font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      color: rgba(var(--hud-accent-rgb), 0.62);
+      transform: translateX(calc(var(--px) * -22px));
+      transition: transform 100ms linear;
+      white-space: nowrap;
+    }
+    .chrono-diamond {
+      position: absolute;
+      top: 99px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      background: var(--hud-accent);
+      transform: translateX(-50%) rotate(45deg);
+      box-shadow: 0 0 12px rgba(var(--hud-accent-rgb), 0.85);
+    }
+
+    /* 3D-Projected Floating Server Node Callouts */
+    .node-labels-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 280ms var(--hud-ease);
+    }
+    body:not([data-route="overview"]) .node-labels-layer,
+    :root[data-hud-archetype="synthezoid"] .node-labels-layer {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .node-callout {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      background: rgba(9, 10, 14, 0.62);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 180ms var(--hud-ease), background 180ms var(--hud-ease), transform 180ms var(--hud-ease);
+    }
+    .node-callout::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 1px;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(var(--hud-accent-rgb), 0.55), transparent);
+    }
+    .node-callout:hover,
+    .node-callout[data-selected="true"] {
+      border-color: rgba(var(--hud-accent-rgb), 0.65);
+      background: rgba(15, 17, 22, 0.82);
+    }
+    .node-callout__name {
+      font-family: var(--hud-font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.11em;
+      color: var(--hud-text);
+    }
+    .node-callout__meta {
+      font-family: var(--hud-font-mono);
+      font-size: 0.60rem;
+      color: var(--hud-text-secondary);
+    }
+
+    /* ========================================================================
+       LAYER 2: Global Navigation Shell & Multi-View Site Map
+       ======================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100dvh;
+      padding: 16px 28px 20px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+      perspective: 1600px;
+      pointer-events: none;
+    }
+
+    /* Primary Global Navigation Header (Brand · 4-Route Pill Nav · Search ⌘K) */
+    .global-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .nav-brand {
+      pointer-events: auto;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 16px 8px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    .nav-brand__mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--hud-accent-rgb), 0.30), rgba(var(--hud-accent-rgb), 0.04));
+      border: 1px solid rgba(var(--hud-accent-rgb), 0.45);
+      color: var(--hud-accent);
+    }
+    .nav-brand__name {
+      font-family: var(--hud-font-display);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--hud-text);
+    }
+
+    /* Center Floating VisionOS-Style Navigation Pill */
+    .nav-pills {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 9999px;
+    }
+    .nav-link {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--hud-text-secondary);
+      font-family: var(--hud-font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: color 180ms var(--hud-ease), background 180ms var(--hud-ease);
+    }
+    .nav-link:hover { color: var(--hud-text); }
+    .nav-link[aria-current="page"] {
+      color: var(--hud-text);
+      background: rgba(var(--hud-accent-rgb), 0.16);
+      box-shadow: inset 0 0 0 1px rgba(var(--hud-accent-rgb), 0.34);
+    }
+
+    /* Right Utility Cluster: Command Palette Trigger (⌘K) + Live Status */
+    .nav-right {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      color: var(--hud-text-secondary);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .cmd-trigger:hover { color: var(--hud-text); border-color: rgba(var(--hud-accent-rgb), 0.38); }
+    .cmd-kbd {
+      font-family: var(--hud-font-mono);
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--hud-accent);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--hud-ok);
+      box-shadow: 0 0 8px var(--hud-ok);
+    }
+    .status-dot--warn  { background: var(--hud-warn);  box-shadow: 0 0 8px var(--hud-warn); }
+    .status-dot--alert { background: var(--hud-alert); box-shadow: 0 0 8px var(--hud-alert); }
+
+    /* ========================================================================
+       VIEWS CONTAINER (4 Full Interactive Site Map Views)
+       ======================================================================== */
+    .view {
+      display: none;
+      min-height: 0;
+      animation: view-in 260ms var(--hud-ease);
+    }
+    .view[data-active="true"] { display: grid; }
+    @keyframes view-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- VIEW 1: OVERVIEW (Spatial 3D Cockpit) --- */
+    .view-overview {
+      grid-template-columns: 296px 1fr 296px;
+      align-items: center;
+      gap: 20px;
+      transform-style: preserve-3d;
+    }
+
+    .hud-wing {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 140ms linear;
+    }
+    .hud-wing--left  { transform: rotateY(calc(var(--hud-wing-angle) + var(--px) * -3deg)) rotateX(calc(var(--py) * 2deg)); }
+    .hud-wing--right { transform: rotateY(calc(var(--hud-wing-angle) * -1 + var(--px) * -3deg)) rotateX(calc(var(--py) * 2deg)); }
+
+    .pane { padding: 18px 20px; }
+    .pane__eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--hud-font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--hud-accent);
+      margin-bottom: 14px;
+    }
+
+    .list-row {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .list-row:last-child { margin-bottom: 0; }
+    .list-row__name { font-size: 0.80rem; font-weight: 500; color: var(--hud-text); }
+    .list-row__sub  { font-size: 0.68rem; color: var(--hud-text-secondary); margin-top: 2px; }
+
+    .kv-list { display: flex; flex-direction: column; gap: 10px; }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hud-hairline);
+    }
+    .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv-row__k { font-size: 0.72rem; color: var(--hud-text-secondary); }
+    .kv-row__v { font-size: 0.96rem; font-weight: 500; color: var(--hud-text); }
+    .kv-row__u { font-size: 0.68rem; color: var(--hud-accent); margin-left: 3px; }
+
+    #wave-canvas { width: 100%; height: 64px; display: block; }
+
+    /* Center subtle caption & quick actions on Overview */
+    .overview-footer {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      transition: opacity 220ms var(--hud-ease), transform 220ms var(--hud-ease);
+    }
+    body:not([data-route="overview"]) .overview-footer {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(12px);
+    }
+
+    .hud-btn {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      font-family: var(--hud-font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 150ms var(--hud-ease), border-color 150ms var(--hud-ease);
+    }
+    .hud-btn--primary {
+      background: var(--hud-accent);
+      color: var(--hud-accent-contrast);
+      border: 1px solid transparent;
+    }
+    .hud-btn--primary:hover { filter: brightness(1.08); }
+    .hud-btn--ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--hud-text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hud-btn--ghost:hover { border-color: rgba(var(--hud-accent-rgb), 0.45); color: var(--hud-accent); }
+
+    /* --- SUB-VIEW WORKSPACE SHELL (Network, Timeline, Agents) --- */
+    .view-workspace {
+      grid-template-rows: auto auto;
+      gap: 18px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 12px auto 24px;
+      align-content: start;
+      align-items: start;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--hud-accent-rgb), 0.25) transparent;
+    }
+
+    .workspace-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 4px 4px 0;
+      pointer-events: auto;
+    }
+    .breadcrumb {
+      font-family: var(--hud-font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--hud-accent);
+      margin-bottom: 6px;
+    }
+    .workspace-title {
+      margin: 0;
+      font-family: var(--hud-font-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+    }
+    .workspace-sub {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--hud-text-secondary);
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+    }
+    .filter-tab {
+      background: transparent;
+      border: none;
+      color: var(--hud-text-secondary);
+      font-size: 0.74rem;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    .filter-tab[aria-pressed="true"] {
+      background: rgba(var(--hud-accent-rgb), 0.16);
+      color: var(--hud-accent);
+    }
+
+    /* Clean Optical Glass Data Table (Network View) */
+    .glass-table-wrap {
+      padding: 6px 0;
+      overflow-x: auto;
+      max-height: calc(100dvh - 220px);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--hud-accent-rgb), 0.25) transparent;
+    }
+    .glass-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .glass-table th {
+      text-align: left;
+      padding: 12px 20px;
+      font-family: var(--hud-font-mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hud-text-muted);
+      border-bottom: 1px solid var(--hud-hairline);
+    }
+    .glass-table th.num, .glass-table td.num { text-align: right; }
+    .glass-table td {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      color: var(--hud-text);
+    }
+    .glass-table tbody tr {
+      cursor: pointer;
+      transition: background 140ms var(--hud-ease);
+    }
+    .glass-table tbody tr:hover { background: var(--hud-surface-hover); }
+
+    /* Agents Grid */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+      align-content: start;
+      padding: 2px;
+    }
+    .agent-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .agent-card__top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .agent-card__name { font-size: 0.96rem; font-weight: 600; }
+    .agent-card__role { font-size: 0.74rem; color: var(--hud-text-secondary); margin-top: 2px; }
+    .agent-card__task { font-size: 0.78rem; color: var(--hud-text-secondary); line-height: 1.5; }
+    .agent-bar { height: 3px; border-radius: 9999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .agent-bar__fill { height: 100%; background: linear-gradient(90deg, var(--hud-accent-2), var(--hud-accent)); }
+
+    /* Timeline Ledger View */
+    .timeline-list {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 110px 24px 1fr auto;
+      gap: 16px;
+      align-items: start;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-top: 5px;
+      background: var(--hud-accent);
+      box-shadow: 0 0 12px rgba(var(--hud-accent-rgb), 0.75);
+    }
+    .tl-title { font-size: 0.88rem; font-weight: 500; }
+    .tl-desc  { font-size: 0.76rem; color: var(--hud-text-secondary); margin-top: 4px; }
+
+    /* ========================================================================
+       ⌘K SPATIAL COMMAND PALETTE MODAL
+       ======================================================================== */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 4, 7, 0.58);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: start center;
+      padding-top: 14vh;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--hud-ease);
+    }
+    .cmd-backdrop[data-open="true"] { opacity: 1; pointer-events: auto; }
+
+    .cmd-modal {
+      width: min(560px, calc(100vw - 32px));
+      padding: 14px;
+      background: var(--hud-glass-bg-elevated);
+      transform: translateY(-8px) scale(0.98);
+      transition: transform 200ms var(--hud-ease);
+    }
+    .cmd-backdrop[data-open="true"] .cmd-modal { transform: translateY(0) scale(1); }
+
+    .cmd-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hud-hairline);
+      padding: 10px 12px 14px;
+      color: var(--hud-text);
+      font-family: var(--hud-font-sans);
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .cmd-input::placeholder { color: var(--hud-text-muted); }
+
+    .cmd-results {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .cmd-item {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--hud-radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--hud-text);
+      font: inherit;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cmd-item:hover { background: var(--hud-surface-hover); border-color: var(--hud-hairline-accent); }
+    .cmd-item__hint { font-family: var(--hud-font-mono); font-size: 0.66rem; color: var(--hud-text-muted); }
+
+    /* ========================================================================
+       Bottom-Right Settings Gear + Pop-Up Glass Settings Card
+       ======================================================================== */
+    .hud-settings-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 20px;
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--hud-accent);
+      cursor: pointer;
+      padding: 0;
+      border-radius: 50%;
+    }
+    .hud-settings-fab svg { transition: transform 340ms var(--hud-ease); }
+    .hud-settings-fab:hover svg,
+    .hud-settings-fab[aria-expanded="true"] svg { transform: rotate(60deg); }
+
+    .hud-settings-card {
+      position: fixed;
+      right: 24px;
+      bottom: 76px;
+      z-index: 45;
+      width: 344px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100dvh - 108px);
+      overflow-y: auto;
+      padding: 18px;
+      background: var(--hud-glass-bg-elevated);
+      transform-origin: bottom right;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 200ms var(--hud-ease), transform 220ms var(--hud-ease);
+    }
+    .hud-settings-card[data-open="true"] { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+    .settings-group { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; margin-bottom: 9px; }
+    .settings-group:last-child { margin-bottom: 0; }
+    .settings-label-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hud-text-secondary);
+    }
+    .settings-label-row strong { color: var(--hud-accent); font-weight: 500; }
+
+    .hud-swatches { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hud-swatch {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent;
+      background: var(--swatch); cursor: pointer; padding: 0; transition: transform 140ms var(--hud-ease);
+    }
+    .hud-swatch:hover { transform: scale(1.16); }
+    .hud-swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 12px var(--swatch); }
+
+    .hud-range {
+      width: 100%; height: 4px; border-radius: 9999px; appearance: none;
+      background: rgba(var(--hud-accent-rgb), 0.24); cursor: pointer;
+    }
+    .hud-range--hue { background: linear-gradient(90deg, #e87478, #efc26a, #52d6b8, #6ad8f5, #74a8f8, #c084fc, #e87478); }
+    .hud-range::-webkit-slider-thumb {
+      appearance: none; width: 14px; height: 14px; border-radius: 50%;
+      background: #fff; border: 2px solid var(--hud-bg);
+    }
+
+    .seg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .seg-btn {
+      height: 29px; border-radius: 8px; border: 1px solid var(--hud-hairline);
+      background: rgba(255, 255, 255, 0.025); color: var(--hud-text-secondary);
+      font-family: var(--hud-font-mono); font-size: 0.63rem; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer;
+    }
+    .seg-btn[aria-pressed="true"] { background: rgba(var(--hud-accent-rgb), 0.16); border-color: rgba(var(--hud-accent-rgb), 0.5); color: var(--hud-accent); }
+
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; color: var(--hud-text-secondary); }
+    .toggle-pill {
+      height: 25px; padding: 0 10px; border-radius: 9999px;
+      border: 1px solid rgba(var(--hud-accent-rgb), 0.35); background: rgba(var(--hud-accent-rgb), 0.14);
+      color: var(--hud-accent); font-family: var(--hud-font-mono); font-size: 0.62rem; cursor: pointer;
+    }
+    .toggle-pill[aria-pressed="false"] { background: transparent; border-color: var(--hud-hairline); color: var(--hud-text-muted); }
+
+    .settings-close {
+      background: transparent; border: 1px solid var(--hud-hairline); color: var(--hud-text-secondary);
+      width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; cursor: pointer;
+    }
+
+    /* Persistent Bottom-Left Micro-HUD Strip (All Routes) */
+    .micro-hud-strip {
+      position: fixed;
+      left: 24px;
+      bottom: 20px;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-family: var(--hud-font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      color: var(--hud-text-secondary);
+    }
+    .micro-hud-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--hud-text);
+      font: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .micro-hud-btn:hover { color: var(--hud-accent); }
+    .micro-hud-sep { width: 1px; height: 14px; background: var(--hud-hairline); }
+    .micro-hud-keys { color: var(--hud-text-muted); font-size: 0.62rem; }
+
+    /* Slide-Over Glass Inspector Drawer */
+    .hud-inspector {
+      position: fixed;
+      top: 90px;
+      right: 24px;
+      width: 344px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100dvh - 180px);
+      z-index: 38;
+      padding: 20px;
+      background: var(--hud-glass-bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--hud-accent-rgb), 0.25) transparent;
+      opacity: 0;
+      transform: translateX(28px);
+      pointer-events: none;
+      transition: opacity 220ms var(--hud-ease), transform 260ms var(--hud-ease);
+    }
+    .hud-inspector[data-open="true"] {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    body[data-inspector="open"] .hud-wing--right {
+      opacity: 0.10;
+      pointer-events: none;
+    }
+    .inspector-title {
+      margin: 2px 0 0;
+      font-family: var(--hud-font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+    }
+    .inspector-log {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.70rem;
+      line-height: 1.45;
+      color: var(--hud-text-secondary);
+    }
+    .inspector-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 8px;
+    }
+
+    /* Right-Click Radial Action Menu on 3D Server Rings */
+    .radial-menu {
+      position: fixed;
+      z-index: 55;
+      width: 210px;
+      height: 210px;
+      transform: translate(-50%, -50%) scale(0.86);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms var(--hud-ease), transform 180ms var(--hud-ease);
+    }
+    .radial-menu[data-open="true"] {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+    .radial-ring-bg {
+      position: absolute;
+      inset: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(var(--hud-accent-rgb), 0.30);
+      background: radial-gradient(circle, rgba(10, 12, 16, 0.25) 35%, rgba(10, 12, 16, 0.72) 100%);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      pointer-events: none;
+    }
+    .radial-center-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--hud-accent);
+      box-shadow: 0 0 12px rgba(var(--hud-accent-rgb), 0.85);
+      pointer-events: none;
+    }
+    .radial-node {
+      position: absolute;
+      min-width: 78px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      background: rgba(12, 14, 19, 0.88);
+      border: 1px solid rgba(var(--hud-accent-rgb), 0.38);
+      color: var(--hud-text);
+      font-family: var(--hud-font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 140ms var(--hud-ease), border-color 140ms var(--hud-ease), transform 140ms var(--hud-ease);
+    }
+    .radial-node:hover {
+      background: rgba(var(--hud-accent-rgb), 0.22);
+      border-color: var(--hud-accent);
+      color: var(--hud-accent);
+    }
+    .radial-node--n { top: 4px; left: 50%; transform: translateX(-50%); }
+    .radial-node--e { right: -10px; top: 50%; transform: translateY(-50%); }
+    .radial-node--s { bottom: 4px; left: 50%; transform: translateX(-50%); }
+    .radial-node--w { left: -10px; top: 50%; transform: translateY(-50%); }
+
+    .breadcrumb-link {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--hud-text-secondary);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+    .breadcrumb-link:hover { color: var(--hud-accent); }
+
+    :focus-visible { outline: 2px solid var(--hud-accent); outline-offset: 2px; }
+    :root[data-glass="solid"] .hud-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--hud-glass-bg-solid); }
+    @media (prefers-reduced-transparency: reduce) { .hud-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--hud-glass-bg-solid); } }
+
+    @media (max-width: 1080px) {
+      body { overflow-y: auto; }
+      .app-shell { height: auto; perspective: none; padding: 12px; }
+      .global-nav { grid-template-columns: 1fr; justify-items: center; }
+      .view-overview, .agents-grid { grid-template-columns: 1fr; }
+      .hud-wing--left, .hud-wing--right { transform: none; }
+      .chrono-ruler, .chrono-diamond { display: none; }
+    }
+  </style>
+</head>
+<body data-route="overview">
+  <!-- LAYER 0: Volumetric 3D WebGL Temporal Loom / Vision Synthezoid Stage -->
+  <div class="hud-stage" aria-hidden="true">
+    <div class="hud-bg-scene">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="astralGlow" cx="50%" cy="50%" r="58%">
+            <stop offset="0%" stop-color="rgb(var(--hud-accent-rgb))" stop-opacity="0.30" />
+            <stop offset="45%" stop-color="rgb(var(--hud-accent-2-rgb))" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#040507" stop-opacity="1" />
+          </radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#astralGlow)" />
+      </svg>
+    </div>
+    <div class="hud-bg-mesh"></div>
+    <div class="hud-bg-grid"></div>
+    <canvas id="three-canvas"></canvas>
+  </div>
+  <div class="hud-atmosphere" aria-hidden="true"></div>
+
+  <!-- LAYER 1: Subtle Chronological Ruler (Overview Only) -->
+  <div class="visor-optics" aria-hidden="true">
+    <div class="chrono-ruler">
+      <div class="chrono-track">
+        <span>T-0400</span><span>·</span><span>T-0200</span><span>·</span><span>T-0100</span><span>·</span>
+        <span style="color:var(--hud-accent);font-weight:500;">NEXUS 00.000</span>
+        <span>·</span><span>T+0100</span><span>·</span><span>T+0200</span><span>·</span><span>T+0400</span>
+      </div>
+    </div>
+    <div class="chrono-diamond"></div>
+  </div>
+
+  <!-- LAYER 1B: 3D-Projected Server Node Callout Labels -->
+  <div id="node-labels-layer" class="node-labels-layer"></div>
+
+  <!-- LAYER 2: Global Navigation & Multi-View Site Map -->
+  <div class="app-shell">
+    <header class="global-nav">
+      <!-- Brand Home Trigger -->
+      <button type="button" class="hud-glass nav-brand" data-nav="overview" aria-label="Chronos Home">
+        <span class="nav-brand__mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2L20 12L12 22L4 12Z" />
+            <circle cx="12" cy="12" r="2.2" />
+          </svg>
+        </span>
+        <span class="nav-brand__name">CHRONOS</span>
+      </button>
+
+      <!-- Primary 4-Route Site Map Navigation -->
+      <nav class="hud-glass nav-pills" aria-label="Primary navigation">
+        <button type="button" class="nav-link" data-nav="overview" aria-current="page">Overview</button>
+        <button type="button" class="nav-link" data-nav="network">Network</button>
+        <button type="button" class="nav-link" data-nav="timeline">Timeline</button>
+        <button type="button" class="nav-link" data-nav="agents">Agents</button>
+      </nav>
+
+      <!-- Command Palette Trigger (⌘K) -->
+      <div class="nav-right">
+        <button id="cmd-open" type="button" class="hud-glass cmd-trigger" aria-label="Open command palette">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+          </svg>
+          <span>Navigate or run…</span>
+          <kbd class="cmd-kbd">⌘K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         VIEW 1: OVERVIEW (Spatial 3D Manifold + Delicate Wing Summaries)
+         ==================================================================== -->
+    <main id="view-overview" class="view view-overview" data-active="true">
+      <aside class="hud-wing hud-wing--left">
+        <section class="hud-glass pane">
+          <div class="pane__eyebrow">
+            <span>Server Nodes</span>
+            <span class="hud-mono" style="color:var(--hud-text-secondary);">4 RINGS LIVE</span>
+          </div>
+          <div id="overview-branches"></div>
+        </section>
+
+        <section class="hud-glass pane">
+          <div class="pane__eyebrow">
+            <span id="ov-node-label">616-ALPHA TELEMETRY</span>
+            <span id="ov-status-text" style="color:var(--hud-ok);">NOMINAL</span>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span class="kv-row__k">Divergence</span><span class="kv-row__v hud-mono"><span id="m-div">+0.004</span><span class="kv-row__u">γ</span></span></div>
+            <div class="kv-row"><span class="kv-row__k">Throughput</span><span class="kv-row__v hud-mono"><span id="m-flux">1.428</span><span class="kv-row__u">THz</span></span></div>
+            <div class="kv-row"><span class="kv-row__k">Health Score</span><span class="kv-row__v hud-mono"><span id="m-margin">99.94</span><span class="kv-row__u">%</span></span></div>
+          </div>
+        </section>
+      </aside>
+
+      <div aria-hidden="true"></div>
+
+      <aside class="hud-wing hud-wing--right">
+        <section class="hud-glass pane">
+          <div class="pane__eyebrow">
+            <span>Harmonic Phase</span>
+            <span id="wave-hz" class="hud-mono" style="color:var(--hud-text-secondary);">432.8 Hz</span>
+          </div>
+          <canvas id="wave-canvas"></canvas>
+        </section>
+
+        <section class="hud-glass pane">
+          <div class="pane__eyebrow">
+            <span>Quick Navigation</span>
+            <span class="hud-mono" style="color:var(--hud-text-muted);">SITE MAP</span>
+          </div>
+          <button type="button" class="hud-inner hud-inner--interactive list-row" data-nav="network">
+            <div><div class="list-row__name">Node Topology</div><div class="list-row__sub">12 active temporal relays</div></div>
+            <span class="hud-mono" style="color:var(--hud-accent);font-size:0.74rem;">→</span>
+          </button>
+          <button type="button" class="hud-inner hud-inner--interactive list-row" data-nav="timeline">
+            <div><div class="list-row__name">Event Chronicle</div><div class="list-row__sub">Live audit &amp; branch ledger</div></div>
+            <span class="hud-mono" style="color:var(--hud-accent);font-size:0.74rem;">→</span>
+          </button>
+          <button type="button" class="hud-inner hud-inner--interactive list-row" data-nav="agents">
+            <div><div class="list-row__name">Autonomous Crew</div><div class="list-row__sub">6 agents harmonizing</div></div>
+            <span class="hud-mono" style="color:var(--hud-accent);font-size:0.74rem;">→</span>
+          </button>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ====================================================================
+         VIEW 2: NETWORK (Full-Width Optical Glass Data Table)
+         ==================================================================== -->
+    <section id="view-network" class="view view-workspace" data-active="false" aria-labelledby="net-title">
+      <div class="workspace-header">
+        <div>
+          <div class="breadcrumb"><button type="button" class="breadcrumb-link" data-nav="overview">CHRONOS</button> / NETWORK</div>
+          <h1 id="net-title" class="workspace-title">Relay Topology</h1>
+          <p class="workspace-sub">Real-time node latency, harmonic coherence, and temporal drift across active clusters. Click any row to inspect.</p>
+        </div>
+        <div class="hud-glass filter-tabs" role="group" aria-label="Filter regions">
+          <button type="button" class="filter-tab" data-net-filter="all" aria-pressed="true">All Regions</button>
+          <button type="button" class="filter-tab" data-net-filter="nominal" aria-pressed="false">Nominal</button>
+          <button type="button" class="filter-tab" data-net-filter="attention" aria-pressed="false">Attention</button>
+        </div>
+      </div>
+
+      <div class="hud-glass glass-table-wrap">
+        <table class="glass-table">
+          <thead>
+            <tr>
+              <th>Node Identifier</th>
+              <th>Sector</th>
+              <th>Status</th>
+              <th class="num">Divergence</th>
+              <th class="num">Throughput</th>
+              <th class="num">Latency</th>
+            </tr>
+          </thead>
+          <tbody id="network-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: TIMELINE (Chronological Audit & Branch Ledger)
+         ==================================================================== -->
+    <section id="view-timeline" class="view view-workspace" data-active="false" aria-labelledby="tl-title">
+      <div class="workspace-header">
+        <div>
+          <div class="breadcrumb"><button type="button" class="breadcrumb-link" data-nav="overview">CHRONOS</button> / TIMELINE</div>
+          <h1 id="tl-title" class="workspace-title">Chronicle Ledger</h1>
+          <p class="workspace-sub">Immutable sequence of branch locks, harmonic calibrations, and autonomous interventions.</p>
+        </div>
+        <button type="button" class="hud-btn hud-btn--primary" data-cmd="branch">+ Record Branch Event</button>
+      </div>
+
+      <div id="timeline-ledger" class="hud-glass timeline-list"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: AGENTS (Autonomous Crew Workspace)
+         ==================================================================== -->
+    <section id="view-agents" class="view view-workspace" data-active="false" aria-labelledby="ag-title">
+      <div class="workspace-header">
+        <div>
+          <div class="breadcrumb"><button type="button" class="breadcrumb-link" data-nav="overview">CHRONOS</button> / AGENTS</div>
+          <h1 id="ag-title" class="workspace-title">Autonomous Crew</h1>
+          <p class="workspace-sub">Specialized reasoning and telemetry agents operating continuously across the manifold. Click any agent to inspect.</p>
+        </div>
+        <button type="button" class="hud-btn hud-btn--ghost" data-nav="overview">Return to 3D Manifold</button>
+      </div>
+
+      <div id="agents-grid" class="agents-grid"></div>
+    </section>
+  </div>
+
+  <!-- Persistent Bottom-Left Micro-HUD Telemetry Strip (Visible on All Routes) -->
+  <div class="hud-glass micro-hud-strip" aria-label="Persistent HUD status">
+    <button id="micro-lock-btn" type="button" class="micro-hud-btn" title="Open Inspector (I)">
+      <span id="micro-dot" class="status-dot"></span>
+      <span id="micro-node">616-ALPHA</span>
+    </button>
+    <span class="micro-hud-sep"></span>
+    <span id="micro-latency">4.2 ms</span>
+    <span class="micro-hud-sep"></span>
+    <span class="micro-hud-keys">1-4 Views · [ ] Rings · I Inspect</span>
+  </div>
+
+  <!-- Slide-Over Glass Inspector Drawer -->
+  <aside id="hud-inspector" class="hud-glass hud-inspector" role="dialog" aria-labelledby="insp-title" data-open="false">
+    <div class="pane__eyebrow" style="margin-bottom:0;">
+      <span id="insp-breadcrumb">NODE INSPECTOR</span>
+      <button id="insp-close" type="button" class="settings-close" aria-label="Close inspector">&times;</button>
+    </div>
+    <div>
+      <h2 id="insp-title" class="inspector-title">616-ALPHA</h2>
+      <div id="insp-sub" class="hud-mono" style="font-size:0.70rem;color:var(--hud-text-secondary);margin-top:4px;">Prime Loom · Nominal</div>
+    </div>
+    <div id="insp-metrics" class="hud-inner kv-list" style="padding:12px 14px;"></div>
+    <div>
+      <div class="pane__eyebrow" style="margin-bottom:8px;"><span>Recent Activity</span></div>
+      <div id="insp-log" class="hud-inner inspector-log hud-mono"></div>
+    </div>
+    <div id="insp-actions" class="inspector-actions"></div>
+  </aside>
+
+  <!-- Right-Click Radial Action Menu for 3D Server Rings -->
+  <div id="radial-menu" class="radial-menu" role="menu" aria-label="Node quick actions" data-open="false">
+    <div class="radial-ring-bg"></div>
+    <div class="radial-center-dot"></div>
+    <button type="button" class="radial-node radial-node--n" data-radial="inspect" role="menuitem">Inspect</button>
+    <button type="button" class="radial-node radial-node--e" data-radial="network" role="menuitem">Network</button>
+    <button type="button" class="radial-node radial-node--s" data-radial="health"  role="menuitem">Health</button>
+    <button type="button" class="radial-node radial-node--w" data-radial="logs"    role="menuitem">Logs</button>
+  </div>
+
+  <!-- Overview Floating Action Bar -->
+  <div class="hud-glass overview-footer">
+    <button type="button" class="hud-btn hud-btn--primary" data-cmd="stabilize">Pulse Activity</button>
+    <button type="button" class="hud-btn hud-btn--ghost" data-cmd="cycle-health">Cycle Node Health</button>
+    <button type="button" class="hud-btn hud-btn--ghost" data-cmd="branch">Spawn Branch</button>
+    <span style="width:1px;height:18px;background:var(--hud-hairline);"></span>
+    <span id="utc-clock" class="hud-mono" style="font-size:0.72rem;color:var(--hud-text-secondary);padding:0 4px;">00:00:00 UTC</span>
+  </div>
+
+  <!-- ⌘K Spatial Command Palette -->
+  <div id="cmd-backdrop" class="cmd-backdrop" data-open="false" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="hud-glass cmd-modal">
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to Overview, Network, Timeline, Agents, or switch 3D mode…" autocomplete="off" />
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Floating Settings Gear -->
+  <button id="settings-fab" type="button" class="hud-glass hud-settings-fab" aria-label="Open HUD settings" aria-expanded="false" aria-controls="settings-card">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+    </svg>
+  </button>
+
+  <!-- Pop-Up Glass Settings Card -->
+  <section id="settings-card" class="hud-glass hud-settings-card" role="dialog" aria-labelledby="settings-title" data-open="false">
+    <div class="pane__eyebrow" style="margin-bottom:12px;">
+      <span id="settings-title">Appearance &amp; Optics</span>
+      <button id="settings-close" type="button" class="settings-close" aria-label="Close settings">&times;</button>
+    </div>
+
+    <div class="hud-inner settings-group">
+      <div class="settings-label-row hud-mono"><span>3D Hologram Mode</span></div>
+      <div class="seg-2">
+        <button type="button" class="seg-btn" data-archetype="temporal"   aria-pressed="true">Loki Time Loom</button>
+        <button type="button" class="seg-btn" data-archetype="synthezoid" aria-pressed="false">Vision Lattice</button>
+      </div>
+    </div>
+
+    <div class="hud-inner settings-group">
+      <div class="settings-label-row hud-mono"><span>Color Spectrum</span><strong id="hue-readout">39° GOLD</strong></div>
+      <div class="hud-swatches">
+        <button class="hud-swatch" data-preset="gold"    aria-label="Chrono Gold"  aria-pressed="true"  style="--swatch:#EFC26A"></button>
+        <button class="hud-swatch" data-preset="emerald" aria-label="Loki Emerald" aria-pressed="false" style="--swatch:#52D6B8"></button>
+        <button class="hud-swatch" data-preset="cyan"    aria-label="Arc Cyan"     aria-pressed="false" style="--swatch:#6AD8F5"></button>
+        <button class="hud-swatch" data-preset="crimson" aria-label="Nexus Red"    aria-pressed="false" style="--swatch:#E87478"></button>
+        <button class="hud-swatch" data-preset="cobalt"  aria-label="Astral Blue"  aria-pressed="false" style="--swatch:#74A8F8"></button>
+        <button class="hud-swatch" data-preset="frost"   aria-label="Ghost Frost"  aria-pressed="false" style="--swatch:#E5E9F0"></button>
+      </div>
+      <input type="range" id="hue-slider" class="hud-range hud-range--hue" min="0" max="360" value="39" aria-label="Custom hue" />
+    </div>
+
+    <div class="hud-inner settings-group">
+      <div class="settings-label-row hud-mono"><span>Glass Geometry</span></div>
+      <div class="seg-3">
+        <button type="button" class="seg-btn" data-style-opt="hybrid"   aria-pressed="true">Hybrid</button>
+        <button type="button" class="seg-btn" data-style-opt="liquid"   aria-pressed="false">Liquid</button>
+        <button type="button" class="seg-btn" data-style-opt="tactical" aria-pressed="false">Tactical</button>
+      </div>
+    </div>
+
+    <div class="hud-inner settings-group">
+      <div class="settings-label-row hud-mono"><span>Integrated Backdrop</span></div>
+      <div class="seg-3">
+        <button type="button" class="seg-btn" data-bg-opt="canvas-live" aria-pressed="true">3D Stage</button>
+        <button type="button" class="seg-btn" data-bg-opt="mesh-grid"   aria-pressed="false">Mesh</button>
+        <button type="button" class="seg-btn" data-bg-opt="scene-depth" aria-pressed="false">Astral</button>
+      </div>
+    </div>
+
+    <div class="hud-inner settings-group">
+      <div class="settings-label-row hud-mono"><span>3D Wing Angle</span><strong id="tilt-readout">9°</strong></div>
+      <input type="range" id="tilt-slider" class="hud-range" min="0" max="18" value="9" aria-label="3D wing angle" />
+    </div>
+
+    <div class="hud-inner settings-group">
+      <div class="toggle-row hud-mono"><span>GLASS TRANSLUCENCY</span><button id="glass-toggle" type="button" class="toggle-pill" aria-pressed="true">FROSTED</button></div>
+      <div class="toggle-row hud-mono"><span>OPTICAL RULER</span><button id="optics-toggle" type="button" class="toggle-pill" aria-pressed="true">VISIBLE</button></div>
+      <div class="toggle-row hud-mono"><span>AUDIO FEEDBACK</span><button id="audio-toggle" type="button" class="toggle-pill" aria-pressed="false">MUTED</button></div>
+    </div>
+  </section>
+
+  <!-- Film-Grade Three.js Volumetric Core + Streaming Photons + Fresnel Shader -->
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+    const BRANCHES = [
+      { id: '616-ALPHA',    sector: 'Prime Loom',    status: 'ok',    label: 'Nominal',   div: '+0.004', flux: '1.428', margin: '99.94', latency: '4.2 ms',  hz: '432.8 Hz' },
+      { id: '199999-NEXUS', sector: 'Outer Ring',    status: 'warn',  label: 'Drifting',  div: '+0.284', flux: '1.892', margin: '91.20', latency: '18.6 ms', hz: '518.4 Hz' },
+      { id: '838-SYNAPSE',  sector: 'Lattice West',  status: 'ok',    label: 'Nominal',   div: '+0.011', flux: '1.310', margin: '99.40', latency: '6.1 ms',  hz: '440.0 Hz' },
+      { id: 'L-09-REDLINE', sector: 'Deep Archive',  status: 'alert', label: 'Threshold', div: '+1.742', flux: '3.104', margin: '64.80', latency: '42.9 ms', hz: '694.2 Hz' },
+      { id: '404-VERDANT',  sector: 'Prime Loom',    status: 'ok',    label: 'Nominal',   div: '+0.002', flux: '1.512', margin: '99.98', latency: '3.8 ms',  hz: '436.0 Hz' },
+      { id: '712-ASTRAL',   sector: 'Lattice East',  status: 'ok',    label: 'Nominal',   div: '+0.009', flux: '1.204', margin: '99.71', latency: '7.4 ms',  hz: '428.2 Hz' },
+    ];
+
+    const AGENTS = [
+      { name: 'Ouroboros-01', role: 'Loom Harmonizer',   status: 'ok',   load: 84, task: 'Balancing phase tension across 11 braided timeline conduits.' },
+      { name: 'Synapse-V',    role: 'Mind Lattice Core', status: 'ok',   load: 62, task: 'Synthesizing cross-branch coherence proofs in real time.' },
+      { name: 'Watcher-09',   role: 'Anomaly Sentinel',  status: 'warn', load: 91, task: 'Monitoring divergence threshold on L-09-REDLINE (+1.742γ).' },
+      { name: 'Relay-Mesh',   role: 'Optical Router',    status: 'ok',   load: 48, task: 'Maintaining sub-5ms optical relay links across Prime Loom.' },
+      { name: 'Chronicle-DB', role: 'Audit Archivist',   status: 'ok',   load: 35, task: 'Indexing immutable temporal checkpoints and state diffs.' },
+      { name: 'Pulse-Synth',  role: 'Resonance Tuner',   status: 'ok',   load: 71, task: 'Modulating 432.8 Hz carrier harmonics across active wings.' },
+    ];
+
+    const LEDGER = [
+      { time: '15:54:12', title: 'Harmonic resonance locked on 616-ALPHA', desc: 'Coherence verified at 99.94% with zero phase jitter across all primary conduits.', tag: 'CALIBRATION' },
+      { time: '15:51:04', title: 'Divergence warning on L-09-REDLINE', desc: 'Watcher-09 flagged branch variance at +1.742γ; automated dampening engaged.', tag: 'THRESHOLD' },
+      { time: '15:46:38', title: 'Optical relay handshake completed', desc: 'Node 404-VERDANT joined Prime Loom cluster at 3.8 ms round-trip latency.', tag: 'TOPOLOGY' },
+      { time: '15:39:19', title: 'Synthezoid neural snapshot archived', desc: 'Chronicle-DB persisted full 3D manifold topology checkpoint #4812.', tag: 'CHECKPOINT' },
+    ];
+
+    let activeRoute = 'overview';
+    let activeBranchIdx = 0;
+    let flyToNodeIdx = -1; // -1 = wide constellation overview; 0..3 = 3D Fly-To focused ring
+    let archetype = 'temporal';
+    let netFilter = 'all';
+    let timeSlipBoost = 0;
+    let pulseEnergy = 0;
+    let audioEnabled = false;
+    let audioCtx = null;
+    let radialTargetIdx = 0;
+
+    /* Opt-In Subtle Web Audio Harmonic Micro-Feedback (Default OFF) */
+    function playHudTone(kind = 'tick') {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = kind === 'chime' ? 'sine' : 'triangle';
+        if (kind === 'chime') {
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(510, now + 0.14);
+          gain.gain.setValueAtTime(0.032, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.23);
+        } else {
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(840, now + 0.045);
+          gain.gain.setValueAtTime(0.022, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.065);
+        }
+      } catch { /* audio blocked */ }
+    }
+
+    /* ======================================================================
+       1. Film-Grade Three.js Stage (Additive Glow Sprites + Dual-Pass Strands + Fresnel Shader)
+       ====================================================================== */
+    const canvas = document.getElementById('three-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x040507, 0.055);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.2, 8.4);
+
+    // Camera choreography targets per site-map route (pulled back for calm breathing room)
+    const CAMERA_TARGETS = {
+      overview: { x: 0,    y: 0.15, z: 11.2 },
+      network:  { x: 0.5,  y: 1.5,  z: 13.8 },
+      timeline: { x: -1.1, y: -0.2, z: 9.8 },
+      agents:   { x: 0,    y: -0.8, z: 13.2 },
+    };
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    const colorPrimary = new THREE.Color('#EFC26A');
+    const colorSecondary = new THREE.Color('#52D6B8');
+    const colorHot = new THREE.Color('#FFF7E0');
+
+    // Soft radial-glow texture (turns every particle into a soft optical photon, never a hard square!)
+    function makeGlowTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0.0, 'rgba(255,255,255,1)');
+      grad.addColorStop(0.25, 'rgba(255,255,255,0.65)');
+      grad.addColorStop(0.6, 'rgba(255,255,255,0.14)');
+      grad.addColorStop(1.0, 'rgba(255,255,255,0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    }
+    const glowTex = makeGlowTexture();
+
+    /* --- ARCHETYPE A: FILM-GRADE LOKI TEMPORAL LOOM --- */
+    const temporalGroup = new THREE.Group();
+    rootGroup.add(temporalGroup);
+
+    const strandCurves = [];
+    const primaryMats = [];
+    const secondaryMats = [];
+
+    // 11 Volumetric Braided Strands (each rendered with bright inner filament + soft additive aura sheath!)
+    for (let s = 0; s < 11; s++) {
+      const pts = [];
+      const phase = (s / 11) * Math.PI * 2;
+      const radius = 0.22 + (s % 4) * 0.13;
+      for (let i = 0; i <= 120; i++) {
+        const u = (i / 120) * 2 - 1;
+        const x = u * 8.4;
+        const twist = u * 5.6 + phase;
+        const waist = 0.36 + 0.64 * Math.pow(Math.abs(u), 1.45);
+        const y = Math.sin(twist) * radius * waist + Math.sin(u * 2.1) * 0.18;
+        const z = Math.cos(twist) * radius * waist;
+        pts.push(new THREE.Vector3(x, y, z));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      strandCurves.push(curve);
+
+      const isSec = s % 3 === 0;
+      const coreMat = new THREE.MeshBasicMaterial({
+        color: s === 0 ? colorHot : (isSec ? colorSecondary : colorPrimary),
+        transparent: true,
+        opacity: s === 0 ? 0.62 : 0.26,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const auraMat = new THREE.MeshBasicMaterial({
+        color: isSec ? colorSecondary : colorPrimary,
+        transparent: true,
+        opacity: s === 0 ? 0.10 : 0.045,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+
+      if (s !== 0) (isSec ? secondaryMats : primaryMats).push(coreMat);
+      (isSec ? secondaryMats : primaryMats).push(auraMat);
+
+      temporalGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 120, s === 0 ? 0.012 : 0.0055, 6, false), coreMat));
+      temporalGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 90,  s === 0 ? 0.062 : 0.028, 6, false), auraMat));
+    }
+
+    // 240 Delicate Luminous Photons streaming smoothly along the Sacred Timeline
+    const photonCount = 240;
+    const photonPos = new Float32Array(photonCount * 3);
+    const photonMeta = Array.from({ length: photonCount }, (_, i) => ({
+      curveIdx: i % strandCurves.length,
+      t: Math.random(),
+      speed: 0.0006 + Math.random() * 0.0014,
+    }));
+    const photonGeo = new THREE.BufferGeometry();
+    photonGeo.setAttribute('position', new THREE.BufferAttribute(photonPos, 3));
+    const photonMat = new THREE.PointsMaterial({
+      color: colorPrimary,
+      map: glowTex,
+      size: 0.16,
+      transparent: true,
+      opacity: 0.64,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    primaryMats.push(photonMat);
+    temporalGroup.add(new THREE.Points(photonGeo, photonMat));
+
+    // Diverging Volumetric Nexus Branches
+    function addNexusBranch(originX, dirY, dirZ, spread, isAlert = false) {
+      const pts = [];
+      for (let i = 0; i <= 48; i++) {
+        const t = i / 48;
+        const x = originX + t * spread;
+        const bend = Math.pow(t, 1.7);
+        pts.push(new THREE.Vector3(x, dirY * bend * 2.25, dirZ * bend * 1.8));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const col = isAlert ? new THREE.Color('#E87478') : colorPrimary;
+      const mCore = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: isAlert ? 0.72 : 0.36, blending: THREE.AdditiveBlending, depthWrite: false });
+      const mAura = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: isAlert ? 0.16 : 0.08, blending: THREE.AdditiveBlending, depthWrite: false });
+      if (!isAlert) primaryMats.push(mCore, mAura);
+      temporalGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.008, 6, false), mCore));
+      temporalGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.036, 6, false), mAura));
+    }
+    addNexusBranch(-2.4,  1.0,  0.5, 3.6);
+    addNexusBranch(-1.0, -1.0,  0.6, 3.8);
+    addNexusBranch( 0.4,  0.9, -0.8, 3.5);
+    addNexusBranch( 0.9, -0.95, -0.5, 3.6, true);
+
+    // Structural Multi-Layer 3D Server Node Ring Assemblies (restrained architectural scale)
+    const HEALTH_HEX = { ok: 0x52D6B8, warn: 0xEFC26A, alert: 0xE85D63 };
+    const NODE_RING_SPECS = [
+      { branchIdx: 0, x: -1.95, radius: 0.80, label: '616-ALPHA' },
+      { branchIdx: 1, x: -0.62, radius: 1.06, label: '199999-NEXUS' },
+      { branchIdx: 2, x:  0.74, radius: 0.94, label: '838-SYNAPSE' },
+      { branchIdx: 3, x:  2.02, radius: 0.78, label: 'L-09-REDLINE' },
+    ];
+
+    const serverNodeAssemblies = [];
+    const clickableRingHitTargets = [];
+
+    function buildStructuralNodeRing(spec) {
+      const group = new THREE.Group();
+      group.position.x = spec.x;
+      group.rotation.y = Math.PI / 2;
+      const r = spec.radius;
+      const branch = BRANCHES[spec.branchIdx];
+      const hCol = new THREE.Color(HEALTH_HEX[branch.status] || HEALTH_HEX.ok);
+
+      // 1. Sleek brushed-titanium structural chassis flange
+      const chassisMat = new THREE.MeshBasicMaterial({
+        color: 0x161922,
+        transparent: true,
+        opacity: 0.52,
+        side: THREE.DoubleSide,
+      });
+      const chassis = new THREE.Mesh(new THREE.RingGeometry(r - 0.055, r + 0.03, 72), chassisMat);
+      group.add(chassis);
+
+      // 2. Fine machined outer & inner bezel edges
+      const outerEdgeMat = new THREE.MeshBasicMaterial({ color: colorPrimary, transparent: true, opacity: 0.34 });
+      const innerEdgeMat = new THREE.MeshBasicMaterial({ color: hCol, transparent: true, opacity: 0.56, blending: THREE.AdditiveBlending, depthWrite: false });
+      primaryMats.push(outerEdgeMat);
+      group.add(new THREE.Mesh(new THREE.TorusGeometry(r + 0.03, 0.005, 8, 96), outerEdgeMat));
+      group.add(new THREE.Mesh(new THREE.TorusGeometry(r - 0.055, 0.007, 8, 96), innerEdgeMat));
+
+      // 3. 4 Segmented Architectural Caliper Brackets (subtle mechanical housing)
+      const caliperGroup = new THREE.Group();
+      const caliperMat = new THREE.MeshBasicMaterial({ color: colorPrimary, transparent: true, opacity: 0.48 });
+      primaryMats.push(caliperMat);
+      for (let a = 0; a < 4; a++) {
+        const arc = new THREE.Mesh(
+          new THREE.TorusGeometry(r + 0.085, 0.011, 8, 28, Math.PI * 0.26),
+          caliperMat
+        );
+        arc.rotation.z = (a * Math.PI) / 2 + 0.14;
+        caliperGroup.add(arc);
+      }
+      group.add(caliperGroup);
+
+      // 4. 24 Precision Chronometer Radial Tick Marks
+      const tickVerts = [];
+      for (let t = 0; t < 24; t++) {
+        const ang = (t / 24) * Math.PI * 2;
+        const innerR = r - 0.05;
+        const outerR = t % 6 === 0 ? r + 0.075 : r + 0.02;
+        tickVerts.push(Math.cos(ang) * innerR, Math.sin(ang) * innerR, 0.008);
+        tickVerts.push(Math.cos(ang) * outerR, Math.sin(ang) * outerR, 0.008);
+      }
+      const tickGeo = new THREE.BufferGeometry();
+      tickGeo.setAttribute('position', new THREE.Float32BufferAttribute(tickVerts, 3));
+      const tickMat = new THREE.LineBasicMaterial({ color: hCol, transparent: true, opacity: 0.34 });
+      group.add(new THREE.LineSegments(tickGeo, tickMat));
+
+      // 5. Restrained Additive Server Health Halo (whisper-clean status cue)
+      const healthAuraMat = new THREE.MeshBasicMaterial({
+        color: hCol,
+        transparent: true,
+        opacity: 0.13,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const healthAura = new THREE.Mesh(new THREE.TorusGeometry(r - 0.01, 0.028, 8, 84), healthAuraMat);
+      group.add(healthAura);
+
+      // 6. Invisible generous raycast hit torus for easy click/hover selection
+      const hitMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(r, 0.18, 8, 36),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hitMesh.userData.branchIdx = spec.branchIdx;
+      group.add(hitMesh);
+      clickableRingHitTargets.push(hitMesh);
+
+      temporalGroup.add(group);
+      return {
+        spec,
+        group,
+        caliperGroup,
+        innerEdgeMat,
+        tickMat,
+        healthAuraMat,
+        anchorLocal: new THREE.Vector3(0, r + 0.18, 0),
+        calloutEl: null,
+      };
+    }
+
+    const labelsLayer = document.getElementById('node-labels-layer');
+    NODE_RING_SPECS.forEach((spec) => {
+      const asm = buildStructuralNodeRing(spec);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'node-callout';
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button === 2) return;
+        e.stopPropagation();
+        selectServerNode(spec.branchIdx, { flyTo: true, openDrawer: true });
+      });
+      btn.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openRadialMenu(e.clientX, e.clientY, spec.branchIdx);
+      });
+      labelsLayer.appendChild(btn);
+      asm.calloutEl = btn;
+      serverNodeAssemblies.push(asm);
+    });
+
+    function syncNodeRingHealth() {
+      serverNodeAssemblies.forEach((asm) => {
+        const b = BRANCHES[asm.spec.branchIdx];
+        const col = new THREE.Color(HEALTH_HEX[b.status] || HEALTH_HEX.ok);
+        asm.innerEdgeMat.color.copy(col);
+        asm.tickMat.color.copy(col);
+        asm.healthAuraMat.color.copy(col);
+        const dotClass = b.status === 'warn' ? 'status-dot--warn' : b.status === 'alert' ? 'status-dot--alert' : '';
+        asm.calloutEl.setAttribute('data-selected', String(asm.spec.branchIdx === activeBranchIdx));
+        asm.calloutEl.innerHTML = `
+          <span class="status-dot ${dotClass}"></span>
+          <span class="node-callout__name">${b.id}</span>
+          <span class="node-callout__meta">${b.margin}%</span>
+        `;
+      });
+    }
+
+    function updateMicroHud() {
+      const b = BRANCHES[activeBranchIdx];
+      document.getElementById('micro-node').textContent = b.id;
+      document.getElementById('micro-latency').textContent = b.latency;
+      const dot = document.getElementById('micro-dot');
+      dot.className = `status-dot ${b.status === 'warn' ? 'status-dot--warn' : b.status === 'alert' ? 'status-dot--alert' : ''}`;
+    }
+
+    function selectServerNode(idx, opts = {}) {
+      activeBranchIdx = idx;
+      if (opts.flyTo !== false) flyToNodeIdx = idx;
+      timeSlipBoost = Math.max(timeSlipBoost, 0.65);
+      playHudTone('tick');
+      renderOverview();
+      syncNodeRingHealth();
+      updateMicroHud();
+      if (opts.openDrawer) openNodeInspector(idx);
+    }
+
+    const raycaster = new THREE.Raycaster();
+    const ndcPointer = new THREE.Vector2();
+    let hoveredBranchIdx = -1;
+    let downPos = { x: 0, y: 0 };
+
+    /* --- ARCHETYPE B: FILM-GRADE VISION SYNTHEZOID LATTICE (Custom Fresnel GLSL Core) --- */
+    const visionGroup = new THREE.Group();
+    visionGroup.visible = false;
+    rootGroup.add(visionGroup);
+
+    const fresnelUniforms = {
+      uColor: { value: colorPrimary.clone() },
+      uTime:  { value: 0 },
+    };
+    const fresnelMat = new THREE.ShaderMaterial({
+      uniforms: fresnelUniforms,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vViewDir;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uTime;
+        varying vec3 vNormal;
+        varying vec3 vViewDir;
+        void main() {
+          float fresnel = pow(1.0 - abs(dot(vNormal, vViewDir)), 2.4);
+          float pulse = 0.78 + 0.22 * sin(uTime * 2.2);
+          gl_FragColor = vec4(uColor * (0.4 + fresnel * 1.4), (0.14 + fresnel * 0.78) * pulse);
+        }
+      `,
+    });
+
+    const mindCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(1.05, 1), fresnelMat);
+    const mindHalo = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.12, 1),
+      new THREE.MeshBasicMaterial({ color: colorPrimary, wireframe: true, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false })
+    );
+    primaryMats.push(mindHalo.material);
+    visionGroup.add(mindCrystal, mindHalo);
+
+    const synNodes = [];
+    for (let i = 0; i < 48; i++) {
+      const r = 1.65 + Math.random() * 1.55;
+      const th = Math.random() * Math.PI * 2;
+      const ph = Math.acos(2 * Math.random() - 1);
+      synNodes.push(new THREE.Vector3(r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph)));
+    }
+    const synVerts = [];
+    for (let i = 0; i < synNodes.length; i++) {
+      for (let j = i + 1; j < synNodes.length; j++) {
+        if (synNodes[i].distanceTo(synNodes[j]) < 1.42) {
+          synVerts.push(synNodes[i].x, synNodes[i].y, synNodes[i].z, synNodes[j].x, synNodes[j].y, synNodes[j].z);
+        }
+      }
+    }
+    const synGeo = new THREE.BufferGeometry();
+    synGeo.setAttribute('position', new THREE.Float32BufferAttribute(synVerts, 3));
+    const synLineMat = new THREE.LineBasicMaterial({ color: colorPrimary, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false });
+    primaryMats.push(synLineMat);
+    const synLines = new THREE.LineSegments(synGeo, synLineMat);
+    visionGroup.add(synLines);
+
+    const synPtsMat = new THREE.PointsMaterial({ color: colorSecondary, map: glowTex, size: 0.26, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+    secondaryMats.push(synPtsMat);
+    visionGroup.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(synNodes), synPtsMat));
+
+    /* Ambient Soft Bokeh Dust */
+    const dustCount = 260;
+    const dustPos = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      dustPos[i * 3] = (Math.random() - 0.5) * 16;
+      dustPos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+      dustPos[i * 3 + 2] = (Math.random() - 0.5) * 8;
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+    const dustMat = new THREE.PointsMaterial({ color: colorPrimary, map: glowTex, size: 0.14, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false });
+    primaryMats.push(dustMat);
+    const dust = new THREE.Points(dustGeo, dustMat);
+    scene.add(dust);
+
+    /* Pointer Parallax + Drag Orbit + 3D Ring Raycasting */
+    let targetRotX = 0.06, targetRotY = -0.10, userRotX = 0, userRotY = 0, drag = false, lx = 0, ly = 0;
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.hud-glass, .cmd-backdrop, .node-callout')) return;
+      drag = true; lx = e.clientX; ly = e.clientY;
+      downPos = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (drag && Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 6 && activeRoute === 'overview' && archetype === 'temporal') {
+        ndcPointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+        ndcPointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(ndcPointer, camera);
+        const hits = raycaster.intersectObjects(clickableRingHitTargets, false);
+        if (hits.length > 0) selectServerNode(hits[0].object.userData.branchIdx, { flyTo: true, openDrawer: true });
+        else flyToNodeIdx = -1; // Click empty space resets 3D Fly-To to wide overview
+      }
+      drag = false;
+    });
+    window.addEventListener('contextmenu', (e) => {
+      if (activeRoute !== 'overview' || archetype !== 'temporal' || e.target.closest('.hud-glass, .node-callout')) return;
+      ndcPointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      ndcPointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(ndcPointer, camera);
+      const hits = raycaster.intersectObjects(clickableRingHitTargets, false);
+      if (hits.length > 0) {
+        e.preventDefault();
+        openRadialMenu(e.clientX, e.clientY, hits[0].object.userData.branchIdx);
+      }
+    });
+    window.addEventListener('pointermove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      document.documentElement.style.setProperty('--px', nx.toFixed(3));
+      document.documentElement.style.setProperty('--py', ny.toFixed(3));
+      targetRotY = -0.10 + nx * 0.28;
+      targetRotX = 0.06 + ny * 0.18;
+      if (drag) {
+        userRotY += (e.clientX - lx) * 0.007;
+        userRotX += (e.clientY - ly) * 0.007;
+        lx = e.clientX; ly = e.clientY;
+      } else if (activeRoute === 'overview' && archetype === 'temporal' && !e.target.closest('.hud-glass')) {
+        ndcPointer.x = nx;
+        ndcPointer.y = -ny;
+        raycaster.setFromCamera(ndcPointer, camera);
+        const hits = raycaster.intersectObjects(clickableRingHitTargets, false);
+        hoveredBranchIdx = hits.length > 0 ? hits[0].object.userData.branchIdx : -1;
+        canvas.style.cursor = hoveredBranchIdx >= 0 ? 'pointer' : 'grab';
+      }
+    });
+
+    function syncThreeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      colorPrimary.set(cs.getPropertyValue('--hud-accent').trim() || '#EFC26A');
+      colorSecondary.set(cs.getPropertyValue('--hud-accent-2').trim() || '#52D6B8');
+      primaryMats.forEach((m) => m.color.copy(colorPrimary));
+      secondaryMats.forEach((m) => m.color.copy(colorSecondary));
+      fresnelUniforms.uColor.value.copy(colorPrimary);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    /* Harmonic Wave Canvas */
+    const waveCanvas = document.getElementById('wave-canvas');
+    const wCtx = waveCanvas.getContext('2d');
+    function resizeWave() {
+      const rect = waveCanvas.getBoundingClientRect();
+      waveCanvas.width = Math.max(220, Math.floor(rect.width * (window.devicePixelRatio || 1)));
+      waveCanvas.height = Math.floor(64 * (window.devicePixelRatio || 1));
+    }
+    resizeWave();
+    window.addEventListener('resize', resizeWave);
+
+    let tick = 0;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tmpPt = new THREE.Vector3();
+
+    const camLookTarget = new THREE.Vector3(0, 0, 0);
+    const camLookCurr = new THREE.Vector3(0, 0, 0);
+
+    function animate() {
+      const spd = 1 + timeSlipBoost * 3.0;
+      const baseTarget = CAMERA_TARGETS[activeRoute] || CAMERA_TARGETS.overview;
+
+      // 3D "Fly-To" Spatial Map focus when a server node ring is locked on Overview
+      let tx = baseTarget.x, ty = baseTarget.y, tz = baseTarget.z, lxT = 0;
+      if (activeRoute === 'overview' && archetype === 'temporal' && flyToNodeIdx >= 0 && NODE_RING_SPECS[flyToNodeIdx]) {
+        const nodeX = NODE_RING_SPECS[flyToNodeIdx].x;
+        tx = nodeX * 0.52;
+        ty = 0.08;
+        tz = 9.2;
+        lxT = nodeX * 0.45;
+      }
+
+      camera.position.x += (tx - camera.position.x) * 0.055;
+      camera.position.y += (ty - camera.position.y) * 0.055;
+      camera.position.z += (tz - camera.position.z) * 0.055;
+      camLookTarget.set(lxT, 0, 0);
+      camLookCurr.lerp(camLookTarget, 0.06);
+      camera.lookAt(camLookCurr);
+
+      if (!reduced) {
+        tick += 0.015 * spd;
+        fresnelUniforms.uTime.value = tick;
+
+        // Advance streaming photons along the 3D timeline strands
+        const posAttr = photonGeo.attributes.position;
+        for (let i = 0; i < photonCount; i++) {
+          const pm = photonMeta[i];
+          pm.t = (pm.t + pm.speed * spd) % 1;
+          strandCurves[pm.curveIdx].getPointAt(pm.t, tmpPt);
+          posAttr.setXYZ(i, tmpPt.x, tmpPt.y, tmpPt.z);
+        }
+        posAttr.needsUpdate = true;
+
+        // Animate Structural 3D Server Node Rings (health-driven spin, pulse & selection scale)
+        const projVec = new THREE.Vector3();
+        serverNodeAssemblies.forEach((asm, idx) => {
+          const b = BRANCHES[asm.spec.branchIdx];
+          const isSel = asm.spec.branchIdx === activeBranchIdx;
+          const isHov = asm.spec.branchIdx === hoveredBranchIdx;
+          const healthSpeed = b.status === 'alert' ? 2.4 : b.status === 'warn' ? 1.45 : 0.85;
+
+          asm.caliperGroup.rotation.z += (idx % 2 ? -0.006 : 0.008) * healthSpeed * spd;
+          asm.group.rotation.x = Math.sin(tick * 0.5 + idx) * 0.10;
+
+          const targetScale = isSel ? 1.09 : isHov ? 1.04 : 1.0;
+          asm.group.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
+
+          const dimFactor = (flyToNodeIdx >= 0 && !isSel) ? 0.48 : 1.0;
+          const pulse = (b.status === 'alert'
+            ? 0.14 + 0.16 * Math.abs(Math.sin(tick * 4.2))
+            : b.status === 'warn'
+              ? 0.11 + 0.08 * Math.abs(Math.sin(tick * 2.2))
+              : isSel ? 0.22 : 0.08) * dimFactor;
+          asm.healthAuraMat.opacity = pulse;
+          asm.innerEdgeMat.opacity = (isSel ? 0.85 : 0.50) * dimFactor;
+
+          // Project 3D ring top anchor into screen coordinates for floating node callouts
+          if (activeRoute === 'overview' && archetype === 'temporal') {
+            projVec.copy(asm.anchorLocal);
+            asm.group.localToWorld(projVec);
+            projVec.project(camera);
+            const sx = (projVec.x * 0.5 + 0.5) * window.innerWidth;
+            const sy = (-projVec.y * 0.5 + 0.5) * window.innerHeight;
+            asm.calloutEl.style.left = `${sx.toFixed(1)}px`;
+            asm.calloutEl.style.top = `${(sy - 14).toFixed(1)}px`;
+          }
+        });
+
+        mindCrystal.rotation.y += 0.008 * spd;
+        mindHalo.rotation.y -= 0.005 * spd;
+        mindHalo.rotation.x += 0.003 * spd;
+        synLines.rotation.y -= 0.002 * spd;
+        dust.rotation.y += 0.0007 * spd;
+
+        rootGroup.rotation.y += (targetRotY + userRotY - rootGroup.rotation.y) * 0.05;
+        rootGroup.rotation.x += (targetRotX + userRotX - rootGroup.rotation.x) * 0.05;
+
+        if (timeSlipBoost > 0) timeSlipBoost = Math.max(0, timeSlipBoost - 0.012);
+        if (pulseEnergy > 0) pulseEnergy = Math.max(0, pulseEnergy - 0.02);
+      }
+
+      renderer.render(scene, camera);
+
+      // Draw delicate dual-harmonic sine wave
+      const ww = waveCanvas.width, wh = waveCanvas.height;
+      const cs = getComputedStyle(document.documentElement);
+      const rgb1 = cs.getPropertyValue('--hud-accent-rgb').trim() || '239, 194, 106';
+      const rgb2 = cs.getPropertyValue('--hud-accent-2-rgb').trim() || '82, 214, 184';
+      wCtx.clearRect(0, 0, ww, wh);
+      [
+        { rgb: rgb2, amp: 0.22, freq: 0.022, s: 1.8, a: 0.45 },
+        { rgb: rgb1, amp: 0.34, freq: 0.030, s: 2.6, a: 0.90 },
+      ].forEach((w) => {
+        wCtx.beginPath();
+        for (let x = 0; x <= ww; x += 3) {
+          const env = Math.sin((x / ww) * Math.PI);
+          const y = wh / 2 + Math.sin(x * w.freq + tick * w.s) * (wh * w.amp * env);
+          x === 0 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y);
+        }
+        wCtx.strokeStyle = `rgba(${w.rgb}, ${w.a})`;
+        wCtx.lineWidth = 1.5;
+        wCtx.stroke();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    /* ======================================================================
+       2. Site-Map Router & View Renderers
+       ====================================================================== */
+    function navigate(route) {
+      activeRoute = route;
+      if (route === 'overview') flyToNodeIdx = -1;
+      closeRadialMenu();
+      playHudTone('tick');
+      document.body.setAttribute('data-route', route);
+      document.querySelectorAll('.view').forEach((v) => v.setAttribute('data-active', String(v.id === `view-${route}`)));
+      document.querySelectorAll('.nav-link').forEach((l) => {
+        if (l.dataset.nav === route) l.setAttribute('aria-current', 'page');
+        else l.removeAttribute('aria-current');
+      });
+    }
+
+    document.querySelectorAll('[data-nav]').forEach((el) => {
+      el.addEventListener('click', () => navigate(el.dataset.nav));
+    });
+
+    function renderOverview() {
+      const container = document.getElementById('overview-branches');
+      container.innerHTML = '';
+      BRANCHES.slice(0, 4).forEach((b, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `hud-inner hud-inner--interactive list-row ${i === activeBranchIdx ? 'hud-inner--active' : ''}`;
+        btn.innerHTML = `
+          <div>
+            <div class="list-row__name hud-mono">${b.id}</div>
+            <div class="list-row__sub">${b.sector} · ${b.latency}</div>
+          </div>
+          <span class="status-dot ${b.status === 'warn' ? 'status-dot--warn' : b.status === 'alert' ? 'status-dot--alert' : ''}" title="${b.label}"></span>
+        `;
+        btn.addEventListener('click', () => selectServerNode(i));
+        container.appendChild(btn);
+      });
+      const cur = BRANCHES[activeBranchIdx];
+      document.getElementById('ov-node-label').textContent = `${cur.id} TELEMETRY`;
+      document.getElementById('m-div').textContent = cur.div;
+      document.getElementById('m-flux').textContent = cur.flux;
+      document.getElementById('m-margin').textContent = cur.margin;
+      document.getElementById('wave-hz').textContent = cur.hz;
+      const st = document.getElementById('ov-status-text');
+      st.textContent = cur.label.toUpperCase();
+      st.style.color = cur.status === 'ok' ? 'var(--hud-ok)' : cur.status === 'warn' ? 'var(--hud-warn)' : 'var(--hud-alert)';
+    }
+
+    function renderNetwork() {
+      const tbody = document.getElementById('network-tbody');
+      const rows = BRANCHES.map((b, origIdx) => ({ b, origIdx }))
+        .filter(({ b }) => netFilter === 'all' || (netFilter === 'nominal' ? b.status === 'ok' : b.status !== 'ok'));
+      tbody.innerHTML = rows.map(({ b, origIdx }) => `
+        <tr data-orig-idx="${origIdx}">
+          <td class="hud-mono" style="font-weight:500;">${b.id}</td>
+          <td style="color:var(--hud-text-secondary);">${b.sector}</td>
+          <td><span class="status-dot ${b.status === 'warn' ? 'status-dot--warn' : b.status === 'alert' ? 'status-dot--alert' : ''}" style="margin-right:8px;"></span>${b.label}</td>
+          <td class="num hud-mono">${b.div}γ</td>
+          <td class="num hud-mono">${b.flux} THz</td>
+          <td class="num hud-mono" style="color:var(--hud-accent);">${b.latency}</td>
+        </tr>
+      `).join('');
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          const idx = Number(tr.dataset.origIdx);
+          if (idx < 4) activeBranchIdx = idx;
+          updateMicroHud();
+          openNodeInspector(idx);
+        });
+      });
+    }
+
+    function renderTimeline() {
+      document.getElementById('timeline-ledger').innerHTML = LEDGER.map((e) => `
+        <div class="tl-item">
+          <div class="hud-mono" style="font-size:0.74rem;color:var(--hud-text-muted);">${e.time} UTC</div>
+          <div class="tl-dot"></div>
+          <div><div class="tl-title">${e.title}</div><div class="tl-desc">${e.desc}</div></div>
+          <div class="hud-mono" style="font-size:0.64rem;letter-spacing:0.12em;color:var(--hud-accent);">${e.tag}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAgents() {
+      const grid = document.getElementById('agents-grid');
+      grid.innerHTML = AGENTS.map((a, idx) => `
+        <article class="hud-glass agent-card" data-agent-idx="${idx}" style="cursor:pointer;">
+          <div class="agent-card__top">
+            <div><div class="agent-card__name">${a.name}</div><div class="agent-card__role">${a.role}</div></div>
+            <span class="status-dot ${a.status === 'warn' ? 'status-dot--warn' : ''}"></span>
+          </div>
+          <div class="agent-card__task">${a.task}</div>
+          <div>
+            <div class="settings-label-row hud-mono" style="margin-bottom:6px;"><span>Compute Load</span><strong>${a.load}%</strong></div>
+            <div class="agent-bar"><div class="agent-bar__fill" style="width:${a.load}%"></div></div>
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('[data-agent-idx]').forEach((el) => {
+        el.addEventListener('click', () => openAgentInspector(Number(el.dataset.agentIdx)));
+      });
+    }
+
+    /* ======================================================================
+       2B. Slide-Over Glass Inspector Drawer + Right-Click Radial Menu
+       ====================================================================== */
+    const inspectorEl = document.getElementById('hud-inspector');
+    function setInspectorOpen(open) {
+      inspectorEl.setAttribute('data-open', String(open));
+      document.body.setAttribute('data-inspector', open ? 'open' : 'closed');
+    }
+
+    function openNodeInspector(idx) {
+      const b = BRANCHES[idx] || BRANCHES[0];
+      document.getElementById('insp-breadcrumb').textContent = `NODE / ${b.sector.toUpperCase()}`;
+      document.getElementById('insp-title').textContent = b.id;
+      document.getElementById('insp-sub').textContent = `${b.label} · ${b.latency} RTT · ${b.hz}`;
+      document.getElementById('insp-metrics').innerHTML = `
+        <div class="kv-row"><span class="kv-row__k">Health Score</span><span class="kv-row__v hud-mono">${b.margin}%</span></div>
+        <div class="kv-row"><span class="kv-row__k">Divergence</span><span class="kv-row__v hud-mono">${b.div}γ</span></div>
+        <div class="kv-row"><span class="kv-row__k">Throughput</span><span class="kv-row__v hud-mono">${b.flux} THz</span></div>
+        <div class="kv-row"><span class="kv-row__k">Latency</span><span class="kv-row__v hud-mono">${b.latency}</span></div>
+      `;
+      document.getElementById('insp-log').innerHTML = LEDGER.slice(0, 3).map((l) => `<div><span style="color:var(--hud-accent);">${l.time}</span> ${l.title}</div>`).join('');
+      const actions = document.getElementById('insp-actions');
+      actions.innerHTML = `
+        <button type="button" class="hud-btn hud-btn--primary" id="insp-cycle-btn">Cycle Health</button>
+        <button type="button" class="hud-btn hud-btn--ghost" id="insp-net-btn">${activeRoute === 'network' ? '3D Fly-To' : 'Open Network'}</button>
+      `;
+      document.getElementById('insp-cycle-btn').addEventListener('click', () => {
+        if (idx < 4) activeBranchIdx = idx;
+        cycleActiveNodeHealth();
+        openNodeInspector(idx);
+      });
+      document.getElementById('insp-net-btn').addEventListener('click', () => {
+        if (activeRoute === 'network') {
+          navigate('overview');
+          if (idx < 4) selectServerNode(idx, { flyTo: true, openDrawer: true });
+        } else {
+          navigate('network');
+        }
+      });
+      playHudTone('tick');
+      setInspectorOpen(true);
+    }
+
+    function openAgentInspector(idx) {
+      const a = AGENTS[idx];
+      document.getElementById('insp-breadcrumb').textContent = `AGENT / ${a.role.toUpperCase()}`;
+      document.getElementById('insp-title').textContent = a.name;
+      document.getElementById('insp-sub').textContent = `${a.status === 'ok' ? 'Active' : 'Elevated Load'} · ${a.load}% Compute`;
+      document.getElementById('insp-metrics').innerHTML = `
+        <div class="kv-row"><span class="kv-row__k">Compute Load</span><span class="kv-row__v hud-mono">${a.load}%</span></div>
+        <div class="kv-row"><span class="kv-row__k">Role</span><span class="kv-row__v">${a.role}</span></div>
+      `;
+      document.getElementById('insp-log').innerHTML = `<div>${a.task}</div>`;
+      const actions = document.getElementById('insp-actions');
+      actions.innerHTML = `
+        <button type="button" class="hud-btn hud-btn--primary" id="insp-ag-tl">View Timeline</button>
+        <button type="button" class="hud-btn hud-btn--ghost" id="insp-ag-ov">3D Manifold</button>
+      `;
+      document.getElementById('insp-ag-tl').addEventListener('click', () => { setInspectorOpen(false); navigate('timeline'); });
+      document.getElementById('insp-ag-ov').addEventListener('click', () => { setInspectorOpen(false); navigate('overview'); });
+      playHudTone('tick');
+      setInspectorOpen(true);
+    }
+
+    document.getElementById('insp-close').addEventListener('click', () => setInspectorOpen(false));
+    document.getElementById('micro-lock-btn').addEventListener('click', () => {
+      const isOpen = inspectorEl.getAttribute('data-open') === 'true';
+      if (isOpen) setInspectorOpen(false);
+      else openNodeInspector(activeBranchIdx);
+    });
+
+    /* Right-Click Radial Action Menu */
+    const radialEl = document.getElementById('radial-menu');
+    function openRadialMenu(x, y, idx) {
+      radialTargetIdx = idx;
+      const cx = Math.max(120, Math.min(window.innerWidth - 120, x));
+      const cy = Math.max(120, Math.min(window.innerHeight - 120, y));
+      radialEl.style.left = `${cx}px`;
+      radialEl.style.top = `${cy}px`;
+      radialEl.setAttribute('data-open', 'true');
+      playHudTone('tick');
+    }
+    function closeRadialMenu() { radialEl.setAttribute('data-open', 'false'); }
+
+    document.querySelectorAll('[data-radial]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const act = btn.dataset.radial;
+        closeRadialMenu();
+        if (act === 'inspect') selectServerNode(radialTargetIdx, { flyTo: true, openDrawer: true });
+        else if (act === 'network') navigate('network');
+        else if (act === 'logs') navigate('timeline');
+        else if (act === 'health') { activeBranchIdx = radialTargetIdx; cycleActiveNodeHealth(); }
+      });
+    });
+    window.addEventListener('click', (e) => {
+      if (radialEl.getAttribute('data-open') === 'true' && !radialEl.contains(e.target)) closeRadialMenu();
+    });
+
+    document.querySelectorAll('[data-net-filter]').forEach((b) => {
+      b.addEventListener('click', () => {
+        netFilter = b.dataset.netFilter;
+        document.querySelectorAll('[data-net-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        renderNetwork();
+      });
+    });
+
+    /* ======================================================================
+       3. ⌘K Command Palette
+       ====================================================================== */
+    const COMMANDS = [
+      { label: 'Go to Overview (3D Manifold)', hint: 'VIEW',   run: () => navigate('overview') },
+      { label: 'Go to Network Topology',       hint: 'VIEW',   run: () => navigate('network') },
+      { label: 'Go to Chronicle Timeline',     hint: 'VIEW',   run: () => navigate('timeline') },
+      { label: 'Go to Autonomous Agents',      hint: 'VIEW',   run: () => navigate('agents') },
+      { label: 'Switch 3D Mode: Loki Time Loom', hint: '3D',   run: () => setArchetype('temporal') },
+      { label: 'Switch 3D Mode: Vision Lattice', hint: '3D',   run: () => setArchetype('synthezoid') },
+      { label: 'Open Appearance Settings',     hint: 'CONFIG', run: () => setSettingsOpen(true) },
+    ];
+
+    const cmdBackdrop = document.getElementById('cmd-backdrop');
+    const cmdInput = document.getElementById('cmd-input');
+    const cmdResults = document.getElementById('cmd-results');
+
+    function renderCommands(q = '') {
+      const ql = q.toLowerCase().trim();
+      const filtered = COMMANDS.filter((c) => !ql || c.label.toLowerCase().includes(ql) || c.hint.toLowerCase().includes(ql));
+      cmdResults.innerHTML = '';
+      filtered.forEach((c) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item';
+        btn.innerHTML = `<span>${c.label}</span><span class="cmd-item__hint">${c.hint}</span>`;
+        btn.addEventListener('click', () => { c.run(); setCmdOpen(false); });
+        cmdResults.appendChild(btn);
+      });
+    }
+
+    function setCmdOpen(open) {
+      cmdBackdrop.setAttribute('data-open', String(open));
+      if (open) { cmdInput.value = ''; renderCommands(); setTimeout(() => cmdInput.focus(), 40); }
+    }
+
+    document.getElementById('cmd-open').addEventListener('click', () => setCmdOpen(true));
+    cmdBackdrop.addEventListener('click', (e) => { if (e.target === cmdBackdrop) setCmdOpen(false); });
+    cmdInput.addEventListener('input', (e) => renderCommands(e.target.value));
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setCmdOpen(cmdBackdrop.getAttribute('data-open') !== 'true'); return; }
+      if (e.key === 'Escape') { setCmdOpen(false); setSettingsOpen(false); setInspectorOpen(false); closeRadialMenu(); return; }
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if (e.key === '1') navigate('overview');
+      else if (e.key === '2') navigate('network');
+      else if (e.key === '3') navigate('timeline');
+      else if (e.key === '4') navigate('agents');
+      else if (e.key === '0') { flyToNodeIdx = -1; playHudTone('tick'); }
+      else if (e.key === '[') selectServerNode((activeBranchIdx + 3) % 4, { flyTo: true });
+      else if (e.key === ']') selectServerNode((activeBranchIdx + 1) % 4, { flyTo: true });
+      else if (e.key.toLowerCase() === 'i') {
+        const isOpen = inspectorEl.getAttribute('data-open') === 'true';
+        if (isOpen) setInspectorOpen(false);
+        else openNodeInspector(activeBranchIdx);
+      }
+    });
+
+    /* ======================================================================
+       4. Bottom-Right Settings Gear + Pop-Up Card
+       ====================================================================== */
+    const fab = document.getElementById('settings-fab');
+    const card = document.getElementById('settings-card');
+    function setSettingsOpen(open) {
+      card.setAttribute('data-open', String(open));
+      fab.setAttribute('aria-expanded', String(open));
+    }
+    fab.addEventListener('click', (e) => { e.stopPropagation(); setSettingsOpen(card.getAttribute('data-open') !== 'true'); });
+    document.getElementById('settings-close').addEventListener('click', () => setSettingsOpen(false));
+    window.addEventListener('click', (e) => {
+      if (card.getAttribute('data-open') === 'true' && !card.contains(e.target) && !fab.contains(e.target)) setSettingsOpen(false);
+    });
+
+    function setArchetype(mode) {
+      archetype = mode;
+      document.documentElement.setAttribute('data-hud-archetype', mode);
+      temporalGroup.visible = mode === 'temporal';
+      visionGroup.visible = mode === 'synthezoid';
+      document.querySelectorAll('[data-archetype]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.archetype === mode)));
+    }
+    document.querySelectorAll('[data-archetype]').forEach((b) => b.addEventListener('click', () => setArchetype(b.dataset.archetype)));
+
+    function hslToRgb(h, s, l) {
+      s /= 100; l /= 100;
+      const k = (n) => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return { r: Math.round(255 * f(0)), g: Math.round(255 * f(8)), b: Math.round(255 * f(4)) };
+    }
+    const rgbToHex = ({ r, g, b }) => '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
+
+    document.querySelectorAll('.hud-swatch').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.preset;
+      const root = document.documentElement;
+      ['--hud-hue', '--hud-accent', '--hud-accent-rgb'].forEach((p) => root.style.removeProperty(p));
+      root.setAttribute('data-hud-theme', id);
+      document.querySelectorAll('.hud-swatch').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const hue = getComputedStyle(root).getPropertyValue('--hud-hue').trim();
+      document.getElementById('hue-slider').value = hue;
+      document.getElementById('hue-readout').textContent = `${hue}° ${id.toUpperCase()}`;
+      syncThreeColors();
+    }));
+
+    document.getElementById('hue-slider').addEventListener('input', (e) => {
+      const h = Number(e.target.value);
+      const rgb = hslToRgb(h, 82, 66);
+      const root = document.documentElement;
+      root.setAttribute('data-hud-theme', 'custom');
+      root.style.setProperty('--hud-hue', String(h));
+      root.style.setProperty('--hud-accent', rgbToHex(rgb));
+      root.style.setProperty('--hud-accent-rgb', `${rgb.r}, ${rgb.g}, ${rgb.b}`);
+      document.querySelectorAll('.hud-swatch').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      document.getElementById('hue-readout').textContent = `${h}° CUSTOM`;
+      syncThreeColors();
+    });
+
+    document.querySelectorAll('[data-style-opt]').forEach((b) => b.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-hud-style', b.dataset.styleOpt);
+      document.querySelectorAll('[data-style-opt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    document.querySelectorAll('[data-bg-opt]').forEach((b) => b.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-hud-bg', b.dataset.bgOpt);
+      document.querySelectorAll('[data-bg-opt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    document.getElementById('tilt-slider').addEventListener('input', (e) => {
+      document.documentElement.style.setProperty('--hud-wing-angle', `${e.target.value}deg`);
+      document.getElementById('tilt-readout').textContent = `${e.target.value}°`;
+    });
+    document.getElementById('glass-toggle').addEventListener('click', (e) => {
+      const solid = document.documentElement.getAttribute('data-glass') === 'solid';
+      document.documentElement.setAttribute('data-glass', solid ? 'glass' : 'solid');
+      e.currentTarget.setAttribute('aria-pressed', String(solid));
+      e.currentTarget.textContent = solid ? 'FROSTED' : 'SOLID';
+    });
+    document.getElementById('optics-toggle').addEventListener('click', (e) => {
+      const off = document.documentElement.getAttribute('data-hud-optics') === 'off';
+      document.documentElement.setAttribute('data-hud-optics', off ? 'on' : 'off');
+      e.currentTarget.setAttribute('aria-pressed', String(off));
+      e.currentTarget.textContent = off ? 'VISIBLE' : 'HIDDEN';
+    });
+    document.getElementById('audio-toggle').addEventListener('click', (e) => {
+      audioEnabled = !audioEnabled;
+      e.currentTarget.setAttribute('aria-pressed', String(audioEnabled));
+      e.currentTarget.textContent = audioEnabled ? 'ACTIVE' : 'MUTED';
+      if (audioEnabled) playHudTone('chime');
+    });
+
+    function cycleActiveNodeHealth() {
+      const cur = BRANCHES[activeBranchIdx];
+      const nextMap = {
+        ok:    { status: 'warn',  label: 'Elevated',  margin: '84.20', div: '+0.312' },
+        warn:  { status: 'alert', label: 'Alert',     margin: '58.40', div: '+1.890' },
+        alert: { status: 'ok',    label: 'Nominal',   margin: '99.92', div: '+0.004' },
+      };
+      Object.assign(cur, nextMap[cur.status]);
+      playHudTone('chime');
+      renderOverview();
+      renderNetwork();
+      syncNodeRingHealth();
+      updateMicroHud();
+      LEDGER.unshift({
+        time: new Date().toISOString().slice(11, 19),
+        title: `Node ${cur.id} transitioned to ${cur.label}`,
+        desc: `3D server ring halo and pulse frequency updated to reflect ${cur.margin}% health.`,
+        tag: cur.status === 'alert' ? 'ALERT' : 'HEALTH',
+      });
+      renderTimeline();
+    }
+
+    document.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => {
+      const cmd = b.dataset.cmd;
+      if (cmd === 'stabilize') {
+        timeSlipBoost = 1.4;
+        pulseEnergy = 1;
+        playHudTone('chime');
+      } else if (cmd === 'cycle-health') {
+        cycleActiveNodeHealth();
+      } else if (cmd === 'branch') {
+        addNexusBranch((Math.random() - 0.5) * 4, Math.random() > 0.5 ? 1 : -1, (Math.random() - 0.5) * 1.4, 3.3);
+        playHudTone('tick');
+        LEDGER.unshift({
+          time: new Date().toISOString().slice(11, 19),
+          title: 'New Nexus branch recorded on manifold',
+          desc: 'Automated Loom routing initialized for newly spawned temporal conduit.',
+          tag: 'BRANCH',
+        });
+        renderTimeline();
+      }
+    }));
+
+    const tickClock = () => { document.getElementById('utc-clock').textContent = new Date().toISOString().slice(11, 19) + ' UTC'; };
+    renderOverview();
+    renderNetwork();
+    renderTimeline();
+    renderAgents();
+    syncNodeRingHealth();
+    updateMicroHud();
+    syncThreeColors();
+    tickClock();
+    setInterval(tickClock, 1000);
+    animate();
+  </script>
+</body>
+</html>

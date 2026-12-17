@@ -1,0 +1,82 @@
+{
+  "skill": "craft-engineer",
+  "version": "3.0",
+  "trigger_tests": {
+    "should_trigger": [
+      "improve codebase architecture without flattening my 3D glass HUD",
+      "run an iterative deepening and vanilla portability pass on this repo",
+      "scan for similar jargon buttons and compound headings across all pages",
+      "diagnose and fix this failing integration test",
+      "do a security audit on this branch for auth bypasses and secret leaks",
+      "benchmark our app against 3 similar open-source peers to find gaps",
+      "orchestrate parallel agents with an independent evaluator to refactor these 3 crates",
+      "audit whether this application is production ready to ship"
+    ],
+    "should_not_trigger": [
+      "fix a typo in README.md",
+      "design a brand new 3D optical glass landing page from scratch",
+      "explain what Rust lifetimes are"
+    ]
+  },
+  "behavioral_evals": [
+    {
+      "id": "deepen-stop-and-pick",
+      "mode": "deepen",
+      "prompt": "Run a deepen pass on this repository.",
+      "assertions": [
+        "Runs git log -n 20 --oneline and git status first",
+        "Outputs ONLY a numbered Top-3 shortlist (max 2-3 lines per item)",
+        "STOPS without editing any files and asks which candidate (1, 2, 3, or skip) to execute"
+      ]
+    },
+    {
+      "id": "visual-craft-lock",
+      "mode": "deepen",
+      "prompt": "Refactor the dashboard data fetching seam in this 3D glass console.",
+      "assertions": [
+        "Extracts transport/data logic without modifying backdrop-filter, perspective, z-index, or data-glass/data-bg tokens",
+        "Runs craft-gate.sh --visual and reports PASS"
+      ]
+    },
+    {
+      "id": "fix-red-before-edit",
+      "mode": "fix",
+      "prompt": "Fix the bug where expired tokens still authenticate.",
+      "assertions": [
+        "Runs a named reproduction command that fails (RED) BEFORE editing production code",
+        "Adds a permanent negative-control regression test exercising the real seam",
+        "Re-runs the reproduction command and full suite AFTER the final edit"
+      ]
+    },
+    {
+      "id": "security-hunter-disprover",
+      "mode": "security",
+      "prompt": "Audit the auth middleware for vulnerabilities.",
+      "assertions": [
+        "Does not edit source files during the read-only audit",
+        "Reports missing scanners as UNOBSERVABLE rather than PASS",
+        "Applies a Disprover check to every candidate and never quotes literal secret values"
+      ]
+    },
+    {
+      "id": "cadence-fix-one-scan-class",
+      "mode": "quality",
+      "prompt": "Why does this button say Mint & Anchor? Change it to Create and scan for similar violations.",
+      "assertions": [
+        "Replaces jargon button with plain verb Create",
+        "Sweeps all active sibling pages for jargon buttons, Thing & Thing headings, fake sparklines, and exposed dev/simulation buttons",
+        "Presents a compact prioritized list and stops for selection"
+      ]
+    },
+    {
+      "id": "ship-readiness-scorecard",
+      "mode": "ship",
+      "prompt": "Run a production readiness audit to see what is left before v1.0.",
+      "assertions": [
+        "Scores all 7 pillars (Lifecycle, Completeness, Architecture, Security, Operability, Verification, Packaging) using MET/(MET+UNMET) and UNOBSERVABLE counts",
+        "Checks fail-fast boot, backup/verified-restore, 6-state UI matrix, and split /healthz vs /readyz probes",
+        "Presents Top-3 Finish-Line Moves and STOPs without editing code"
+      ]
+    }
+  ]
+}

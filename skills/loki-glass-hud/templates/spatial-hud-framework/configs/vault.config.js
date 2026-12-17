@@ -1,0 +1,47 @@
+export const vaultConfig = {
+  brand: { name: 'VAULTGUARD', subtitle: 'Hardware Signing & Policy Vault Console', env: 'ENCLAVE · QUORUM 2/3' },
+  defaults: { theme: 'cyan', archetype: 'neural-lattice' },
+  globalActions: [
+    { id: 'pulse', label: 'Verify Attestation', primary: true },
+    { id: 'cycle-health', label: 'Test Policy Alert' },
+    { id: 'spawn-event', label: 'Seal Checkpoint' },
+  ],
+  labels: {
+    entitySingular: 'Signer / Module',
+    entitiesPlural: 'Signing Modules',
+    groupLabel: 'Trust Zone',
+    primaryMetric: 'Quorum',
+    primaryUnit: ' sigs',
+    throughput: 'Attestations',
+    throughputUnit: '/hr',
+    waveTitle: 'Entropy & Attestation',
+    workerSingular: 'Policy Guard',
+    workerLoad: 'Quota Used',
+  },
+  routes: [
+    { id: 'overview',  label: 'Overview',  kind: 'overview' },
+    { id: 'signers',   label: 'Signers',   kind: 'table',  title: 'Hardware Signers & HSMs', shortMeta: 'Ledger, Trezor & Policy', description: 'Verified hardware signing devices, attestation health, and policy quorum thresholds.' },
+    { id: 'audit',     label: 'Audit',     kind: 'ledger', title: 'Cryptographic Audit Log', shortMeta: 'Signed payloads & proofs', description: 'Tamper-evident log of every signing request, policy evaluation, and hardware confirmation.' },
+    { id: 'policies',  label: 'Policies',  kind: 'grid',   title: 'Active Policy Guards',    shortMeta: '6 deterministic rules',   description: 'Formal verification rules and velocity limits enforced before any signature is released.' },
+  ],
+  entities: [
+    { name: 'LEDGER-STAX-01', group: 'Cold HSM',      status: 'ok',    statusLabel: 'Attested', primaryMetric: '2/3', throughput: '18',  health: '100.0', latency: '11.2 ms', signal: 'USB-HID OK', series: [12, 14, 15, 16, 15, 17, 19, 18, 17, 18], offshoots: [{ label: 'Live Attestation', severity: 'ok', dir: 1 }] },
+    { name: 'TREZOR-SAFE-02', group: 'Cold HSM',      status: 'ok',    statusLabel: 'Attested', primaryMetric: '2/3', throughput: '14',  health: '99.90', latency: '14.8 ms', signal: 'Firmware v2', series: [10, 11, 12, 12, 13, 14, 13, 15, 14, 14], offshoots: [] },
+    { name: 'POLICY-ENGINE',  group: 'Rust Enclave',  status: 'warn',  statusLabel: 'Pending',  primaryMetric: '1/3', throughput: '142', health: '92.40', latency: '1.2 ms',  signal: '1 Approval', series: [98, 110, 124, 118, 131, 138, 146, 140, 144, 142], offshoots: [{ label: 'Pending Multi-Sig #88', severity: 'warn', dir: 1 }] },
+    { name: 'AUDIT-ANCHOR',   group: 'Immutable Log', status: 'ok',    statusLabel: 'Verified', primaryMetric: '3/3', throughput: '410', health: '100.0', latency: '2.9 ms',  signal: 'Merkle OK',  series: [360, 375, 382, 390, 398, 405, 402, 412, 408, 410], offshoots: [] },
+  ],
+  workers: [
+    { name: 'Spend-Limit Guard',  role: 'Velocity Policy',   status: 'ok',   load: 34, task: 'Enforcing 24h rolling cap across all outbound signing payloads.' },
+    { name: 'Quorum Verifier',    role: 'M-of-N Threshold',  status: 'warn', load: 67, task: 'Awaiting second hardware signature for proposal #88.' },
+    { name: 'Address Allowlist',  role: 'Destination Guard', status: 'ok',   load: 18, task: 'Validating destination hashes against signed allowlist root.' },
+    { name: 'Formal Invariant',   role: 'Proof Checker',     status: 'ok',   load: 22, task: 'Verifying state-machine transitions against formal specs.' },
+    { name: 'Attestation Daemon', role: 'Device Health',     status: 'ok',   load: 45, task: 'Polling Ledger & Trezor firmware digests every 30 seconds.' },
+    { name: 'Merkle Archivist',   role: 'Audit Anchor',      status: 'ok',   load: 29, task: 'Chaining SHA-256 receipts for every approved and rejected request.' },
+  ],
+  ledger: [
+    { time: '16:14:02', title: 'Proposal #88 awaiting 2nd hardware signature', desc: 'LEDGER-STAX-01 signed; TREZOR-SAFE-02 confirmation pending.', tag: 'QUORUM' },
+    { time: '16:05:19', title: 'Firmware attestation verified on LEDGER-STAX-01', desc: 'Genuine secure-element certificate matched pinned root.', tag: 'ATTEST' },
+    { time: '15:48:11', title: 'Policy Engine rejected unlisted destination', desc: 'Address Allowlist guard blocked unverified recipient hash.', tag: 'BLOCKED' },
+    { time: '15:22:45', title: 'Audit Merkle root checkpoint sealed', desc: 'Receipt chain #1094 anchored with zero verification drift.', tag: 'MERKLE' },
+  ],
+};
