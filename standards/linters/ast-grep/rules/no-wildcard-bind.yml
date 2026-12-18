@@ -1,0 +1,31 @@
+id: no-wildcard-bind
+language: Rust
+severity: error
+message: "Bind 127.0.0.1 by default instead of 0.0.0.0 (SEC-1)"
+rule:
+  kind: string_literal
+  regex: '0\.0\.0\.0'
+---
+id: no-wildcard-bind-go
+language: Go
+severity: error
+message: "Bind 127.0.0.1 by default instead of 0.0.0.0 (SEC-1)"
+rule:
+  kind: interpreted_string_literal
+  regex: '0\.0\.0\.0'
+---
+id: no-wildcard-bind-py
+language: Python
+severity: error
+message: "Bind 127.0.0.1 by default instead of 0.0.0.0 (SEC-1)"
+rule:
+  kind: string
+  regex: '0\.0\.0\.0'
+---
+id: no-wildcard-bind-ts
+language: TypeScript
+severity: error
+message: "Bind 127.0.0.1 by default instead of 0.0.0.0 (SEC-1)"
+rule:
+  kind: string
+  regex: '0\.0\.0\.0'

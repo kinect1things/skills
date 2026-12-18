@@ -1,0 +1,7 @@
+failure-threshold: warning
+strict-labels: false
+ignored: []
+trustedRegistries:
+  - docker.io
+  - ghcr.io
+  - cgr.dev

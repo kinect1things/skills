@@ -1,6 +1,45 @@
 # AI Agent Skills
 
-Portable skills and reusable templates for Antigravity, Claude Code, Codex, and compatible AI coding agents.
+Portable skills, universal coding standards, and reusable templates for Antigravity, Claude Code, Codex, and compatible AI coding agents.
+
+## Universal Coding Standards
+
+A 3-layer, mechanically enforceable engineering baseline across all repositories and stacks:
+
+| Layer | Purpose | Path |
+|---|---|---|
+| **Always-On Contract** | Rule-ID-indexed (`BASE`, `ARCH`, `SEC`, `REL`, `UI`, `PORT`, `VER`, `GIT`) baseline with enforcement tiers, anti-rationalization table, and 60-second exit gate (`<24 KB` for global agent rule loading) | [`coding_standards.md`](./coding_standards.md) |
+| **Zero-Dep Enforcer** | Stack-auto-detecting mechanical gate (`--all`, `--staged`, `--hygiene`, `--portability`, `--visual`, `--security`, `--stack`, `--strict-tools`, `--binary`, `--http`, `--selftest`) with `MET / (MET + UNMET)` scorecard | [`scripts/standards-gate.sh`](./scripts/standards-gate.sh) |
+| **Repo Bootstrapper** | Idempotent one-command installer (`--all` = local linters + `.githooks/`, opt-in `--ci` with self-hosted runner default, `--dry-run`) | [`scripts/init-standards.sh`](./scripts/init-standards.sh) |
+| **Agent Git Guardrail** | `PreToolUse` destructive-git guardrail (`--client antigravity\|claude`, `--selftest`) blocking force-push, hard reset, force clean, and `--no-verify` | [`scripts/git-guardrail.py`](./scripts/git-guardrail.py) |
+| **Linter & Blueprint Pack** | Drop-in OSS linter configs (`clippy.toml`, `deny.toml`, `golangci.yml`, `ruff.toml`, `biome.json`, `hadolint.yaml`, `yamllint.yml`, `ast-grep`) plus SSRF/auth/CI/PR blueprints | [`standards/`](./standards/) · [`standards/linters/`](./standards/linters/) |
+
+Quick start:
+
+```bash
+# Verify the gate runner and bootstrapper self-tests
+bash ~/dev/skills/scripts/standards-gate.sh --selftest
+bash ~/dev/skills/scripts/init-standards.sh --selftest
+
+# Bootstrap local linter configs and git hooks into any repository
+bash ~/dev/skills/scripts/init-standards.sh --all /path/to/repo
+
+# Optional: also generate a self-hosted CI workflow (--hosted-runner for ubuntu-latest)
+bash ~/dev/skills/scripts/init-standards.sh --all --ci /path/to/repo
+
+# Run core gates + native stack linters inside any git repository
+bash ~/dev/skills/scripts/standards-gate.sh --all --stack
+
+# Per-repository link
+ln -sfn ~/dev/skills/coding_standards.md ./coding_standards.md
+
+# Global Antigravity rule plugin
+mkdir -p ~/.gemini/config/plugins/coding-standards/rules
+ln -sfn ~/dev/skills/coding_standards.md ~/.gemini/config/plugins/coding-standards/rules/AGENTS.md
+
+# Claude Code / Codex project or user reference
+# Reference @~/dev/skills/coding_standards.md in ~/.claude/CLAUDE.md or repo AGENTS.md
+```
 
 ## Included Skills
 

@@ -1,0 +1,20 @@
+id: no-unsafe-dom-innerhtml
+language: TypeScript
+severity: error
+message: "Avoid raw innerHTML assignment on untrusted data (SEC-7 / UI-2)"
+rule:
+  pattern: $EL.innerHTML = $VAL
+---
+id: no-unsafe-dom-eval
+language: TypeScript
+severity: error
+message: "Avoid dynamic eval() (SEC-7 / UI-2)"
+rule:
+  pattern: eval($$$)
+---
+id: no-unsafe-dom-innerhtml-tsx
+language: Tsx
+severity: error
+message: "Avoid raw innerHTML assignment on untrusted data (SEC-7 / UI-2)"
+rule:
+  pattern: $EL.innerHTML = $VAL

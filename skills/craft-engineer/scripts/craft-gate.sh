@@ -89,12 +89,18 @@ run_cheapness_gate() {
   return 0
 }
 
+SELFTEST_TMP=""
+cleanup_selftest() {
+  if [[ -n "$SELFTEST_TMP" && -d "$SELFTEST_TMP" ]]; then
+    rm -rf "$SELFTEST_TMP"
+  fi
+}
+
 run_selftest() {
-  local tmp
-  tmp="$(mktemp -d)"
-  trap "rm -rf '$tmp'" EXIT
+  SELFTEST_TMP="$(mktemp -d)"
+  trap cleanup_selftest EXIT
   (
-    cd "$tmp"
+    cd "$SELFTEST_TMP"
     git init -q
     git config user.email "test@example.com"
     git config user.name "Test"

@@ -130,7 +130,12 @@ def main() -> int:
     print(f"BEHAVIORAL_SPECS: {'PASS' if not bad_modes else 'FAIL'} ({len(evals['behavioral_evals'])} cases)")
 
     # 5. Deterministic gate script selftest
-    res = subprocess.run(["bash", str(GATE_SH), "--selftest"], capture_output=True, text=True)
+    res = subprocess.run(
+        ["bash", str(GATE_SH), "--selftest"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
     if res.returncode != 0:
         failures.append(f"craft-gate.sh --selftest failed: {res.stderr.strip() or res.stdout.strip()}")
     print(f"GATE_SELFTEST: {'PASS' if res.returncode == 0 else 'FAIL'}")

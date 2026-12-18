@@ -1,0 +1,41 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - govet
+    - errcheck
+    - staticcheck
+    - gosec
+    - bodyclose
+    - noctx
+    - nilerr
+    - errorlint
+    - forbidigo
+    - depguard
+  settings:
+    depguard:
+      rules:
+        no-broken-crypto:
+          deny:
+            - pkg: "crypto/md5"
+              desc: "MD5 is cryptographically broken (SEC-6)"
+            - pkg: "crypto/sha1"
+              desc: "SHA-1 is broken outside quarantined legacy_interop (SEC-6)"
+            - pkg: "crypto/rc4"
+              desc: "RC4 is cryptographically broken (SEC-6)"
+            - pkg: "crypto/des"
+              desc: "DES is cryptographically broken (SEC-6)"
+    forbidigo:
+      forbid:
+        - pattern: '^fmt\.Print.*$'
+          msg: "Use structured contextual logging instead of fmt.Print* (REL-6)"
+    gosec:
+      excludes:
+        - G104  # covered by errcheck
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - forbidigo
+          - gosec

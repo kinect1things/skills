@@ -1,0 +1,6 @@
+id: no-shell-true-py
+language: Python
+severity: error
+message: "Do not pass shell=True to subprocess calls (SEC-7)"
+rule:
+  pattern: subprocess.$FUNC($$$, shell=True, $$$)
