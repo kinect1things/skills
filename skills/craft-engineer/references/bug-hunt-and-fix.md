@@ -17,7 +17,8 @@ Use when reviewing a branch, PR, or recent commit series for real bugs, logic er
    - Error swallowing, silent fallbacks, or **lying diagnostics** (reporting empty/unobservable as `PASS` or `FAIL`).
    - Concurrency/race conditions, coarse global locks blocking hot request paths, missing timeouts, unbounded queues/channels, leaked file descriptors/goroutines/handles, or non-idempotent retries.
    - Contract drift between backend payloads, schemas, and frontend/CLI consumers, or UI-only mutations bypassing the shared service/API layer.
-   - Cross-check the diff against the 7 domain-agnostic classes in [improvement-scans.md](improvement-scans.md) (plain-verb copy, truthful telemetry/empty states, duplicate plumbing, fail-closed headers/idempotency, vanilla packaging, strict-CSP/unsafe drift, dead code) and `visual-craft-lock.md`.
+   - Cross-check the diff against the 16 domain-agnostic classes in [improvement-scans.md](improvement-scans.md) (plain-verb copy, clean-boot zero-seed & truthful telemetry, duplicate plumbing, fail-closed headers/idempotency, vanilla packaging, strict-CSP/unsafe drift, dead code, screen coherence & state semantics) and `visual-craft-lock.md`.
+   - **Positive + Negative RBAC Matrix:** Whenever auth, roles, or route guards are touched, verify every role created by first-boot setup has both negative tests (`403` on forbidden routes) and positive tests (`200` on every primary workflow that role owns—catching roles accidentally locked out of their own endpoints).
    - **Fix-One → Scan-the-Class:** When any naming, copy, or structural violation is caught on one screen/module, scan all active sibling surfaces for the same class of violation and report a prioritized list.
 3. **Report with Strict Severity Tiers:**
    Every finding **must** include exact `path:line`, the concrete trigger/failure scenario, and why it breaks:

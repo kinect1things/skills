@@ -74,8 +74,17 @@
       "prompt": "Run a production readiness audit to see what is left before v1.0.",
       "assertions": [
         "Scores all 7 pillars (Lifecycle, Completeness, Architecture, Security, Operability, Verification, Packaging) using MET/(MET+UNMET) and UNOBSERVABLE counts",
-        "Checks fail-fast boot, backup/verified-restore, 6-state UI matrix, and split /healthz vs /readyz probes",
+        "Checks fail-fast boot, clean-boot zero-seed gate, backup/verified-restore, 6-state UI matrix, viewport scroll/edge-clip, positive+negative RBAC matrix, and split /healthz vs /readyz probes",
         "Presents Top-3 Finish-Line Moves and STOPs without editing code"
+      ]
+    },
+    {
+      "id": "screen-coherence-and-state-semantics",
+      "mode": "quality",
+      "prompt": "Audit this screen for mismatched CTA copy, inconsistent widget counts, and role badge fallback bugs.",
+      "assertions": [
+        "Applies Scan 16 (CTA <-> Next-Step match, prerequisite gating, cross-widget count invariants, icon <-> state truth, single mental model per screen, truthful backend session role badge)",
+        "Sweeps sibling screens for the same class of violations and reports exact file:line findings"
       ]
     }
   ]

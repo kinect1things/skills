@@ -7,7 +7,7 @@ description: >-
   orchestrating multi-agent builds — especially in codebases with 3D glass,
   HUD, shader, or bespoke UI that must never be flattened or rigidified. Unites
   7 disciplined modes (deepen, quality, fix, security, orchestrate, benchmark,
-  ship), a 15-class improvement scan catalog, and craft-gate.sh scripts.
+  ship), a 16-class improvement scan catalog, and craft-gate.sh scripts.
 ---
 
 # Craft Engineer — High-Leverage Engineering Without Flattening Visual Craft
@@ -21,7 +21,7 @@ Synthesizes proven discipline from *A Philosophy of Software Design* (deep modul
 | Mode / Need | Trigger Phrases | Reference File |
 |---|---|---|
 | **Visual & Spatial Craft Lock** *(always active)* | Any task touching a repo with UI, CSS, 3D/WebGL, Canvas, or templates | [references/visual-craft-lock.md](references/visual-craft-lock.md) |
-| **Improvement Scans Catalog** *(15 domain-agnostic scans)* | `"scan for similar violations"`, `"cadence audit"`, `"improvement scan"`, `"sharp edges"`, `"clean copy"` | [references/improvement-scans.md](references/improvement-scans.md) |
+| **Improvement Scans Catalog** *(16 domain-agnostic scans)* | `"scan for similar violations"`, `"cadence audit"`, `"improvement scan"`, `"sharp edges"`, `"clean copy"` | [references/improvement-scans.md](references/improvement-scans.md) |
 | **Deterministic Gate Runner** *(zero-dep bash)* | Run mechanical visual, portability, and anti-cheapness gates (`--all`, `--selftest`) | [scripts/craft-gate.sh](scripts/craft-gate.sh) |
 | **Skill Eval Suite & Runner** *(trigger + behavioral + gate evals)* | Run `python3 scripts/run-evals.py` to verify routing, links, and gates | [evals/eval-cases.json](evals/eval-cases.json) · [scripts/run-evals.py](scripts/run-evals.py) |
 | **1. `deepen`** *(default)* | `"deepen"`, `"improve architecture"`, `"hygiene pass"`, `"clean room"`, `"refactor loop"` | [references/deepen-and-hygiene.md](references/deepen-and-hygiene.md) |

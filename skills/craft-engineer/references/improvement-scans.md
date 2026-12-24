@@ -2,7 +2,7 @@
 
 When a user catches **one** violation—or asks for a sweep to tighten craft—never patch only that single line. Run a **class-wide scan** across all active pages, modules, and configs, then present a prioritized shortlist (or `BLOCKER/MAJOR/MINOR` list) so the entire codebase speaks with one clean cadence.
 
-All 15 scans below are **100% domain- and stack-agnostic** and obey `visual-craft-lock.md` (never flatten 3D glass, HUD, or bespoke spatial aesthetics).
+All 16 scans below are **100% domain- and stack-agnostic** and obey `visual-craft-lock.md` (never flatten 3D glass, HUD, or bespoke spatial aesthetics).
 
 ---
 
@@ -14,7 +14,7 @@ All 15 scans below are **100% domain- and stack-agnostic** and obey `visual-craf
 
 ## Scan 2: Truthful State & Zero-Fake-UI
 - **Fake Telemetry & Placeholder Chrome:** Flag hardcoded sparklines, static "live" counters, or decorative gauges pretending to be real metrics.
-- **Fresh-Install Demo Pollution & Clean-Boot Traps:** Flag hardcoded demo rows, KPI counts, RBAC grants, or fallback tenant/site slugs that break clean non-demo boots (`--demo` must be strictly opt-in).
+- **Clean-Boot Zero-Seed Gate & Demo Pollution:** Boot against an empty temp data dir, complete first-boot setup (without `--demo`), and assert **zero** pre-seeded orgs, tenants, entities, or records—any default-seed helper (e.g., `with_default_org_*()`, `seed_default_*()`) invoked on a clean non-demo boot fails immediately. Flag hardcoded demo rows, KPI counts, RBAC grants, or fallback tenant/site slugs (`--demo` must be strictly opt-in).
 - **Catch-All Route Masking & Dead Plain-Text Entities:** Flag wildcard routes (`/{topic}/{sub}`) returning `200` placeholder pages instead of `404` (blinding dead-link checks), and table/card entity names that render as dead plain text instead of linking to their detail page.
 - **Exposed Dev / Simulation Controls:** Flag leftover debug, seed, or simulation triggers visible in normal operator surfaces.
 - **Broken Empty States & Unescaped Dynamic Output:** Verify empty tables/diagrams render cleanly and dynamic SVG/XML/HTML interpolations are properly escaped.
@@ -85,6 +85,14 @@ All 15 scans below are **100% domain- and stack-agnostic** and obey `visual-craf
 - **Flaky Tests & Missing Invariants:** Flag shared mutable test state, order-dependent tests, or example-only tests on parsers/codecs/state machines. *Remediative tweak:* Isolate test state, pin random seeds, and add round-trip/idempotence property checks (`decode(encode(x)) == x`).
 - **Memory & Listener Leaks:** Flag unbounded in-memory maps/caches without eviction, unclosed handles/sockets, or un-removed event/timer listeners. *Remediative tweak:* Add bounded eviction policies and deterministic teardown hooks.
 - **Lockfile & Dependency Bloat:** Flag unpinned package versions or heavy third-party dependencies added where `<30` lines of standard library suffices. *Remediative tweak:* Pin lockfiles and prefer stdlib primitives.
+
+## Scan 16: Screen Coherence, Cadence & State Semantics
+- **CTA ↔ Next-Step Match:** Every guided step or empty-state prompt (e.g., `"Step 1: Create Primary Resource"`) must pair with a visible primary button bearing the exact same name—never buried under a different synonym or jargon label (e.g., `"+ Create Store"`).
+- **Prerequisite Gating:** Dependent actions (e.g., issuing or creating a child record when `0` prerequisites exist) must be disabled with a plain-word reason explaining what is missing rather than allowing a dead-end submit.
+- **Cross-Widget Count Invariants:** Totals must equal the sum of their filter buckets (`Bucket A + Bucket B = All`), match the visible table row count, never disagree across summary cards on the same screen (`1` vs `0`), and never mix entity types (e.g., counting a hidden or parent entity inside a child-record counter).
+- **Icon ↔ State Truth:** Never render success or completion icons (e.g., green checkmarks) on incomplete, pending, or unverified steps/items.
+- **Single Mental Model per Screen:** Flag two competing tables, views, or competing terms for the same underlying resource on one page (e.g., showing two separate tables with different nouns for the same entity).
+- **Truthful Session Role Badge:** Header/chrome role display must come directly from the authenticated backend session role—never from a 2-branch fallback ternary (e.g., `role === 'admin' ? 'Admin' : 'Owner'`) that silently mislabels other roles.
 
 ---
 

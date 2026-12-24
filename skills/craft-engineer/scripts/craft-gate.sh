@@ -5,12 +5,13 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: craft-gate.sh [--visual | --portability | --cheapness | --all | --selftest] [--base <ref>]
+Usage: craft-gate.sh [--visual | --portability | --cheapness | --viewport | --all | --selftest] [--base <ref>]
 
   --visual       Flag non-visual diff touches to protected 3D/glass/HUD/shader primitives.
   --portability  Sweep tracked files for private IPs, local paths, MACs, and internal TLDs.
   --cheapness    Flag newly added TODO/FIXME/HACK, lint/type suppressions, or empty catches.
-  --all          Run --visual, --portability, and --cheapness in sequence.
+  --viewport     Flag root overflow:hidden paired with non-scrollable full-screen/flex views.
+  --all          Run --visual, --portability, --cheapness, and --viewport in sequence.
   --selftest     Run positive & negative-control self-tests in an isolated temp git repo.
   --base <ref>   Diff against <ref> instead of working tree (e.g., --base main).
 EOF
@@ -21,7 +22,7 @@ MODE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --visual|--portability|--cheapness|--all|--selftest) MODE="$1"; shift ;;
+    --visual|--portability|--cheapness|--viewport|--all|--selftest) MODE="$1"; shift ;;
     --base) BASE_REF="${2:-}"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; usage; exit 2 ;;
@@ -89,6 +90,72 @@ run_cheapness_gate() {
   return 0
 }
 
+run_viewport_gate() {
+  require_git_repo
+  local locked_files
+  locked_files="$(git ls-files --cached --others --exclude-standard -- '*.css' '*.scss' '*.html' '*.tsx' '*.jsx' '*.vue' '*.svelte' \
+    | while IFS= read -r f; do
+        [[ -f "$f" ]] || continue
+        awk '
+          BEGIN { in_root = 0; found = 0 }
+          /(^|[[:space:],<])(html|body|#root|id=["'\'']root["'\''])([[:space:],{:#\[>]|$)/ {
+            if ($0 ~ /overflow(-y)?[[:space:]]*:[[:space:]]*hidden/ || $0 ~ /overflow-hidden/) {
+              found = 1; exit
+            }
+            if ($0 ~ /\{/ && $0 !~ /\}/) in_root = 1
+            else if ($0 !~ /\{/ && $0 !~ /\}/ && $0 !~ /</) in_root = 2
+            next
+          }
+          in_root == 2 {
+            if ($0 ~ /\{/) {
+              in_root = 1
+              if ($0 ~ /overflow(-y)?[[:space:]]*:[[:space:]]*hidden/) { found = 1; exit }
+              if ($0 ~ /\}/) in_root = 0
+            } else if ($0 !~ /(html|body|#root|,)/) {
+              in_root = 0
+            }
+            next
+          }
+          in_root == 1 {
+            if ($0 ~ /overflow(-y)?[[:space:]]*:[[:space:]]*hidden/) { found = 1; exit }
+            if ($0 ~ /\}/) in_root = 0
+          }
+          END { exit (found ? 0 : 1) }
+        ' "$f" && echo "$f"
+      done || true)"
+
+  if [[ -z "$locked_files" ]]; then
+    echo "VIEWPORT_GATE: PASS (no root viewport overflow:hidden lock detected)"
+    return 0
+  fi
+
+  local violations
+  violations="$(git ls-files --cached --others --exclude-standard -- '*.tsx' '*.jsx' '*.vue' '*.svelte' '*.html' \
+    | while IFS= read -r f; do
+        [[ -f "$f" ]] || continue
+        local has_hscreen has_hscreen_scroll has_flex1 has_flex_scroll
+        has_hscreen="$(grep -nE '\bh-screen\b|height:[[:space:]]*100vh' "$f" || true)"
+        has_hscreen_scroll="$(grep -E '(h-screen[^"'\''`]*overflow-y-auto|overflow-y-auto[^"'\''`]*h-screen|overflow-y:[[:space:]]*auto)' "$f" || true)"
+        has_flex1="$(grep -nE '\bflex-1\b' "$f" || true)"
+        has_flex_scroll="$(grep -E '(min-h-0[^"'\''`]*overflow-y-auto|overflow-y-auto[^"'\''`]*min-h-0)' "$f" || true)"
+        if [[ -n "$has_hscreen" && -z "$has_hscreen_scroll" && -z "$has_flex_scroll" ]]; then
+          echo "$f: full-screen view (h-screen/100vh) under root overflow:hidden lacks overflow-y-auto"
+        fi
+        if [[ -n "$has_flex1" && -z "$has_flex_scroll" ]]; then
+          echo "$f: flex-1 child under root overflow:hidden lacks min-h-0 overflow-y-auto"
+        fi
+      done || true)"
+
+  if [[ -n "$violations" ]]; then
+    echo "VIEWPORT_GATE: FAIL (root overflow:hidden paired with non-scrollable full-screen/flex views)"
+    echo "Locked root files: $(echo "$locked_files" | tr '\n' ' ')"
+    echo "$violations"
+    return 1
+  fi
+  echo "VIEWPORT_GATE: PASS (root overflow:hidden paired with scrollable viewport/flex containers)"
+  return 0
+}
+
 SELFTEST_TMP=""
 cleanup_selftest() {
   if [[ -n "$SELFTEST_TMP" && -d "$SELFTEST_TMP" ]]; then
@@ -108,10 +175,11 @@ run_selftest() {
     printf 'export const ok = true;\n' > app.ts
     git add -A && git commit -q -m "init"
 
-    # Positive control: clean repo passes all 3 gates
+    # Positive control: clean repo passes all 4 gates
     run_visual_gate >/dev/null
     run_portability_gate >/dev/null
     run_cheapness_gate >/dev/null
+    run_viewport_gate >/dev/null
 
     # Negative control 1: visual gate catches backdrop-filter change
     printf '.card { backdrop-filter: none; }\n' >> style.css
@@ -128,20 +196,32 @@ run_selftest() {
     printf '// @ts-ignore\nexport const x = 1;\n' >> app.ts
     if run_cheapness_gate >/dev/null; then echo "SELFTEST FAIL: cheapness gate missed @ts-ignore" >&2; exit 1; fi
     git checkout -q -- app.ts
+
+    # Negative control 4: viewport gate catches root overflow:hidden + non-scrollable h-screen/flex-1
+    printf 'html, body, #root { overflow: hidden; }\n' >> style.css
+    printf 'export const Page = () => <div className="h-screen flex flex-col"><main className="flex-1">hi</main></div>;\n' > page.tsx
+    if run_viewport_gate >/dev/null; then echo "SELFTEST FAIL: viewport gate missed non-scrollable view" >&2; exit 1; fi
+    # Positive control 4: adding min-h-0 overflow-y-auto passes viewport gate
+    printf 'export const Page = () => <div className="h-screen flex flex-col"><main className="flex-1 min-h-0 overflow-y-auto">hi</main></div>;\n' > page.tsx
+    run_viewport_gate >/dev/null
+    rm -f page.tsx
+    git checkout -q -- style.css
   )
-  echo "SELFTEST: PASS (all 3 gates verified on positive and negative controls)"
+  echo "SELFTEST: PASS (all 4 gates verified on positive and negative controls)"
 }
 
 case "$MODE" in
   --visual) run_visual_gate ;;
   --portability) run_portability_gate ;;
   --cheapness) run_cheapness_gate ;;
+  --viewport) run_viewport_gate ;;
   --selftest) run_selftest ;;
   --all)
     status=0
     run_visual_gate || status=1
     run_portability_gate || status=1
     run_cheapness_gate || status=1
+    run_viewport_gate || status=1
     exit "$status"
     ;;
 esac

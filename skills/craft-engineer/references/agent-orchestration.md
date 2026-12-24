@@ -33,7 +33,7 @@ Single agents reviewing their own work are pathological optimists—they rationa
   1. **Functional & Test Proof:** All tests, typechecks, and red-to-green harnesses pass (`PASS` / `FAIL` / `UNOBSERVABLE`).
   2. **Architectural Depth, Simplicity & Anti-Cheapness:** No shallow pass-throughs, no speculative single-caller abstractions (Rule of Three), zero `TODO`/suppression/empty-catch shortcuts, and zero deployment PII leaks.
   3. **Security Spot-Check:** No new unguarded inputs, auth regressions, or secret leaks.
-  4. **Visual & Spatial Craft Lock:** If UI files were touched, verify 3D glass, tokens, stacking strata, and live browser screenshots were not flattened or broken.
+  4. **Visual & Spatial Craft Lock + Viewport Check:** If UI files were touched, verify 3D glass, tokens, stacking strata, and live browser screenshots were not flattened or broken; at both full (`1440×900`) and half-screen (`900×700`) widths, assert every nav/heading bounding box has `left >= 0` and every primary submit button is reachable via scroll.
 
 ---
 
