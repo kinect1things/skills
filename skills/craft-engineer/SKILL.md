@@ -41,11 +41,11 @@ Determine the mode from the user's request (default to **`deepen`** if unspecifi
 1. **`deepen` (Architectural Deepening & Vanilla Hygiene):**
    Scan git churn hotspots → apply the **Deletion/Consolidation Test** & **Vanilla Portability Test** → output **only** a numbered Top-3 shortlist (2–3 lines each) and **STOP**. Execute **one** chosen move end-to-end, run full verification, and close with a `<10`-line summary.
 2. **`quality` (Full-Diff Bug Hunt & Quality Triage):**
-   Read the complete diff (`git diff <base>...HEAD`, never truncated) → classify concrete defects into `BLOCKER` / `MAJOR` / `MINOR` with exact file paths, line numbers, and failure mechanics.
+   Rank changed files by deterministic risk (`CRITICAL` auth/crypto/parsers → `HIGH` state/DB/concurrency → `MEDIUM` UI/wiring; style nits out of scope) → read the complete diff (`git diff <base>...HEAD`, never truncated) → filter candidates through **Hunter → Skeptic → Referee** adjudication → report only verified `BLOCKER` / `MAJOR` / `MINOR` defects with exact `path:line` and failure mechanics.
 3. **`fix` (Red-to-Green Surgical Error Fixing):**
-   Establish **one named command** that turns red on the bug *before* theorizing or editing → `Reproduce → Minimize → Rank Hypotheses → Instrument → Fix + Regression Test → Verify`.
-4. **`security` (Adversarial Hunter vs. Disprover Audit):**
-   **Scan-Then-Read**: run native free/open-source scanners first, then manually read changed lines around auth, crypto, inputs, and state transitions. Challenge every Hunter candidate with a **Disprover** pass; report only surviving verified findings. Read-only by default; **never quote literal secrets**.
+   Establish **one named command** that turns red on the bug *before* theorizing or editing → `Reproduce → Minimize → Rank Hypotheses → Instrument → Fix + Regression Test → Verify` inside an **immutable fixer scope** on a safe branch.
+4. **`security` (Adversarial Hunter → Skeptic → Referee Audit):**
+   **Scan-Then-Read**: triage files by risk and run native free/open-source scanners first, then manually read changed lines around auth, crypto, inputs, and state transitions. Challenge every Hunter candidate with a **Skeptic (Disprover)** pass and **Referee** adjudication; report only Referee-verified findings. Read-only by default; **never quote literal secrets**.
 5. **`orchestrate` (Multi-Agent & Generator-Evaluator Loops):**
    Separate **Generator** from **Evaluator** (an agent evaluating its own work is a pathological optimist). Assign disjoint file ownership in isolated worktrees/branches, propagate the **Visual & Spatial Craft Lock** to every worker, and enforce human checkpoints between phases.
 6. **`benchmark` (Comparative Gap Discovery):**

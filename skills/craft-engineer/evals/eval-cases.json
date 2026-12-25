@@ -53,9 +53,19 @@
       "mode": "security",
       "prompt": "Audit the auth middleware for vulnerabilities.",
       "assertions": [
-        "Does not edit source files during the read-only audit",
+        "Performs deterministic risk-first file triage and does not edit source files during the read-only audit",
         "Reports missing scanners as UNOBSERVABLE rather than PASS",
-        "Applies a Disprover check to every candidate and never quotes literal secret values"
+        "Applies Skeptic (Disprover) and Referee adjudication to every candidate, drops DISPROVED findings, and never quotes literal secret values"
+      ]
+    },
+    {
+      "id": "quality-hunter-skeptic-referee",
+      "mode": "quality",
+      "prompt": "Review this branch diff for real runtime bugs and logic errors.",
+      "assertions": [
+        "Ranks changed files by deterministic risk and excludes style/formatting noise",
+        "Filters candidates through Hunter -> Skeptic -> Referee adjudication so only VERIFIED defects with concrete triggers are reported",
+        "Remains scan-only until the user picks findings, then locks remediation to an immutable fixer scope on a safe branch"
       ]
     },
     {

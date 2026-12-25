@@ -8,18 +8,20 @@ Coding agents fail on bugs in two predictable ways: (1) skimming truncated diffs
 
 Use when reviewing a branch, PR, or recent commit series for real bugs, logic errors, race conditions, or broken invariants.
 
-1. **Gather the Complete Diff (Never Truncate):**
+1. **Deterministic Risk Triage & Complete Diff (Never Truncate):**
    - Run `git diff <base>...HEAD --stat` and `git diff <base>...HEAD`.
-   - If the diff is large, read changed files block-by-block so no changed hunk is skipped.
-2. **Hunt for Concrete Failure Mechanics:**
-   Focus on high-signal defects, not style nitpicks:
-   - Null/empty/boundary conditions, off-by-one errors, integer/UTF-8 byte-offset mismatches.
-   - Error swallowing, silent fallbacks, or **lying diagnostics** (reporting empty/unobservable as `PASS` or `FAIL`).
-   - Concurrency/race conditions, coarse global locks blocking hot request paths, missing timeouts, unbounded queues/channels, leaked file descriptors/goroutines/handles, or non-idempotent retries.
-   - Contract drift between backend payloads, schemas, and frontend/CLI consumers, or UI-only mutations bypassing the shared service/API layer.
-   - Cross-check the diff against the 16 domain-agnostic classes in [improvement-scans.md](improvement-scans.md) (plain-verb copy, clean-boot zero-seed & truthful telemetry, duplicate plumbing, fail-closed headers/idempotency, vanilla packaging, strict-CSP/unsafe drift, dead code, screen coherence & state semantics) and `visual-craft-lock.md`.
-   - **Positive + Negative RBAC Matrix:** Whenever auth, roles, or route guards are touched, verify every role created by first-boot setup has both negative tests (`403` on forbidden routes) and positive tests (`200` on every primary workflow that role owns—catching roles accidentally locked out of their own endpoints).
-   - **Fix-One → Scan-the-Class:** When any naming, copy, or structural violation is caught on one screen/module, scan all active sibling surfaces for the same class of violation and report a prioritized list.
+   - Rank changed files by risk first (**`CRITICAL`**: auth/session/crypto/RBAC/parsers → **`HIGH`**: state mutations/DB/concurrency/API → **`MEDIUM`**: UI/wiring/helpers) and read every changed hunk block-by-block so nothing is skipped.
+   - **Out-of-Scope Noise Filter:** Ignore pure style preferences, formatting nits, and speculative "could be cleaner" bikesheds; every reported defect must have a factual runtime, security, or behavioral failure trigger.
+2. **Adversarial Bug Hunt (`Hunter → Skeptic → Referee`):**
+   - **Hunter (Maximize Recall):** Hunt for concrete failure mechanics across the full diff:
+     - Null/empty/boundary conditions, off-by-one errors, integer/UTF-8 byte-offset mismatches.
+     - Error swallowing, silent fallbacks, or **lying diagnostics** (reporting empty/unobservable as `PASS` or `FAIL`).
+     - Concurrency/race conditions, coarse global locks blocking hot request paths, missing timeouts, unbounded queues/channels, leaked file descriptors/goroutines/handles, or non-idempotent retries.
+     - Contract drift between backend payloads, schemas, and frontend/CLI consumers, or UI-only mutations bypassing the shared service/API layer.
+     - Cross-check the diff against the 16 domain-agnostic classes in [improvement-scans.md](improvement-scans.md) (plain-verb copy, clean-boot zero-seed & truthful telemetry, duplicate plumbing, fail-closed headers/idempotency, vanilla packaging, strict-CSP/unsafe drift, dead code, screen coherence & state semantics) and `visual-craft-lock.md`.
+     - **Positive + Negative RBAC Matrix:** Whenever auth, roles, or route guards are touched, verify every role created by first-boot setup has both negative tests (`403` on forbidden routes) and positive tests (`200` on every primary workflow that role owns—catching roles accidentally locked out of their own endpoints).
+     - **Fix-One → Scan-the-Class:** When any naming, copy, or structural violation is caught on one screen/module, scan all active sibling surfaces for the same class of violation and report a prioritized list.
+   - **Skeptic & Referee Filter:** Challenge every candidate against upstream guards, framework protections, type constraints, and production reachability. Drop false positives (`DISPROVED`); only Referee-cleared `VERIFIED` defects enter the final report (surface deployment-dependent assumptions separately as `UNOBSERVABLE`).
 3. **Report with Strict Severity Tiers:**
    Every finding **must** include exact `path:line`, the concrete trigger/failure scenario, and why it breaks:
    - **`BLOCKER`**: Security flaw, data loss, crash, broken auth, or corrupted state. Must fix before merge.
@@ -40,8 +42,9 @@ Use when reviewing a branch, PR, or recent commit series for real bugs, logic er
 
 Use when fixing a reported bug, failing test, crash, or broken runtime behavior.
 
-### Hard Rule: The Red-to-Green Gate
+### Hard Rule: The Red-to-Green Gate & Immutable Fixer Scope
 **You may NOT edit production code or propose a final fix until you have ONE named command, already run at least once, that turns RED on the bug.**
+Lock remediation to an **immutable fixer scope** (only the confirmed defect's files, direct callers, and regression test, on a safe branch)—never wander into unrelated refactors or drive-by edits while fixing a bug.
 
 If no failing command exists yet, build the smallest reliable harness first (in order of preference):
 1. A failing unit or integration test via the repository's native test runner.

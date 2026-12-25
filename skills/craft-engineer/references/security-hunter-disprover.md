@@ -1,6 +1,6 @@
-# Mode 4: `security` — Adversarial Hunter vs. Disprover Security Audit
+# Mode 4: `security` — Adversarial Hunter → Skeptic → Referee Security Audit
 
-Security reviews fail when they either dump noisy theoretical warnings (alert fatigue) or miss subtle authorization and logic flaws that static scanners cannot see. This mode pairs **Scan-Then-Read** with an adversarial **Hunter vs. Disprover** filter.
+Security reviews fail when they either dump noisy theoretical warnings (alert fatigue) or miss subtle authorization and logic flaws that static scanners cannot see. This mode pairs **Deterministic Risk Triage + Scan-Then-Read** with a three-way adversarial **Hunter → Skeptic (Disprover) → Referee** filter.
 
 ---
 
@@ -14,8 +14,8 @@ Security reviews fail when they either dump noisy theoretical warnings (alert fa
 
 ## 5-Phase Adversarial Audit Workflow
 
-### Phase 1: Scope & Attack-Surface Inventory
-Define the audit boundary (full repo, specific module, or branch diff `git diff <base>...HEAD`) and inventory all high-risk entry points:
+### Phase 1: Deterministic Risk Triage & Attack-Surface Inventory
+Define the audit boundary (full repo, specific module, or branch diff `git diff <base>...HEAD`), rank files deterministically by risk before deep reading (**`CRITICAL`**: auth/session/crypto/RBAC/parsers → **`HIGH`**: state mutations/DB/concurrency/outbound HTTP → **`MEDIUM`**: UI/wiring/helpers; style/formatting nits are explicitly out of scope), and inventory all high-risk entry points:
 - **Identity & AuthZ:** Login, session/JWT/cookie handling, OIDC/SAML callbacks, RBAC/IAM checks, breakglass/setup locks (write-endpoint auth must fail closed even when uninitialized/pre-setup—never depend on bootstrap state), `GET` read/export/list routes missing from auth middleware, cookie-authenticated JSON API mutations or logout missing `X-CSRF-Token`, and privilege escalation paths.
 - **Crypto & Secrets:** Key storage (refuse ephemeral boot-generated signing/encryption keys that break persistence across restarts; enforce `0700` data dirs and `0600` DB/WAL/key/socket permissions on creation), **pinned authority keys** (never verify a signed job/token using a public key supplied inside the untrusted payload itself), constant-time comparisons, CSPRNG usage, TLS/cert validation, and secret scrubbing.
 - **Untrusted Input, Scoping & Strict-CSP:** SQL/command/template/HTML injection, SSRF, path traversal, deserialization, archive/zip slip, header/host spoofing, user-created slugs/names bypassing content/abuse filters, raw unvalidated tenant/site scope strings bypassing typed scope guards, and (in strict-CSP apps) inline `<style>`/`<script>`/`style=`/`onclick=`/`innerHTML` violations.
@@ -35,15 +35,16 @@ For each suspected vulnerability (including **sharp-edge footgun APIs** and **fa
 - **Exploit Path:** Exact step-by-step data flow from untrusted input to vulnerable sink.
 - **Impact:** Concrete consequence (auth bypass, RCE, secret exposure, privilege escalation, DoS).
 
-### Phase 4: Disprover — Attempt to Falsify Every Candidate
-Switch posture to a **ruthless skeptic** and try to **disprove** every Hunter candidate before reporting it:
-- Trace upstream middleware, routers, auth guards, and reverse-proxy/CSP headers—does an outer gate actually block the path?
+### Phase 4: Skeptic (Disprover) & Independent Referee Adjudication
+First switch posture to a **ruthless Skeptic** and try to **disprove** every Hunter candidate:
+- Trace upstream middleware, routers, auth guards, framework protections, and reverse-proxy/CSP headers—does an outer gate actually block the path?
 - Check type constraints, bounds checks, parameterized queries, and sanitizers along the exact call graph.
-- Verify the code path is actually reachable in production (not dead code or test-only harness).
-- Classify each candidate:
-  - **`VERIFIED`**: Survived disproof with concrete reachable exploit path.
-  - **`DISPROVED`**: Blocked by an actual control (record why, drop from final findings).
-  - **`UNOBSERVABLE`**: Depends on external deployment config not visible in the repo (report separately as an assumption/verification item, never as a confirmed vuln).
+- Verify the code path is actually reachable in production (not dead code or a test-only harness).
+
+Then run an independent **Referee** adjudication weighing both the Hunter's exploit path and the Skeptic's counter-evidence to assign calibrated confidence and final verdict (**only Referee-verified findings clear for remediation**):
+- **`VERIFIED`**: Survived Skeptic disproof with a concrete, reachable exploit path and clear impact.
+- **`DISPROVED`**: Blocked by an actual upstream/framework control or unreachable (record why, drop from final findings).
+- **`UNOBSERVABLE`**: Depends on external deployment config not visible in the repo (report separately as an assumption/verification item, never as a confirmed vuln).
 
 ### Phase 5: Report & Remediation Gate
 Present **only `VERIFIED` findings** ranked by severity (`CRITICAL` / `HIGH` / `MEDIUM` / `LOW`), followed by a brief `UNOBSERVABLE` assumptions list and scanner coverage table:
@@ -53,7 +54,7 @@ Present **only `VERIFIED` findings** ranked by severity (`CRITICAL` / `HIGH` / `
 - **[CRITICAL|HIGH|MEDIUM|LOW] `path/to/file.ext:line` — <vuln class>**
   - **Precondition:** <attacker capability>
   - **Exploit Path:** <source → sink>
-  - **Disprover Check:** <why upstream auth/sanitizers do NOT block this>
+  - **Skeptic / Referee Verdict:** <why upstream auth/framework guards do NOT block this + calibrated confidence>
   - **Remediation:** <1-line concrete fix>
 
 ### Scanner Coverage
@@ -62,4 +63,4 @@ Present **only `VERIFIED` findings** ranked by severity (`CRITICAL` / `HIGH` / `
 | `<tool>` | `PASS` / `FAIL` / `UNOBSERVABLE` | <finding count or missing binary> |
 ```
 
-End by asking which findings (if any) the user wants remediated—each fix then follows Mode 3 (`fix`) with a red-to-green regression test.
+End by asking which Referee-verified findings (if any) the user wants remediated—each fix then runs on a safe branch inside an **immutable fixer scope** (locked strictly to the chosen findings and their direct seam) via Mode 3 (`fix`) with a red-to-green regression test.

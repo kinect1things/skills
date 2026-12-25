@@ -29,7 +29,7 @@ Single agents reviewing their own work are pathological optimists—they rationa
 
 - **Coordinator (You):** Owns the spec, splits work into **disjoint file/directory scopes** (no two writers edit the same file), propagates `visual-craft-lock.md` to every worker, and integrates verified diffs.
 - **Generator Worker(s):** Build or refactor strictly within their assigned scope in an isolated git worktree or branch. Must run unit/lint checks before handing off.
-- **Evaluator Worker (Separate Context):** Never shares the Generator's confirmation bias. Evaluates the Generator's diff against:
+- **Evaluator Worker (Separate Context):** Never shares the Generator's confirmation bias. For high-stakes reviews or bug hunts, split evaluation into a 3-role read-only **Hunter → Skeptic → Referee** pass (Hunter maximizes recall, Skeptic challenges false positives, Referee adjudicates final `VERIFIED` findings and locks an **immutable fixer scope** before any Generator edits code on a safe branch). Evaluates the Generator's diff against:
   1. **Functional & Test Proof:** All tests, typechecks, and red-to-green harnesses pass (`PASS` / `FAIL` / `UNOBSERVABLE`).
   2. **Architectural Depth, Simplicity & Anti-Cheapness:** No shallow pass-throughs, no speculative single-caller abstractions (Rule of Three), zero `TODO`/suppression/empty-catch shortcuts, and zero deployment PII leaks.
   3. **Security Spot-Check:** No new unguarded inputs, auth regressions, or secret leaks.
