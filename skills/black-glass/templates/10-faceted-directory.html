@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>10 · Faceted Directory — Black Glass Console</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/black-glass-runtime.js"></script>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="blueprint" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">DIRECTORY</span>
+        <span class="bgc-count">Organization</span>
+      </div>
+      <div class="bgc-topbar-group">
+        <div class="bgc-input-wrap bgc-hide-sm">
+          <input type="search" class="bgc-input" placeholder="Search accounts, roles, or sites..." data-search-group="dir-rows" aria-label="Search directory" />
+          <span class="bgc-kbd">/</span>
+        </div>
+        <button type="button" class="bgc-btn bgc-btn-sm" data-cmdk-open="true">⌘K</button>
+        <button type="button" class="bgc-btn bgc-btn-primary bgc-btn-sm" data-drawer-open="dir-drawer" data-drawer-title="Add Member" data-drawer-sub="Invite an operator to this organization">+ Add Member</button>
+      </div>
+    </header>
+
+    <div class="bgc-body">
+      <!-- LEFT FACETED FILTER RAIL (Internia Directory) -->
+      <aside class="console-rail bgc-rail" aria-label="Directory filters">
+        <div class="bgc-facet-group">
+          <span class="bgc-label">Scope</span>
+          <button type="button" class="bgc-facet-btn is-active" data-filter-group="dir" data-filter-value="all"><span>All Members</span><span class="bgc-count">6</span></button>
+        </div>
+
+        <div class="bgc-facet-group">
+          <span class="bgc-label">Role</span>
+          <button type="button" class="bgc-facet-btn" data-filter-group="dir" data-filter-value="admin"><span>Installation Admin</span><span class="bgc-count">2</span></button>
+          <button type="button" class="bgc-facet-btn" data-filter-group="dir" data-filter-value="operator"><span>Operator</span><span class="bgc-count">3</span></button>
+          <button type="button" class="bgc-facet-btn" data-filter-group="dir" data-filter-value="auditor"><span>Auditor</span><span class="bgc-count">1</span></button>
+        </div>
+
+        <div class="bgc-facet-group">
+          <span class="bgc-label">Auth Posture</span>
+          <button type="button" class="bgc-facet-btn" data-filter-group="dir" data-filter-value="passkey"><span>Passkey Enrolled</span><span class="bgc-count">5</span></button>
+          <button type="button" class="bgc-facet-btn" data-filter-group="dir" data-filter-value="pending"><span>Setup Pending</span><span class="bgc-count">1</span></button>
+        </div>
+
+        <button type="button" class="bgc-btn bgc-btn-full" data-drawer-open="dir-drawer" data-drawer-title="Add Member" data-drawer-sub="Add an operator directly to this directory">+ Add Member</button>
+
+        <!-- Droste Illuminated Keycap Command Surface (Image 4 Motif) -->
+        <button type="button" class="bgc-keycap-stage" data-cmdk-open="true" aria-label="Open command palette">
+          <div class="bgc-droste-nested bgc-row-between">
+            <span class="bgc-muted">Search command…</span>
+            <span class="bgc-kbd">⌘K</span>
+          </div>
+          <div class="bgc-keycap-grid" aria-hidden="true">
+            <span class="bgc-keycap">Q</span><span class="bgc-keycap">W</span><span class="bgc-keycap">E</span><span class="bgc-keycap">R</span>
+            <span class="bgc-keycap">T</span><span class="bgc-keycap">Y</span><span class="bgc-keycap">U</span><span class="bgc-keycap">I</span>
+            <span class="bgc-keycap">A</span><span class="bgc-keycap">S</span><span class="bgc-keycap">D</span><span class="bgc-keycap">F</span>
+            <span class="bgc-keycap">G</span><span class="bgc-keycap">H</span><span class="bgc-keycap bgc-keycap-lit">⌘</span><span class="bgc-keycap bgc-keycap-lit">K</span>
+          </div>
+        </button>
+      </aside>
+
+      <!-- RIGHT ENTERPRISE TABLE + ELLIPSIS ROW MENUS -->
+      <main class="bgc-main">
+        <div class="bgc-row-between bgc-wrap">
+          <div>
+            <div class="mono-data bgc-muted">Org (Global) &gt; Identity (Members)</div>
+            <h1 class="bgc-h1">Members</h1>
+            <p class="bgc-sub">Allowlisted operators, hardware passkey posture, and active session counts.</p>
+          </div>
+          <div class="bgc-row">
+            <span class="bgc-delta bgc-delta-up">5/6 Passkey Verified</span>
+          </div>
+        </div>
+
+        <section class="bgc-card bgc-card-tight">
+          <div class="bgc-table-wrap">
+            <table class="bgc-table">
+              <thead>
+                <tr>
+                  <th><button type="button" class="bgc-sort-btn" data-sort-col="0"><span>Member</span><span class="bgc-sort-arrow">↕</span></button></th>
+                  <th><button type="button" class="bgc-sort-btn" data-sort-col="1"><span>Role</span><span class="bgc-sort-arrow">↕</span></button></th>
+                  <th><button type="button" class="bgc-sort-btn" data-sort-col="2"><span>Site Scope</span><span class="bgc-sort-arrow">↕</span></button></th>
+                  <th class="bgc-num-col"><button type="button" class="bgc-sort-btn" data-sort-col="3"><span>Sessions</span><span class="bgc-sort-arrow">↕</span></button></th>
+                  <th><button type="button" class="bgc-sort-btn" data-sort-col="4"><span>Posture</span><span class="bgc-sort-arrow">↕</span></button></th>
+                  <th class="bgc-num-col">Actions</th>
+                </tr>
+              </thead>
+              <tbody data-directory-body="true">
+                <tr data-filter-item="dir" data-filter-tags="admin,passkey" data-search-item="dir-rows">
+                  <td>
+                    <div class="bgc-row">
+                      <span class="bgc-avatar">AL</span>
+                      <div><strong>Alex Lin</strong><div class="mono-data bgc-muted">alex@example.local</div></div>
+                    </div>
+                  </td>
+                  <td>Installation Admin</td>
+                  <td class="mono-data bgc-secondary">All Sites</td>
+                  <td class="bgc-num-col">3</td>
+                  <td><span class="bgc-delta bgc-delta-up">Passkey</span></td>
+                  <td class="bgc-num-col">
+                    <div class="bgc-menu-anchor">
+                      <button type="button" class="bgc-btn bgc-btn-ghost bgc-btn-sm" data-menu-toggle="row-menu-1" aria-label="Row actions">···</button>
+                      <div id="row-menu-1" data-menu-panel="true" class="console-popover bgc-popover-menu bgc-hidden">
+                        <button type="button" class="bgc-menu-item" data-drawer-open="dir-drawer" data-drawer-title="Alex Lin" data-drawer-sub="Installation Admin · 2 hardware passkeys"><span>Inspect</span></button>
+                        <button type="button" class="bgc-menu-item"><span>Revoke Sessions</span></button>
+                        <div class="bgc-menu-sep"></div>
+                        <button type="button" class="bgc-menu-item bgc-text-crimson" data-drawer-open="dir-drawer" data-drawer-title="Disable Account" data-drawer-sub="Type account email to confirm suspension"><span>Suspend</span></button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-filter-item="dir" data-filter-tags="admin,passkey" data-search-item="dir-rows">
+                  <td>
+                    <div class="bgc-row">
+                      <span class="bgc-avatar">KM</span>
+                      <div><strong>Kai Moreno</strong><div class="mono-data bgc-muted">kai@example.local</div></div>
+                    </div>
+                  </td>
+                  <td>Installation Admin</td>
+                  <td class="mono-data bgc-secondary">site-primary</td>
+                  <td class="bgc-num-col">2</td>
+                  <td><span class="bgc-delta bgc-delta-up">Passkey</span></td>
+                  <td class="bgc-num-col">
+                    <button type="button" class="bgc-btn bgc-btn-ghost bgc-btn-sm" data-drawer-open="dir-drawer" data-drawer-title="Kai Moreno" data-drawer-sub="Installation Admin · site-primary">···</button>
+                  </td>
+                </tr>
+
+                <tr data-filter-item="dir" data-filter-tags="operator,passkey" data-search-item="dir-rows">
+                  <td>
+                    <div class="bgc-row">
+                      <span class="bgc-avatar">JR</span>
+                      <div><strong>Jordan Reyes</strong><div class="mono-data bgc-muted">jordan@example.local</div></div>
+                    </div>
+                  </td>
+                  <td>Operator</td>
+                  <td class="mono-data bgc-secondary">site-primary</td>
+                  <td class="bgc-num-col">1</td>
+                  <td><span class="bgc-delta bgc-delta-up">Passkey</span></td>
+                  <td class="bgc-num-col">
+                    <button type="button" class="bgc-btn bgc-btn-ghost bgc-btn-sm" data-drawer-open="dir-drawer" data-drawer-title="Jordan Reyes" data-drawer-sub="Operator · Network Crew">···</button>
+                  </td>
+                </tr>
+
+                <tr data-filter-item="dir" data-filter-tags="operator,passkey" data-search-item="dir-rows">
+                  <td>
+                    <div class="bgc-row">
+                      <span class="bgc-avatar">DR</span>
+                      <div><strong>Devon Reed</strong><div class="mono-data bgc-muted">devon@example.local</div></div>
+                    </div>
+                  </td>
+                  <td>Operator</td>
+                  <td class="mono-data bgc-secondary">site-edge-01</td>
+                  <td class="bgc-num-col">2</td>
+                  <td><span class="bgc-delta bgc-delta-up">Passkey</span></td>
+                  <td class="bgc-num-col">
+                    <button type="button" class="bgc-btn bgc-btn-ghost bgc-btn-sm" data-drawer-open="dir-drawer" data-drawer-title="Devon Reed" data-drawer-sub="Operator · site-edge-01">···</button>
+                  </td>
+                </tr>
+
+                <tr data-filter-item="dir" data-filter-tags="operator,pending" data-search-item="dir-rows">
+                  <td>
+                    <div class="bgc-row">
+                      <span class="bgc-avatar">SL</span>
+                      <div><strong>Samira Patel</strong><div class="mono-data bgc-muted">samira@example.local</div></div>
+                    </div>
+                  </td>
+                  <td>Operator</td>
+                  <td class="mono-data bgc-secondary">site-edge-01</td>
+                  <td class="bgc-num-col">0</td>
+                  <td><span class="bgc-delta bgc-delta-warn">Setup Pending</span></td>
+                  <td class="bgc-num-col">
+                    <button type="button" class="bgc-btn bgc-btn-ghost bgc-btn-sm" data-drawer-open="dir-drawer" data-drawer-title="Samira Patel" data-drawer-sub="Awaiting passkey registration">···</button>
+                  </td>
+                </tr>
+
+                <tr data-filter-item="dir" data-filter-tags="auditor,passkey" data-search-item="dir-rows">
+                  <td>
+                    <div class="bgc-row">
+                      <span class="bgc-avatar">MT</span>
+                      <div><strong>Morgan Taylor</strong><div class="mono-data bgc-muted">morgan@example.local</div></div>
+                    </div>
+                  </td>
+                  <td>Auditor</td>
+                  <td class="mono-data bgc-secondary">Read-Only · Global</td>
+                  <td class="bgc-num-col">1</td>
+                  <td><span class="bgc-delta bgc-delta-info">Passkey</span></td>
+                  <td class="bgc-num-col">
+                    <button type="button" class="bgc-btn bgc-btn-ghost bgc-btn-sm" data-drawer-open="dir-drawer" data-drawer-title="Morgan Taylor" data-drawer-sub="Read-Only Auditor · Global">···</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="dir-drawer" class="bgc-drawer-backdrop bgc-hidden" role="dialog" aria-modal="true" aria-label="Member details">
+      <div class="bgc-drawer">
+        <div class="bgc-drawer-head">
+          <div>
+            <h2 class="bgc-h2" data-drawer-bind="title">Member</h2>
+            <p class="bgc-sub" data-drawer-bind="sub">Account security posture</p>
+          </div>
+          <button type="button" class="bgc-btn bgc-btn-sm" data-drawer-close="true">Close</button>
+        </div>
+        <div class="bgc-drawer-body">
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-head"><span>Access Summary</span><span>Allowlist</span></div>
+            <div class="bgc-droste-body bgc-spec-list">
+              <div class="bgc-spec-row"><span class="bgc-secondary">Self-Signup</span><span class="mono-data bgc-text-emerald">Disabled</span></div>
+              <div class="bgc-spec-row"><span class="bgc-secondary">Session Cookie</span><span class="mono-data">__Host- Strict</span></div>
+              <div class="bgc-spec-row"><span class="bgc-secondary">Audit Trail</span><span class="mono-data">Hash-Chained</span></div>
+            </div>
+          </div>
+          <label class="bgc-col">
+            <span class="bgc-label">Add Operator (Live Demo)</span>
+            <input type="text" class="bgc-field" data-field="name" placeholder="Full name (e.g. Casey Park)" />
+          </label>
+          <label class="bgc-col">
+            <span class="bgc-label">Email</span>
+            <input type="email" class="bgc-field" data-field="email" placeholder="casey@example.local" />
+          </label>
+          <label class="bgc-col">
+            <span class="bgc-label">Role</span>
+            <input type="text" class="bgc-field" data-field="role" value="Operator" />
+          </label>
+          <div class="bgc-menu-sep"></div>
+          <label class="bgc-col">
+            <span class="bgc-label">Type-To-Confirm Destructive Guard</span>
+            <input type="text" class="bgc-field" data-confirm-target="alex@example.local" data-confirm-btn="dir-confirm-btn" placeholder="Type alex@example.local to unlock Suspend" />
+          </label>
+        </div>
+        <div class="bgc-drawer-foot">
+          <button type="button" id="dir-confirm-btn" class="bgc-btn bgc-btn-danger" disabled="disabled" data-drawer-close="true">Suspend</button>
+          <button type="button" class="bgc-btn" data-drawer-close="true">Cancel</button>
+          <button type="button" class="bgc-btn bgc-btn-primary" data-create-submit="member">Add Member</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="console-footer bgc-footer">
+      <span>10 · Faceted Directory · Filter Rail + Enterprise Table + Drawer</span>
+      <span>Live Facet Filtering</span>
+    </footer>
+  </div>
+</body>
+</html>

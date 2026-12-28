@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>05 · Telemetry Workbench — Black Glass Console</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/black-glass-runtime.js"></script>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="matte" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">NODE TELEMETRY</span>
+        <span class="bgc-count mono-data">node-01.example.local</span>
+        <span class="bgc-delta bgc-delta-up">Live · 1Hz</span>
+      </div>
+      <div class="bgc-topbar-group">
+        <button type="button" class="bgc-btn bgc-btn-sm">Snapshot</button>
+        <button type="button" class="bgc-btn bgc-btn-sm" data-cmdk-open="true">⌘K</button>
+      </div>
+    </header>
+
+    <div class="bgc-body">
+      <!-- Slim Module Tool Rail (Ramotion Desktop Dark) -->
+      <aside class="console-rail bgc-rail-slim" aria-label="Sensor tools">
+        <div class="bgc-rail-group">
+          <button type="button" class="bgc-nav-icon-btn is-active" title="Gauges" aria-label="Gauges">◎</button>
+          <button type="button" class="bgc-nav-icon-btn" title="Thermal" aria-label="Thermal">∿</button>
+          <button type="button" class="bgc-nav-icon-btn" title="Power" aria-label="Power">⚡</button>
+          <button type="button" class="bgc-nav-icon-btn" title="Storage" aria-label="Storage">⛁</button>
+        </div>
+        <div class="bgc-rail-group">
+          <button type="button" class="bgc-nav-icon-btn" data-set-glass="dark" title="Dark" aria-label="Dark">◐</button>
+          <button type="button" class="bgc-nav-icon-btn" data-set-glass="light" title="Light" aria-label="Light">☀</button>
+        </div>
+      </aside>
+
+      <main class="bgc-main">
+        <div class="bgc-workbench-grid">
+          <!-- CENTER MODULAR GAUGE CANVAS -->
+          <div class="bgc-col-lg">
+            <section class="bgc-grid-3">
+              <!-- Machine Info + Mini Load Curve -->
+              <article class="bgc-card bgc-col">
+                <div class="bgc-row-between">
+                  <span class="bgc-label">Host Profile</span>
+                  <span class="bgc-dot bgc-dot-emerald"></span>
+                </div>
+                <div class="bgc-droste-frame">
+                  <div class="bgc-droste-body bgc-spec-list">
+                    <div class="bgc-spec-row"><span class="bgc-secondary">Model</span><strong class="mono-data">EPYC-7313P</strong></div>
+                    <div class="bgc-spec-row"><span class="bgc-secondary">Address</span><span class="mono-data">192.0.2.10</span></div>
+                    <div class="bgc-spec-row"><span class="bgc-secondary">Uptime</span><span class="mono-data">42d 11h</span></div>
+                  </div>
+                </div>
+                <div class="bgc-droste-frame">
+                  <div class="bgc-droste-head"><span>Load Avg</span><span>1.42</span></div>
+                  <div class="bgc-droste-body" data-chart="sparkline" data-chart-config='{"tone":"cyan","values":[1.1,1.3,1.2,1.6,1.5,1.4,1.42]}'></div>
+                </div>
+              </article>
+
+              <!-- Tactile Tachometer / Memory Arc Gauge -->
+              <article class="bgc-card glass-lit-amber bgc-col">
+                <div class="bgc-row-between">
+                  <span class="bgc-label">Memory Pressure</span>
+                  <span class="mono-data bgc-muted">98 / 128 GB</span>
+                </div>
+                <div class="bgc-droste-frame">
+                  <div class="bgc-droste-body" data-chart="arc-gauge" data-chart-config='{"value":77,"max":100,"needle":true,"startTone":"cyan","endTone":"gold","display":"77%","sublabel":"ECC Active"}'></div>
+                </div>
+                <div class="bgc-row-between mono-data bgc-muted">
+                  <span>ARC Cache 41 GB</span>
+                  <span>Swap 0%</span>
+                </div>
+              </article>
+
+              <!-- Segmented UPS / Power Capacity Cells -->
+              <article class="bgc-card glass-lit-emerald bgc-col">
+                <div class="bgc-row-between">
+                  <span class="bgc-label">UPS Reserve</span>
+                  <span class="bgc-delta bgc-delta-up">Online</span>
+                </div>
+                <div class="bgc-hero-num">84%</div>
+                <div class="bgc-droste-frame">
+                  <div class="bgc-droste-body" data-chart="capacity-cells" data-chart-config='{"percent":84,"cells":10,"tone":"emerald"}'></div>
+                </div>
+                <div class="bgc-row-between mono-data bgc-muted">
+                  <span>Load 412 W</span>
+                  <span>42m runtime</span>
+                </div>
+              </article>
+            </section>
+
+            <!-- Wide Bottom Thermal / Telemetry History Curve -->
+            <section class="bgc-card bgc-col">
+              <div class="bgc-row-between bgc-wrap">
+                <div>
+                  <h2 class="bgc-h2">Thermal History · Host Sensors</h2>
+                  <p class="bgc-sub">Rolling 30-minute temperature envelope with warning ceiling comparison.</p>
+                </div>
+                <div class="bgc-seg">
+                  <button type="button" class="bgc-seg-btn is-active" data-range-group="wb-temp" data-chart-target="wb-temp-chart" data-chart-preset='{"metricLabel":"Temp (°C)","currentLabel":"CPU Package","previousLabel":"NVMe Array","tone":"gold","focusIndex":4,"labels":["12:00","12:05","12:10","12:15","12:20","12:25","12:30"],"current":[48,54,61,57,52,58,55],"previous":[38,41,44,43,40,42,41],"unit":"°C"}'>30m</button>
+                  <button type="button" class="bgc-seg-btn" data-range-group="wb-temp" data-chart-target="wb-temp-chart" data-chart-preset='{"metricLabel":"Temp (°C)","currentLabel":"CPU Package","previousLabel":"NVMe Array","tone":"cyan","focusIndex":3,"labels":["06:00","08:00","10:00","12:00","14:00","16:00"],"current":[44,49,58,63,56,51],"previous":[36,39,42,45,41,39],"unit":"°C"}'>12h</button>
+                </div>
+              </div>
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-body">
+                  <div id="wb-temp-chart" class="bgc-chart-host bgc-chart-host-md" data-chart="dual-area" data-chart-config='{"metricLabel":"Temp (°C)","currentLabel":"CPU Package","previousLabel":"NVMe Array","tone":"gold","focusIndex":4,"labels":["12:00","12:05","12:10","12:15","12:20","12:25","12:30"],"current":[48,54,61,57,52,58,55],"previous":[38,41,44,43,40,42,41],"unit":"°C"}'></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT OBJECT BROWSER & PROPERTY INSPECTOR (Ramotion Desktop Dark) -->
+          <aside class="console-strip bgc-inspector-panel" aria-label="Object browser and property inspector">
+            <div class="bgc-col">
+              <div class="bgc-row-between">
+                <span class="bgc-label">Object Browser</span>
+                <span class="bgc-count">4 Widgets</span>
+              </div>
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-body">
+                  <button type="button" class="bgc-tree-item is-selected" data-select-group="wb-obj" data-select-payload='{"name":"Memory Pressure","sensor":"mem.ecc.used_pct","warn":"80%","crit":"92%","poll":"1000 ms","unit":"Percent"}'>
+                    <span>Memory Pressure</span><span class="mono-data bgc-text-gold">77%</span>
+                  </button>
+                  <button type="button" class="bgc-tree-item" data-select-group="wb-obj" data-select-payload='{"name":"UPS Reserve","sensor":"nut.ups1.charge","warn":"35%","crit":"15%","poll":"5000 ms","unit":"Percent"}'>
+                    <span>UPS Reserve</span><span class="mono-data bgc-text-emerald">84%</span>
+                  </button>
+                  <button type="button" class="bgc-tree-item" data-select-group="wb-obj" data-select-payload='{"name":"CPU Package Temp","sensor":"hwmon.k10temp.tctl","warn":"75 °C","crit":"88 °C","poll":"1000 ms","unit":"Celsius"}'>
+                    <span>CPU Package Temp</span><span class="mono-data bgc-text-cyan">55 °C</span>
+                  </button>
+                  <button type="button" class="bgc-tree-item" data-select-group="wb-obj" data-select-payload='{"name":"ZFS Pool Health","sensor":"zfs.tank.capacity","warn":"80%","crit":"90%","poll":"30000 ms","unit":"Percent"}'>
+                    <span>ZFS Pool Health</span><span class="mono-data bgc-text-emerald">61%</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bgc-col bgc-grow">
+              <div class="bgc-row-between">
+                <span class="bgc-label">Property Inspector</span>
+                <span class="mono-data bgc-text-cyan" data-bind="wb-obj.name">Memory Pressure</span>
+              </div>
+              <div class="bgc-tabs">
+                <button type="button" class="bgc-tab is-active" data-tab-group="wb-prop" data-tab-target="props">Properties</button>
+                <button type="button" class="bgc-tab" data-tab-group="wb-prop" data-tab-target="limits">Limits</button>
+              </div>
+              <div class="bgc-col" data-tab-panel="wb-prop" data-tab-id="props">
+                <div class="bgc-prop-row"><span class="bgc-muted">Metric Key</span><span class="mono-data" data-bind="wb-obj.sensor">mem.ecc.used_pct</span></div>
+                <div class="bgc-prop-row"><span class="bgc-muted">Unit</span><span class="mono-data" data-bind="wb-obj.unit">Percent</span></div>
+                <div class="bgc-prop-row"><span class="bgc-muted">Poll Interval</span><span class="mono-data" data-bind="wb-obj.poll">1000 ms</span></div>
+              </div>
+              <div class="bgc-col bgc-hidden" data-tab-panel="wb-prop" data-tab-id="limits">
+                <div class="bgc-prop-row"><span class="bgc-muted">Warn At</span><span class="mono-data bgc-text-gold" data-bind="wb-obj.warn">80%</span></div>
+                <div class="bgc-prop-row"><span class="bgc-muted">Alert At</span><span class="mono-data bgc-text-crimson" data-bind="wb-obj.crit">92%</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <footer class="console-footer bgc-footer">
+      <span>05 · Telemetry Workbench · Object Browser + Modular Gauges</span>
+      <span>1Hz Stream · Zero External Deps</span>
+    </footer>
+  </div>
+</body>
+</html>

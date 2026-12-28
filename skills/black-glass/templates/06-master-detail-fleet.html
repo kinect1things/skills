@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>06 · Master-Detail Fleet — Black Glass Console</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/black-glass-runtime.js"></script>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="topology-horizon" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">FLEET EXPLORER</span>
+        <span class="bgc-count">6 Active Nodes</span>
+      </div>
+      <div class="bgc-topbar-group">
+        <div class="bgc-input-wrap bgc-hide-sm">
+          <input type="search" class="bgc-input" placeholder="Filter nodes..." data-search-group="fleet-list" aria-label="Filter fleet nodes" />
+          <span class="bgc-kbd">/</span>
+        </div>
+        <button type="button" class="bgc-btn bgc-btn-sm" data-cmdk-open="true">⌘K</button>
+      </div>
+    </header>
+
+    <main class="bgc-main">
+      <section class="bgc-split-fleet">
+        <!-- LEFT: Searchable Master Entity List -->
+        <aside class="bgc-card bgc-card-tight bgc-col" aria-label="Node list">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Managed Fleet</span>
+            <span class="mono-data bgc-muted">site-primary</span>
+          </div>
+          <div class="bgc-entity-list bgc-scroll">
+            <button type="button" class="bgc-entity-row is-selected" data-search-item="fleet-list" data-search-text="node-01 hypervisor rack 1" data-select-group="fleet" data-select-payload='{"id":"node-01.example.local","role":"Hypervisor · Rack 1 U4","site":"site-primary · 192.0.2.10","state":"Healthy","stateTone":"up","load":"64%","rps":"14.2k","efficiency":"96.4%"}' data-select-charts='{"fleet-sp-1":{"tone":"cyan","values":[11,12,11.5,13,13.8,14.2]},"fleet-sp-2":{"tone":"gold","values":[58,61,66,62,65,64]},"fleet-sp-3":{"tone":"emerald","values":[94,95,95.4,96,96.2,96.4]}}'>
+              <div>
+                <div class="bgc-row"><span class="bgc-dot bgc-dot-emerald"></span><strong class="mono-data">node-01</strong></div>
+                <span class="bgc-muted">Rack 1 · Hypervisor</span>
+              </div>
+              <span class="bgc-delta bgc-delta-up">+4.2%</span>
+            </button>
+
+            <button type="button" class="bgc-entity-row" data-search-item="fleet-list" data-search-text="node-02 hypervisor rack 1" data-select-group="fleet" data-select-payload='{"id":"node-02.example.local","role":"Hypervisor · Rack 1 U6","site":"site-primary · 192.0.2.11","state":"Healthy","stateTone":"up","load":"51%","rps":"11.8k","efficiency":"98.1%"}' data-select-charts='{"fleet-sp-1":{"tone":"cyan","values":[9.5,10.2,10.8,11.1,11.5,11.8]},"fleet-sp-2":{"tone":"emerald","values":[48,50,49,53,52,51]},"fleet-sp-3":{"tone":"emerald","values":[97.2,97.4,97.8,97.9,98.0,98.1]}}'>
+              <div>
+                <div class="bgc-row"><span class="bgc-dot bgc-dot-emerald"></span><strong class="mono-data">node-02</strong></div>
+                <span class="bgc-muted">Rack 1 · Hypervisor</span>
+              </div>
+              <span class="bgc-delta bgc-delta-up">+1.8%</span>
+            </button>
+
+            <button type="button" class="bgc-entity-row" data-search-item="fleet-list" data-search-text="edge-04 gateway vlan 20 edge" data-select-group="fleet" data-select-payload='{"id":"edge-04.example.local","role":"Edge Gateway · VLAN 20","site":"site-edge-01 · 198.51.100.4","state":"Drifting","stateTone":"warn","load":"84%","rps":"22.6k","efficiency":"78.2%"}' data-select-charts='{"fleet-sp-1":{"tone":"gold","values":[16,18,19.4,21.2,23.1,22.6]},"fleet-sp-2":{"tone":"crimson","values":[64,70,74,79,82,84]},"fleet-sp-3":{"tone":"gold","values":[89,86,84,81,79,78.2]}}'>
+              <div>
+                <div class="bgc-row"><span class="bgc-dot bgc-dot-gold"></span><strong class="mono-data">edge-04</strong></div>
+                <span class="bgc-muted">Edge · Gateway</span>
+              </div>
+              <span class="bgc-delta bgc-delta-down">-6.4%</span>
+            </button>
+
+            <button type="button" class="bgc-entity-row" data-search-item="fleet-list" data-search-text="storage-01 zfs pool storage" data-select-group="fleet" data-select-payload='{"id":"storage-01.example.local","role":"ZFS Storage · Rack 1 U8","site":"site-primary · 192.0.2.20","state":"Healthy","stateTone":"up","load":"43%","rps":"8.9k","efficiency":"99.2%"}' data-select-charts='{"fleet-sp-1":{"tone":"emerald","values":[8.1,8.3,8.5,8.4,8.7,8.9]},"fleet-sp-2":{"tone":"cyan","values":[41,42,40,44,43,43]},"fleet-sp-3":{"tone":"emerald","values":[98.9,99.0,99.1,99.1,99.2,99.2]}}'>
+              <div>
+                <div class="bgc-row"><span class="bgc-dot bgc-dot-emerald"></span><strong class="mono-data">storage-01</strong></div>
+                <span class="bgc-muted">Rack 1 · Storage</span>
+              </div>
+              <span class="bgc-delta bgc-delta-info">+0.4%</span>
+            </button>
+
+            <button type="button" class="bgc-entity-row" data-search-item="fleet-list" data-search-text="relay-02 mail smtp dmz" data-select-group="fleet" data-select-payload='{"id":"relay-02.example.local","role":"Mail Relay · DMZ","site":"site-edge-01 · 203.0.113.12","state":"Quarantine","stateTone":"down","load":"29%","rps":"3.1k","efficiency":"91.0%"}' data-select-charts='{"fleet-sp-1":{"tone":"crimson","values":[2.2,2.4,4.8,3.9,3.4,3.1]},"fleet-sp-2":{"tone":"cyan","values":[24,26,35,31,30,29]},"fleet-sp-3":{"tone":"gold","values":[95,94,90,91,91.2,91.0]}}'>
+              <div>
+                <div class="bgc-row"><span class="bgc-dot bgc-dot-crimson"></span><strong class="mono-data">relay-02</strong></div>
+                <span class="bgc-muted">DMZ · Mail Relay</span>
+              </div>
+              <span class="bgc-delta bgc-delta-warn">3 Held</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- CENTER: Selected Node Hero + Spatial Zone Map -->
+        <div class="bgc-col-lg">
+          <section class="bgc-card glass-lit-ice bgc-col">
+            <div class="bgc-row-between bgc-wrap">
+              <div>
+                <div class="bgc-row">
+                  <h1 class="bgc-h1 mono-data" data-bind="fleet.id">node-01.example.local</h1>
+                  <span class="bgc-delta bgc-delta-up" data-bind="fleet.state" data-bind-tone="fleet.state">Healthy</span>
+                </div>
+                <p class="bgc-sub"><span data-bind="fleet.role">Hypervisor · Rack 1 U4</span> · <span class="mono-data" data-bind="fleet.site">site-primary · 192.0.2.10</span></p>
+              </div>
+              <button type="button" class="bgc-btn bgc-btn-sm" data-drawer-open="fleet-drawer" data-drawer-title="Node Diagnostics" data-drawer-sub="Live health probes and recent events">Run Check</button>
+            </div>
+
+            <div class="bgc-grid-3">
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-head"><span>Throughput</span><span>/min</span></div>
+                <div class="bgc-droste-body">
+                  <strong class="bgc-big-num" data-bind="fleet.rps">14.2k</strong>
+                  <div id="fleet-sp-1" data-chart="sparkline" data-chart-config='{"tone":"cyan","values":[11,12,11.5,13,13.8,14.2]}'></div>
+                </div>
+              </div>
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-head"><span>Compute Load</span><span>15m</span></div>
+                <div class="bgc-droste-body">
+                  <strong class="bgc-big-num" data-bind="fleet.load">64%</strong>
+                  <div id="fleet-sp-2" data-chart="sparkline" data-chart-config='{"tone":"gold","values":[58,61,66,62,65,64]}'></div>
+                </div>
+              </div>
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-head"><span>Efficiency</span><span>SLA</span></div>
+                <div class="bgc-droste-body">
+                  <strong class="bgc-big-num" data-bind="fleet.efficiency">96.4%</strong>
+                  <div id="fleet-sp-3" data-chart="sparkline" data-chart-config='{"tone":"emerald","values":[94,95,95.4,96,96.2,96.4]}'></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Spatial Site / Rack Zone Map with Floating Droste Callouts -->
+          <section class="bgc-card bgc-col">
+            <div class="bgc-row-between">
+              <h2 class="bgc-h2">Throughput by Zone</h2>
+              <span class="mono-data bgc-muted">4 Active Sectors</span>
+            </div>
+            <div class="bgc-zone-stage">
+              <button type="button" class="bgc-map-pin bgc-pin-a" data-map-pin="rack 1" data-map-filter="fleet-list">
+                <div class="bgc-label">Rack 1 Core</div>
+                <strong class="mono-data bgc-text-emerald">+130.1k req/h</strong>
+              </button>
+              <button type="button" class="bgc-map-pin bgc-pin-b" data-map-pin="edge" data-map-filter="fleet-list">
+                <div class="bgc-label">Edge Site 01</div>
+                <strong class="mono-data bgc-text-cyan">+88.7k req/h</strong>
+              </button>
+              <button type="button" class="bgc-map-pin bgc-pin-c" data-map-pin="storage" data-map-filter="fleet-list">
+                <div class="bgc-label">Storage Fabric</div>
+                <strong class="mono-data">+139.5k IOPS</strong>
+              </button>
+              <button type="button" class="bgc-map-pin bgc-pin-d" data-map-pin="dmz" data-map-filter="fleet-list">
+                <div class="bgc-label">DMZ Relay</div>
+                <strong class="mono-data bgc-text-gold">+21.4k msg/h</strong>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT: Distribution Radar + Bucket Bars + Highlight Cards -->
+        <aside class="bgc-col-lg" aria-label="Fleet distribution">
+          <section class="bgc-card bgc-col">
+            <span class="bgc-label">Workload Profile</span>
+            <div class="bgc-droste-frame">
+              <div class="bgc-droste-body" data-chart="radar" data-chart-config='{"title":"Workload shape","axes":[{"label":"CPU","value":72},{"label":"RAM","value":84},{"label":"NET","value":65},{"label":"IO","value":58},{"label":"DNS","value":91}]}'></div>
+            </div>
+          </section>
+
+          <section class="bgc-card bgc-col">
+            <span class="bgc-label">Capacity Tiers</span>
+            <div class="bgc-droste-frame">
+              <div class="bgc-droste-body">
+                <div class="bgc-meter-row"><span class="bgc-secondary">Core</span><div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":76,"tone":"violet"},{"label":"","value":24,"tone":"muted"}]}'></div><span class="bgc-num-col">76%</span></div>
+                <div class="bgc-meter-row"><span class="bgc-secondary">Edge</span><div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":54,"tone":"cyan"},{"label":"","value":46,"tone":"muted"}]}'></div><span class="bgc-num-col">54%</span></div>
+                <div class="bgc-meter-row"><span class="bgc-secondary">Storage</span><div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":41,"tone":"emerald"},{"label":"","value":59,"tone":"muted"}]}'></div><span class="bgc-num-col">41%</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bgc-card glass-lit-violet bgc-col">
+            <span class="bgc-label">Fleet Efficiency</span>
+            <div class="bgc-row-between">
+              <span class="bgc-hero-num">94.8%</span>
+              <span class="bgc-delta bgc-delta-up">+2.1%</span>
+            </div>
+            <div data-chart="sparkline" data-chart-config='{"tone":"violet","values":[89,90,91.4,92.8,93.5,94.8]}'></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <div id="fleet-drawer" class="bgc-drawer-backdrop bgc-hidden" role="dialog" aria-modal="true" aria-label="Node diagnostics">
+      <div class="bgc-drawer">
+        <div class="bgc-drawer-head">
+          <div>
+            <h2 class="bgc-h2" data-drawer-bind="title">Node Diagnostics</h2>
+            <p class="bgc-sub" data-drawer-bind="sub">Live verification summary</p>
+          </div>
+          <button type="button" class="bgc-btn bgc-btn-sm" data-drawer-close="true">Close</button>
+        </div>
+        <div class="bgc-drawer-body">
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-head"><span>Selected Node</span><span>Live</span></div>
+            <div class="bgc-droste-body mono-data">
+              <div class="bgc-spec-row"><span class="bgc-secondary">Host</span><strong data-bind="fleet.id">node-01.example.local</strong></div>
+              <div class="bgc-spec-row"><span class="bgc-secondary">State</span><span data-bind="fleet.state">Healthy</span></div>
+              <div class="bgc-spec-row"><span class="bgc-secondary">Load</span><span data-bind="fleet.load">64%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="bgc-drawer-foot">
+          <button type="button" class="bgc-btn bgc-btn-primary" data-drawer-close="true">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="console-footer bgc-footer">
+      <span>06 · Master-Detail Fleet · List + Hero + Zone Map</span>
+      <span>Click Any Node To Update Inspector</span>
+    </footer>
+  </div>
+</body>
+</html>

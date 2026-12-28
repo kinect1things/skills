@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>09 · Execution Board — Black Glass Console</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/black-glass-runtime.js"></script>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="matte" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">EXECUTION BOARD</span>
+        <div class="bgc-seg" role="tablist" aria-label="View mode">
+          <button type="button" class="bgc-seg-btn is-active" data-tab-group="board-mode" data-tab-target="cards">Cards</button>
+          <button type="button" class="bgc-seg-btn" data-tab-group="board-mode" data-tab-target="kanban">Board</button>
+          <button type="button" class="bgc-seg-btn" data-tab-group="board-mode" data-tab-target="gantt">Timeline</button>
+        </div>
+      </div>
+      <div class="bgc-topbar-group">
+        <div class="bgc-input-wrap bgc-hide-sm">
+          <input type="search" class="bgc-input" placeholder="Filter initiatives..." data-search-group="work-items" aria-label="Filter initiatives" />
+        </div>
+        <button type="button" class="bgc-btn bgc-btn-primary bgc-btn-sm" data-drawer-open="board-create-drawer" data-drawer-title="New Initiative" data-drawer-sub="Add a tracked rollout or crew work item">+ Create</button>
+      </div>
+    </header>
+
+    <main class="bgc-main">
+      <!-- Count-Badged Status Filter Tabs (Pelorous Report Task Plan) -->
+      <div class="bgc-row-between bgc-wrap">
+        <div class="bgc-tabs">
+          <button type="button" class="bgc-tab is-active" data-filter-group="work" data-filter-value="all">All <span class="bgc-count">8</span></button>
+          <button type="button" class="bgc-tab" data-filter-group="work" data-filter-value="active">Active <span class="bgc-count">3</span></button>
+          <button type="button" class="bgc-tab" data-filter-group="work" data-filter-value="review">Review <span class="bgc-count">2</span></button>
+          <button type="button" class="bgc-tab" data-filter-group="work" data-filter-value="done">Done <span class="bgc-count">3</span></button>
+        </div>
+        <span class="mono-data bgc-muted">Switch Cards / Board / Timeline in top bar</span>
+      </div>
+
+      <!-- VIEW 1: UNIFORM 4x2 MICRO-TEMPLATE CARD GRID -->
+      <section class="bgc-grid-4" data-tab-panel="board-mode" data-tab-id="cards" aria-label="Project card grid">
+        <article class="bgc-card bgc-col" data-filter-item="work" data-filter-tags="active" data-search-item="work-items">
+          <div class="bgc-row-between"><span class="hud-icon">01</span><span class="bgc-delta bgc-delta-info">Active</span></div>
+          <div><h2 class="bgc-h3">TLS 1.3 Fleet Cutover</h2><span class="bgc-muted">Core Platform Crew</span></div>
+          <div class="bgc-droste-frame"><div class="bgc-droste-body">
+            <div class="bgc-row-between mono-data"><span>Progress</span><strong>74%</strong></div>
+            <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":74,"tone":"cyan"},{"label":"","value":26,"tone":"muted"}]}'></div>
+          </div></div>
+          <div class="bgc-row-between"><div class="bgc-avatar-stack"><span class="bgc-avatar">AL</span><span class="bgc-avatar">JR</span></div><span class="mono-data bgc-muted">4d left</span></div>
+        </article>
+
+        <article class="bgc-card bgc-col" data-filter-item="work" data-filter-tags="review" data-search-item="work-items">
+          <div class="bgc-row-between"><span class="hud-icon">02</span><span class="bgc-delta bgc-delta-warn">Review</span></div>
+          <div><h2 class="bgc-h3">Passkey Policy Rollout</h2><span class="bgc-muted">Identity Crew</span></div>
+          <div class="bgc-droste-frame"><div class="bgc-droste-body">
+            <div class="bgc-row-between mono-data"><span>Progress</span><strong>88%</strong></div>
+            <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":88,"tone":"gold"},{"label":"","value":12,"tone":"muted"}]}'></div>
+          </div></div>
+          <div class="bgc-row-between"><div class="bgc-avatar-stack"><span class="bgc-avatar">KM</span></div><span class="mono-data bgc-muted">2d left</span></div>
+        </article>
+
+        <article class="bgc-card bgc-col" data-filter-item="work" data-filter-tags="active" data-search-item="work-items">
+          <div class="bgc-row-between"><span class="hud-icon">03</span><span class="bgc-delta bgc-delta-info">Active</span></div>
+          <div><h2 class="bgc-h3">Edge DNS Failover</h2><span class="bgc-muted">Network Crew</span></div>
+          <div class="bgc-droste-frame"><div class="bgc-droste-body">
+            <div class="bgc-row-between mono-data"><span>Progress</span><strong>52%</strong></div>
+            <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":52,"tone":"violet"},{"label":"","value":48,"tone":"muted"}]}'></div>
+          </div></div>
+          <div class="bgc-row-between"><div class="bgc-avatar-stack"><span class="bgc-avatar">DR</span><span class="bgc-avatar">SL</span></div><span class="mono-data bgc-muted">1w left</span></div>
+        </article>
+
+        <article class="bgc-card bgc-col" data-filter-item="work" data-filter-tags="done" data-search-item="work-items">
+          <div class="bgc-row-between"><span class="hud-icon">04</span><span class="bgc-delta bgc-delta-up">Done</span></div>
+          <div><h2 class="bgc-h3">Offsite Backup Drill</h2><span class="bgc-muted">Storage Crew</span></div>
+          <div class="bgc-droste-frame"><div class="bgc-droste-body">
+            <div class="bgc-row-between mono-data"><span>Progress</span><strong>100%</strong></div>
+            <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":100,"tone":"emerald"}]}'></div>
+          </div></div>
+          <div class="bgc-row-between"><div class="bgc-avatar-stack"><span class="bgc-avatar">AL</span></div><span class="mono-data bgc-text-emerald">Verified</span></div>
+        </article>
+
+        <article class="bgc-card bgc-col" data-filter-item="work" data-filter-tags="active" data-search-item="work-items">
+          <div class="bgc-row-between"><span class="hud-icon">05</span><span class="bgc-delta bgc-delta-info">Active</span></div>
+          <div><h2 class="bgc-h3">Signed Audit Exports</h2><span class="bgc-muted">Security Crew</span></div>
+          <div class="bgc-droste-frame"><div class="bgc-droste-body">
+            <div class="bgc-row-between mono-data"><span>Progress</span><strong>41%</strong></div>
+            <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":41,"tone":"cyan"},{"label":"","value":59,"tone":"muted"}]}'></div>
+          </div></div>
+          <div class="bgc-row-between"><div class="bgc-avatar-stack"><span class="bgc-avatar">KM</span><span class="bgc-avatar">DR</span></div><span class="mono-data bgc-muted">9d left</span></div>
+        </article>
+
+        <article class="bgc-card bgc-col" data-filter-item="work" data-filter-tags="review" data-search-item="work-items">
+          <div class="bgc-row-between"><span class="hud-icon">06</span><span class="bgc-delta bgc-delta-warn">Review</span></div>
+          <div><h2 class="bgc-h3">Zero-CDN UI Migration</h2><span class="bgc-muted">Frontend Crew</span></div>
+          <div class="bgc-droste-frame"><div class="bgc-droste-body">
+            <div class="bgc-row-between mono-data"><span>Progress</span><strong>91%</strong></div>
+            <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":91,"tone":"gold"},{"label":"","value":9,"tone":"muted"}]}'></div>
+          </div></div>
+          <div class="bgc-row-between"><div class="bgc-avatar-stack"><span class="bgc-avatar">SL</span></div><span class="mono-data bgc-muted">1d left</span></div>
+        </article>
+
+        <article class="bgc-card bgc-col" data-filter-item="work" data-filter-tags="done" data-search-item="work-items">
+          <div class="bgc-row-between"><span class="hud-icon">07</span><span class="bgc-delta bgc-delta-up">Done</span></div>
+          <div><h2 class="bgc-h3">NTS Authenticated Time</h2><span class="bgc-muted">Network Crew</span></div>
+          <div class="bgc-droste-frame"><div class="bgc-droste-body">
+            <div class="bgc-row-between mono-data"><span>Progress</span><strong>100%</strong></div>
+            <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":100,"tone":"emerald"}]}'></div>
+          </div></div>
+          <div class="bgc-row-between"><div class="bgc-avatar-stack"><span class="bgc-avatar">JR</span></div><span class="mono-data bgc-text-emerald">Verified</span></div>
+        </article>
+
+        <article class="bgc-card bgc-col" data-filter-item="work" data-filter-tags="done" data-search-item="work-items">
+          <div class="bgc-row-between"><span class="hud-icon">08</span><span class="bgc-delta bgc-delta-up">Done</span></div>
+          <div><h2 class="bgc-h3">Quarantine Mail Rules</h2><span class="bgc-muted">Messaging Crew</span></div>
+          <div class="bgc-droste-frame"><div class="bgc-droste-body">
+            <div class="bgc-row-between mono-data"><span>Progress</span><strong>100%</strong></div>
+            <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":100,"tone":"emerald"}]}'></div>
+          </div></div>
+          <div class="bgc-row-between"><div class="bgc-avatar-stack"><span class="bgc-avatar">DR</span></div><span class="mono-data bgc-text-emerald">Verified</span></div>
+        </article>
+      </section>
+
+      <!-- VIEW 2: 4-LANE KANBAN BOARD -->
+      <section class="bgc-kanban bgc-hidden" data-tab-panel="board-mode" data-tab-id="kanban" aria-label="Kanban board">
+        <div class="bgc-kanban-col bgc-kanban-col-backlog">
+          <div class="bgc-row-between"><strong class="bgc-h3">Queued</strong><span class="bgc-count">2</span></div>
+          <div class="bgc-task-card"><strong>Hardware HSM Failover</strong><span class="bgc-muted">Security · Low urgency</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+          <div class="bgc-task-card"><strong>Rack 2 PDU Metering</strong><span class="bgc-muted">Inventory · Planned</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+        </div>
+        <div class="bgc-kanban-col bgc-kanban-col-active">
+          <div class="bgc-row-between"><strong class="bgc-h3">Active</strong><span class="bgc-count">3</span></div>
+          <div class="bgc-task-card"><strong>TLS 1.3 Fleet Cutover</strong><span class="mono-data bgc-text-cyan">74% complete</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+          <div class="bgc-task-card"><strong>Edge DNS Failover</strong><span class="mono-data bgc-text-violet">52% complete</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+          <div class="bgc-task-card"><strong>Signed Audit Exports</strong><span class="mono-data bgc-text-cyan">41% complete</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+        </div>
+        <div class="bgc-kanban-col bgc-kanban-col-review">
+          <div class="bgc-row-between"><strong class="bgc-h3">Review</strong><span class="bgc-count">2</span></div>
+          <div class="bgc-task-card"><strong>Passkey Policy Rollout</strong><span class="mono-data bgc-text-gold">Awaiting sign-off</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+          <div class="bgc-task-card"><strong>Zero-CDN UI Migration</strong><span class="mono-data bgc-text-gold">Final gate check</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+        </div>
+        <div class="bgc-kanban-col bgc-kanban-col-done">
+          <div class="bgc-row-between"><strong class="bgc-h3">Done</strong><span class="bgc-count">3</span></div>
+          <div class="bgc-task-card"><strong>Offsite Backup Drill</strong><span class="mono-data bgc-text-emerald">Verified</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+          <div class="bgc-task-card"><strong>NTS Authenticated Time</strong><span class="mono-data bgc-text-emerald">Verified</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+          <div class="bgc-task-card"><strong>Quarantine Mail Rules</strong><span class="mono-data bgc-text-emerald">Verified</span><div class="bgc-kanban-actions"><button type="button" class="bgc-kanban-step" data-kanban-move="prev">←</button><button type="button" class="bgc-kanban-step" data-kanban-move="next">Move →</button></div></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: HORIZONTAL GANTT ROADMAP (Eclipse) -->
+      <section class="bgc-card bgc-col bgc-hidden" data-tab-panel="board-mode" data-tab-id="gantt" aria-label="Roadmap timeline">
+        <div class="bgc-row-between">
+          <h2 class="bgc-h2">Q1 Delivery Roadmap</h2>
+          <div class="bgc-row mono-data bgc-muted"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span></div>
+        </div>
+        <div>
+          <div class="bgc-gantt-row">
+            <div><strong>TLS 1.3 Cutover</strong><div class="bgc-muted">Core Crew</div></div>
+            <div class="bgc-gantt-track"><div class="bgc-gantt-bar bgc-gantt-1"><span>Cutover</span><span>74%</span></div></div>
+          </div>
+          <div class="bgc-gantt-row">
+            <div><strong>Edge DNS Failover</strong><div class="bgc-muted">Network Crew</div></div>
+            <div class="bgc-gantt-track"><div class="bgc-gantt-bar bgc-gantt-2"><span>HA Rollout</span><span>52%</span></div></div>
+          </div>
+          <div class="bgc-gantt-row">
+            <div><strong>Passkey Policy</strong><div class="bgc-muted">Identity Crew</div></div>
+            <div class="bgc-gantt-track"><div class="bgc-gantt-bar bgc-gantt-3"><span>Review</span><span>88%</span></div></div>
+          </div>
+          <div class="bgc-gantt-row">
+            <div><strong>Backup Drill</strong><div class="bgc-muted">Storage Crew</div></div>
+            <div class="bgc-gantt-track"><div class="bgc-gantt-bar bgc-gantt-4"><span>Complete</span><span>100%</span></div></div>
+          </div>
+          <div class="bgc-gantt-row">
+            <div><strong>Signed Exports</strong><div class="bgc-muted">Security Crew</div></div>
+            <div class="bgc-gantt-track"><div class="bgc-gantt-bar bgc-gantt-5"><span>Queued</span><span>41%</span></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="board-create-drawer" class="bgc-drawer-backdrop bgc-hidden" role="dialog" aria-modal="true" aria-label="Create initiative">
+      <div class="bgc-drawer">
+        <div class="bgc-drawer-head">
+          <div>
+            <h2 class="bgc-h2" data-drawer-bind="title">New Initiative</h2>
+            <p class="bgc-sub" data-drawer-bind="sub">Track rollout progress across views</p>
+          </div>
+          <button type="button" class="bgc-btn bgc-btn-sm" data-drawer-close="true">Close</button>
+        </div>
+        <div class="bgc-drawer-body">
+          <label class="bgc-col"><span class="bgc-label">Title</span><input type="text" class="bgc-field" data-field="title" placeholder="e.g. Firmware Rollout" /></label>
+          <label class="bgc-col"><span class="bgc-label">Crew</span><input type="text" class="bgc-field" data-field="crew" placeholder="Core Platform Crew" /></label>
+        </div>
+        <div class="bgc-drawer-foot">
+          <button type="button" class="bgc-btn" data-drawer-close="true">Cancel</button>
+          <button type="button" class="bgc-btn bgc-btn-primary" data-create-submit="initiative">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="console-footer bgc-footer">
+      <span>09 · Execution Board · 4×2 Cards / Kanban / Gantt Switcher</span>
+      <span>Live Tab + Status Filtering</span>
+    </footer>
+  </div>
+</body>
+</html>

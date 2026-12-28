@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Black Glass · 10-Template Interactive Gallery</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/gallery-controller.js"></script>
+</head>
+<body>
+  <div id="gallery-root" data-glass="dark" data-bg="blueprint" class="bgc-app gallery-shell">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <!-- Top Point-and-Click Studio Control Bar -->
+    <header class="console-topbar gallery-bar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>BLACK GLASS STUDIO</span>
+        </span>
+        <span class="bgc-count">10 Strict-CSP Templates</span>
+      </div>
+
+      <div class="bgc-topbar-group bgc-wrap">
+        <div class="bgc-seg" role="group" aria-label="Glass surface">
+          <button type="button" class="bgc-seg-btn is-active" data-gal-glass="dark">Black Glass</button>
+          <button type="button" class="bgc-seg-btn" data-gal-glass="light">White Glass</button>
+        </div>
+
+        <div class="bgc-seg" role="group" aria-label="Backdrop">
+          <button type="button" class="bgc-seg-btn is-active" data-gal-bg="topology-horizon">Topology</button>
+          <button type="button" class="bgc-seg-btn" data-gal-bg="blueprint">Blueprint</button>
+          <button type="button" class="bgc-seg-btn" data-gal-bg="matte">Matte</button>
+          <button type="button" class="bgc-seg-btn" data-gal-bg="dots">Dots</button>
+          <button type="button" class="bgc-seg-btn" data-gal-bg="horizon">Horizon</button>
+        </div>
+
+        <div class="bgc-seg" role="group" aria-label="Viewport width">
+          <button type="button" class="bgc-seg-btn is-active" data-gal-vp="desktop">Desktop</button>
+          <button type="button" class="bgc-seg-btn" data-gal-vp="tablet">Tablet</button>
+        </div>
+
+        <a id="gal-open-full" class="bgc-btn bgc-btn-sm" href="./01-product-hub.html" target="_blank" rel="noopener">Open Full ↗</a>
+      </div>
+    </header>
+
+    <div class="gallery-body">
+      <!-- Left Template Picker Rail -->
+      <aside class="console-rail gallery-sidebar bgc-scroll" aria-label="Template catalog">
+        <span class="bgc-label">Select Template</span>
+
+        <button type="button" class="gallery-card is-active" data-gal-tpl="01-product-hub" data-gal-title="01 · Product Hub" data-gal-desc="Zero-left-pane 3×2 frosted 3D squares, 5-card top strip, live signals, activity table, and concentric topology canvas." data-gal-default-bg="topology-horizon">
+          <div class="bgc-row-between"><strong class="bgc-h3">01 · Product Hub</strong><span class="bgc-count">3×2 Hub</span></div>
+          <span class="bgc-muted">Multi-module console front door</span>
+        </button>
+
+        <button type="button" class="gallery-card" data-gal-tpl="02-comparison-analytics" data-gal-title="02 · Comparison Analytics" data-gal-desc="70/30 dual-period spline (solid vs dotted baseline + crosshair tooltip), 3 stacked delta cards, and diagonal-hatched comparison funnel." data-gal-default-bg="blueprint">
+          <div class="bgc-row-between"><strong class="bgc-h3">02 · Comparison Analytics</strong><span class="bgc-count">Funnel</span></div>
+          <span class="bgc-muted">Dual-period overlay &amp; hatched stages</span>
+        </button>
+
+        <button type="button" class="gallery-card" data-gal-tpl="03-obsidian-bento-wall" data-gal-title="03 · Obsidian Bento Wall" data-gal-desc="12-column Droste modular bento wall with arc gauge, segmented allocation bar, diverging +/- bars, live pulse, and 1d/30d/90d strip." data-gal-default-bg="blueprint">
+          <div class="bgc-row-between"><strong class="bgc-h3">03 · Obsidian Bento Wall</strong><span class="bgc-count">Bento</span></div>
+          <span class="bgc-muted">Zero-waste Droste telemetry grid</span>
+        </button>
+
+        <button type="button" class="gallery-card" data-gal-tpl="04-asset-command" data-gal-title="04 · Asset Command" data-gal-desc="Edge-notched nav rail, hero balance header, entity cards beside dashed View All slot, milestone-pinned spline, and pinned detail spec card." data-gal-default-bg="horizon">
+          <div class="bgc-row-between"><strong class="bgc-h3">04 · Asset Command</strong><span class="bgc-count">Vault</span></div>
+          <span class="bgc-muted">Quotas, keys, milestone trends</span>
+        </button>
+
+        <button type="button" class="gallery-card" data-gal-tpl="05-telemetry-workbench" data-gal-title="05 · Telemetry Workbench" data-gal-desc="Slim tool rail, tachometer needle gauge, segmented UPS capacity cells, thermal curve, and live Object Browser + Property Inspector." data-gal-default-bg="matte">
+          <div class="bgc-row-between"><strong class="bgc-h3">05 · Telemetry Workbench</strong><span class="bgc-count">Gauges</span></div>
+          <span class="bgc-muted">Hardware nodes &amp; live inspector</span>
+        </button>
+
+        <button type="button" class="gallery-card" data-gal-tpl="06-master-detail-fleet" data-gal-title="06 · Master-Detail Fleet" data-gal-desc="Searchable fleet list syncing a selected-node hero with 3 sparklines, spatial zone map pins, radar profile, and bucket bars." data-gal-default-bg="topology-horizon">
+          <div class="bgc-row-between"><strong class="bgc-h3">06 · Master-Detail Fleet</strong><span class="bgc-count">Fleet</span></div>
+          <span class="bgc-muted">List-to-hero sync &amp; zone map</span>
+        </button>
+
+        <button type="button" class="gallery-card" data-gal-tpl="07-spatial-control-stage" data-gal-title="07 · Spatial Control Stage" data-gal-desc="55/45 interactive hub-and-spoke topology canvas with inline toggle switches, alert toast, peak capsule bars, and depth-fade integrations." data-gal-default-bg="blueprint">
+          <div class="bgc-row-between"><strong class="bgc-h3">07 · Spatial Control Stage</strong><span class="bgc-count">Spatial</span></div>
+          <span class="bgc-muted">Direct switches &amp; bridge stack</span>
+        </button>
+
+        <button type="button" class="gallery-card" data-gal-tpl="08-schedule-and-inbox" data-gal-title="08 · Operations Schedule" data-gal-desc="60/40 coordinated 3-hue bento cards + count-badged Live Sync Inbox paired with calendar grid and hourly runbook timeline." data-gal-default-bg="dots">
+          <div class="bgc-row-between"><strong class="bgc-h3">08 · Operations Schedule</strong><span class="bgc-count">Inbox</span></div>
+          <span class="bgc-muted">Live sync stream &amp; runbook hours</span>
+        </button>
+
+        <button type="button" class="gallery-card" data-gal-tpl="09-board-and-roadmap" data-gal-title="09 · Execution Board" data-gal-desc="Live Cards / Board / Timeline switcher combining 4×2 uniform project cards, 4-lane Kanban board, and horizontal Gantt roadmap." data-gal-default-bg="matte">
+          <div class="bgc-row-between"><strong class="bgc-h3">09 · Execution Board</strong><span class="bgc-count">3 Views</span></div>
+          <span class="bgc-muted">Cards, Kanban &amp; Gantt switcher</span>
+        </button>
+
+        <button type="button" class="gallery-card" data-gal-tpl="10-faceted-directory" data-gal-title="10 · Faceted Directory" data-gal-desc="Left faceted filter sidebar with live counts, sortable enterprise table, frosted ellipsis action menus, and slide-over approval drawer." data-gal-default-bg="blueprint">
+          <div class="bgc-row-between"><strong class="bgc-h3">10 · Faceted Directory</strong><span class="bgc-count">Table</span></div>
+          <span class="bgc-muted">Facet filters, directory &amp; drawer</span>
+        </button>
+      </aside>
+
+      <!-- Right Live Preview Stage + Point-and-Click Apply Strip -->
+      <section class="gallery-stage">
+        <div class="console-topbar gallery-meta-strip">
+          <div class="bgc-col">
+            <strong id="gal-title" class="bgc-h3">01 · Product Hub</strong>
+            <span id="gal-desc" class="bgc-muted">Zero-left-pane 3×2 frosted 3D squares, 5-card top strip, live signals, activity table, and concentric topology canvas.</span>
+          </div>
+          <div class="bgc-row bgc-wrap">
+            <code id="gal-cmd" class="gallery-cmd-box">bash scripts/apply-template.sh 01-product-hub ./my-app --glass dark --bg topology-horizon</code>
+            <button type="button" id="gal-copy-cmd" class="bgc-btn bgc-btn-primary bgc-btn-sm">Copy Apply CLI</button>
+            <button type="button" id="gal-copy-prompt" class="bgc-btn bgc-btn-sm">Copy Agent Prompt</button>
+          </div>
+        </div>
+
+        <div id="gal-frame-wrap" class="gallery-frame-wrap">
+          <iframe id="gal-frame" class="gallery-frame" src="./01-product-hub.html?glass=dark&amp;bg=topology-horizon" title="Black Glass Template Preview"></iframe>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>03 · Obsidian Bento Wall — Black Glass Console</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/black-glass-runtime.js"></script>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="blueprint" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">OBSIDIAN WALL</span>
+        <span class="bgc-count">10 Modules</span>
+      </div>
+      <div class="bgc-topbar-group">
+        <button type="button" class="bgc-btn bgc-btn-sm" data-cmdk-open="true">Command <span class="bgc-kbd">⌘K</span></button>
+        <div class="bgc-seg">
+          <button type="button" class="bgc-seg-btn is-active" data-set-glass="dark">Dark</button>
+          <button type="button" class="bgc-seg-btn" data-set-glass="light">Light</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bgc-main">
+      <!-- Zero-Waste 12-Column Interlocking Bento Wall (Mined from Image 3 + Droste Self-Similarity) -->
+      <section class="bgc-bento" aria-label="Modular telemetry wall">
+
+        <!-- 1. Featured Protocol + Mini User Activity Feed (4 cols) -->
+        <article class="bgc-card bgc-span-4 bgc-col">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Active Engine</span>
+            <button type="button" class="bgc-expand-cue" data-expand-card="true" aria-label="Expand Active Engine">⤢</button>
+          </div>
+          <div class="bgc-grid-2">
+            <div class="bgc-droste-frame glass-lit-violet">
+              <div class="bgc-droste-head"><span>Core Node</span><span>v2.4</span></div>
+              <div class="bgc-droste-body">
+                <strong class="bgc-h2">Cluster Mesh</strong>
+                <span class="mono-data bgc-secondary">12 nodes online</span>
+              </div>
+            </div>
+            <div class="bgc-droste-frame">
+              <div class="bgc-droste-head"><span>Live Feed</span><span>24h</span></div>
+              <div class="bgc-droste-body mono-data">
+                <div class="bgc-row-between"><span>node-01</span><span class="bgc-text-emerald">OK</span></div>
+                <div class="bgc-row-between"><span>node-02</span><span class="bgc-text-cyan">Sync</span></div>
+                <div class="bgc-row-between"><span>edge-04</span><span class="bgc-text-gold">Lag</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Semicircle Arc Gauge (3 cols) -->
+        <article class="bgc-card bgc-span-3 bgc-col">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Stability Index</span>
+            <button type="button" class="bgc-expand-cue" data-expand-card="true" aria-label="Expand Stability Index">⤢</button>
+          </div>
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-body" data-chart="arc-gauge" data-chart-config='{"value":63,"max":100,"startTone":"cyan","endTone":"violet","display":"63","sublabel":"Nominal"}'></div>
+          </div>
+        </article>
+
+        <!-- 3. Watcher Posture Card with Live Wave Bars (3 cols) -->
+        <article class="bgc-card glass-lit-ice bgc-span-3 bgc-col">
+          <div class="bgc-row-between">
+            <div>
+              <h2 class="bgc-h2">Drift Watcher</h2>
+              <span class="mono-data bgc-muted">Updated 14s ago</span>
+            </div>
+            <div class="bgc-pulse-bars" aria-hidden="true">
+              <span class="bgc-pulse-bar bgc-pulse-bar-1"></span>
+              <span class="bgc-pulse-bar bgc-pulse-bar-2"></span>
+              <span class="bgc-pulse-bar bgc-pulse-bar-3"></span>
+              <span class="bgc-pulse-bar bgc-pulse-bar-4"></span>
+              <span class="bgc-pulse-bar bgc-pulse-bar-5"></span>
+            </div>
+          </div>
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-body">
+              <div class="bgc-row-between">
+                <div>
+                  <strong class="bgc-text-emerald">Low Risk</strong>
+                  <div class="bgc-muted">Posture grade</div>
+                </div>
+                <div class="bgc-num-col">
+                  <strong>99.94%</strong>
+                  <div class="bgc-muted">Uptime 30d</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Compact Capacity Tile (2 cols) -->
+        <article class="bgc-card bgc-span-2 bgc-col">
+          <span class="bgc-label">Pool Free</span>
+          <div class="bgc-big-num">12.4 TB</div>
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-body" data-chart="sparkline" data-chart-config='{"tone":"gold","values":[14,13.6,13.1,12.9,12.7,12.4]}'></div>
+          </div>
+        </article>
+
+        <!-- 5. High-Density Histogram with Floating Droste Popover (4 cols, 2 rows) -->
+        <article class="bgc-card bgc-span-4 bgc-row-2 bgc-col">
+          <div class="bgc-row-between">
+            <div>
+              <span class="bgc-label">24h Throughput</span>
+              <div class="bgc-big-num">1.44M <span class="bgc-delta bgc-delta-down">-6.9%</span></div>
+            </div>
+            <span class="bgc-droste-bridge"><span class="bgc-dot bgc-dot-cyan"></span><span>EDGE-01</span></span>
+          </div>
+          <div class="bgc-droste-stack">
+            <div class="bgc-droste-frame">
+              <div class="bgc-droste-head"><span>Top Streams</span><span>req/s</span></div>
+              <div class="bgc-droste-body mono-data">
+                <div class="bgc-row-between"><span>dns-recursive</span><strong>542.4k</strong></div>
+                <div class="bgc-row-between"><span>api-gateway</span><strong>318.9k</strong></div>
+                <div class="bgc-row-between"><span>ingest-relay</span><strong>284.1k</strong></div>
+                <div class="bgc-row-between"><span>auth-oidc</span><strong>142.0k</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="bgc-chart-host bgc-chart-host-sm" data-chart="capsule-bars" data-chart-config='{"tone":"violet","peakTone":"cyan","labels":["00","04","08","12","16","20"],"values":[34,48,72,94,81,62]}'></div>
+        </article>
+
+        <!-- 6. Hero Center Metric + Horizontal Segmented Allocation Bar (4 cols, 2 rows) -->
+        <article class="bgc-card glass-lit-violet bgc-span-4 bgc-row-2 bgc-col">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Total Allocation</span>
+            <div class="bgc-row">
+              <span class="bgc-droste-bridge"><span class="bgc-dot bgc-dot-violet"></span><span>CORE</span></span>
+              <button type="button" class="bgc-expand-cue" data-expand-card="true" aria-label="Expand Fleet Capacity">⤢</button>
+            </div>
+          </div>
+          <div>
+            <h1 class="bgc-h1">Fleet Capacity</h1>
+            <div class="bgc-hero-num">5,973 GB</div>
+          </div>
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-head"><span>Resource Distribution</span><span>4 Tiers</span></div>
+            <div class="bgc-droste-body">
+              <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"Compute 47%","value":47,"tone":"violet"},{"label":"Storage 26%","value":26,"tone":"emerald"},{"label":"Cache 15%","value":15,"tone":"cyan"},{"label":"Reserve 12%","value":12,"tone":"gold"}]}'></div>
+            </div>
+          </div>
+          <div class="bgc-timeframe-strip">
+            <div class="bgc-timeframe-cell">
+              <span class="bgc-label">1 Day</span>
+              <strong class="mono-data bgc-text-emerald">+82.8 GB</strong>
+            </div>
+            <div class="bgc-timeframe-cell">
+              <span class="bgc-label">30 Days</span>
+              <strong class="mono-data">+412 GB</strong>
+            </div>
+            <div class="bgc-timeframe-cell">
+              <span class="bgc-label">90 Days</span>
+              <strong class="mono-data bgc-text-cyan">+1.18 TB</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Smooth Growth Curve (4 cols) -->
+        <article class="bgc-card bgc-span-4 bgc-col">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Active Endpoints</span>
+            <span class="bgc-count">6 Months</span>
+          </div>
+          <div class="bgc-chart-host bgc-chart-host-sm" data-chart="dual-area" data-chart-config='{"metricLabel":"Endpoints","currentLabel":"Active","previousLabel":"Target","tone":"violet","focusIndex":4,"labels":["May","Jun","Jul","Aug","Sep","Oct"],"current":[820,910,1120,1340,1490,1620],"previous":[780,860,960,1080,1210,1350]}'></div>
+        </article>
+
+        <!-- 8. Bidirectional Diverging +/- Bar Chart (4 cols) -->
+        <article class="bgc-card bgc-span-4 bgc-col">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Ingress vs Egress Delta</span>
+            <div class="bgc-row">
+              <div class="bgc-legend">
+                <span class="bgc-legend-item"><span class="bgc-legend-swatch bgc-swatch-cyan"></span>In</span>
+                <span class="bgc-legend-item"><span class="bgc-legend-swatch bgc-swatch-violet"></span>Out</span>
+              </div>
+              <button type="button" class="bgc-expand-cue" data-expand-card="true" aria-label="Expand Ingress vs Egress">⤢</button>
+            </div>
+          </div>
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-body" data-chart="diverging-bars" data-chart-config='{"upTone":"cyan","downTone":"violet","up":[24,52,38,18,68,42,30,58,26,44,61,35],"down":[16,28,45,32,20,39,24,18,41,22,19,29],"axisLabels":["00:00","06:00","12:00","18:00","24:00"]}'></div>
+          </div>
+        </article>
+
+        <!-- 9. Ring Breakdown Card (5 cols) -->
+        <article class="bgc-card bgc-span-5 bgc-row-between">
+          <div class="bgc-col">
+            <span class="bgc-label">Verified Volume · All Sites</span>
+            <div class="bgc-big-num">12.63M</div>
+            <div class="bgc-row mono-data bgc-secondary">
+              <span>Primary 52%</span><span>·</span><span>Edge 31%</span><span>·</span><span>Relay 17%</span>
+            </div>
+          </div>
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-body" data-chart="ring-gauge" data-chart-config='{"value":82,"tone":"violet","display":"82%","sublabel":"VERIFIED"}'></div>
+          </div>
+        </article>
+
+        <!-- 10. Diverging Health Burst (4 cols) -->
+        <article class="bgc-card bgc-span-4 bgc-col">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Queue Pressure</span>
+            <span class="bgc-delta bgc-delta-up">Balanced</span>
+          </div>
+          <div data-chart="diverging-bars" data-chart-config='{"upTone":"emerald","downTone":"gold","up":[12,18,24,16,32,28,20,14,22,19],"down":[8,11,15,21,12,14,9,17,11,8]}'></div>
+        </article>
+
+        <!-- 11. Compact Health Score Ring Tile (3 cols) -->
+        <article class="bgc-card glass-lit-emerald bgc-span-3 bgc-row-between">
+          <div>
+            <span class="bgc-label">Audit Score</span>
+            <div class="bgc-hero-num">92</div>
+            <span class="bgc-sub">0 critical gaps</span>
+          </div>
+          <div data-chart="ring-gauge" data-chart-config='{"value":92,"tone":"emerald","display":"92","sublabel":"GRADE"}'></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="console-footer bgc-footer">
+      <span>03 · Obsidian Bento Wall · Droste Modular Grid</span>
+      <span>12-Column Responsive Layout</span>
+    </footer>
+  </div>
+</body>
+</html>

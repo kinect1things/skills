@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>08 · Operations Schedule — Black Glass Console</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/black-glass-runtime.js"></script>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="dots" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">OPERATIONS SCHEDULE</span>
+        <div class="bgc-legend bgc-hide-sm">
+          <span class="bgc-legend-item"><span class="bgc-legend-swatch bgc-swatch-emerald"></span>Automated</span>
+          <span class="bgc-legend-item"><span class="bgc-legend-swatch bgc-swatch-gold"></span>Maintenance</span>
+          <span class="bgc-legend-item"><span class="bgc-legend-swatch bgc-swatch-violet"></span>Crew</span>
+        </div>
+      </div>
+      <div class="bgc-topbar-group">
+        <button type="button" class="bgc-btn bgc-btn-sm" data-cmdk-open="true">⌘K</button>
+      </div>
+    </header>
+
+    <main class="bgc-main">
+      <!-- 60/40 SPLIT: Bento Posture + Live Sync Inbox | Calendar + Hourly Runbook Timeline -->
+      <section class="bgc-split-60-40">
+        <!-- LEFT 60%: Coordinated 3-Hue Bento Stat Tiles + Count-Badged Live Sync Inbox -->
+        <div class="bgc-col-lg">
+          <section class="bgc-grid-3">
+            <article class="bgc-card glass-lit-emerald bgc-col">
+              <div class="bgc-row-between">
+                <span class="bgc-label">Automated Runs</span>
+                <span class="bgc-dot bgc-dot-emerald"></span>
+              </div>
+              <div class="bgc-hero-num">80%</div>
+              <div data-chart="sparkline" data-chart-config='{"tone":"emerald","values":[68,72,74,77,79,80]}'></div>
+            </article>
+
+            <article class="bgc-card glass-lit-amber bgc-col">
+              <div class="bgc-row-between">
+                <span class="bgc-label">Windows Booked</span>
+                <span class="bgc-dot bgc-dot-gold"></span>
+              </div>
+              <div class="bgc-hero-num">22</div>
+              <span class="mono-data bgc-secondary">4 scheduled today</span>
+            </article>
+
+            <article class="bgc-card glass-lit-violet bgc-col">
+              <div class="bgc-row-between">
+                <span class="bgc-label">Crew Orbit</span>
+                <span class="bgc-dot bgc-dot-violet"></span>
+              </div>
+              <div class="bgc-orbital-stage" aria-label="Active crew orbit">
+                <div class="bgc-orbital-ring bgc-orbital-ring-sm"></div>
+                <div class="bgc-orbital-ring bgc-orbital-ring-lg"></div>
+                <div class="bgc-orbital-hub"><span>6</span></div>
+                <span class="bgc-avatar bgc-orbital-sat bgc-sat-1">AL</span>
+                <span class="bgc-avatar bgc-orbital-sat bgc-sat-2">KM</span>
+                <span class="bgc-avatar bgc-orbital-sat bgc-sat-3">JR</span>
+                <span class="bgc-avatar bgc-orbital-sat bgc-sat-4">DR</span>
+              </div>
+              <span class="mono-data bgc-secondary">All shifts staffed</span>
+            </article>
+          </section>
+
+          <!-- Count-Badged Droste Live Sync Inbox (Image 4 "Stay in Sync") -->
+          <section class="bgc-card bgc-col">
+            <div class="bgc-row-between bgc-wrap">
+              <div>
+                <h1 class="bgc-h2">Live Sync Inbox</h1>
+                <p class="bgc-sub">Real-time deploy, backup, and crew handoff alerts filtered in place.</p>
+              </div>
+              <div class="bgc-seg">
+                <button type="button" class="bgc-seg-btn is-active" data-filter-group="inbox" data-filter-value="all">All <span class="bgc-count">5</span></button>
+                <button type="button" class="bgc-seg-btn" data-filter-group="inbox" data-filter-value="crew">Crew <span class="bgc-count">2</span></button>
+                <button type="button" class="bgc-seg-btn" data-filter-group="inbox" data-filter-value="system">System <span class="bgc-count">3</span></button>
+              </div>
+            </div>
+
+            <div class="bgc-droste-stack">
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-head"><span>Inbox Stream</span><span>Live</span></div>
+                <div class="bgc-droste-body">
+                  <div class="bgc-inbox-item glass-lit-ice" data-filter-item="inbox" data-filter-tags="crew">
+                    <div>
+                      <strong class="bgc-h3">Release v2.4 deployed to site-primary</strong>
+                      <div class="bgc-muted">Verified clean smoke check across 12 agents</div>
+                    </div>
+                    <span class="mono-data bgc-muted">3m ago</span>
+                  </div>
+                  <div class="bgc-inbox-item" data-filter-item="inbox" data-filter-tags="system">
+                    <div>
+                      <strong class="bgc-h3">Nightly ZFS scrub finished with zero errors</strong>
+                      <div class="bgc-muted">storage-01.example.local · 4.8 TB checked</div>
+                    </div>
+                    <span class="mono-data bgc-muted">18m ago</span>
+                  </div>
+                  <div class="bgc-inbox-item" data-filter-item="inbox" data-filter-tags="system">
+                    <div>
+                      <strong class="bgc-h3">TLS certificate bundle rotated cleanly</strong>
+                      <div class="bgc-muted">Valid 90 days · zero dropped connections</div>
+                    </div>
+                    <span class="mono-data bgc-muted">44m ago</span>
+                  </div>
+                  <div class="bgc-inbox-item is-aged" data-filter-item="inbox" data-filter-tags="crew">
+                    <div>
+                      <strong class="bgc-h3">Maintenance window approved for node-01</strong>
+                      <div class="bgc-muted">Scheduled 13:00–14:00 UTC</div>
+                    </div>
+                    <span class="mono-data bgc-muted">2h ago</span>
+                  </div>
+                  <div class="bgc-inbox-item is-aged" data-filter-item="inbox" data-filter-tags="system">
+                    <div>
+                      <strong class="bgc-h3">Backup snapshot mirrored offsite</strong>
+                      <div class="bgc-muted">SHA-256 manifest verified</div>
+                    </div>
+                    <span class="mono-data bgc-muted">4h ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT 40%: Monthly Calendar + Hourly Coordinated Timeline (DStudio) -->
+        <aside class="bgc-card bgc-col-lg" aria-label="Calendar and hourly schedule">
+          <div class="bgc-col">
+            <div class="bgc-row-between">
+              <h2 class="bgc-h2">December 2026</h2>
+              <span class="mono-data bgc-muted">UTC</span>
+            </div>
+            <div class="bgc-droste-frame">
+              <div class="bgc-droste-body">
+                <div class="bgc-cal-grid">
+                  <span class="bgc-cal-head">Su</span><span class="bgc-cal-head">Mo</span><span class="bgc-cal-head">Tu</span><span class="bgc-cal-head">We</span><span class="bgc-cal-head">Th</span><span class="bgc-cal-head">Fr</span><span class="bgc-cal-head">Sa</span>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 20">20</button>
+                  <button type="button" class="bgc-cal-day has-dot" data-cal-day="Dec 21">21</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 22">22</button>
+                  <button type="button" class="bgc-cal-day has-dot" data-cal-day="Dec 23">23</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 24">24</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 25">25</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 26">26</button>
+                  <button type="button" class="bgc-cal-day is-today has-dot" data-cal-day="Dec 27">27</button>
+                  <button type="button" class="bgc-cal-day has-dot" data-cal-day="Dec 28">28</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 29">29</button>
+                  <button type="button" class="bgc-cal-day has-dot" data-cal-day="Dec 30">30</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 31">31</button>
+                  <span class="bgc-cal-day bgc-muted">1</span><span class="bgc-cal-day bgc-muted">2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bgc-col">
+            <div class="bgc-row-between">
+              <span class="bgc-label">Runbook · <span data-bind="cal.selected">Dec 27</span></span>
+              <span class="bgc-count">4 Blocks</span>
+            </div>
+            <div class="bgc-timeline">
+              <div class="bgc-time-slot">
+                <span class="mono-data bgc-muted">09:00</span>
+                <div class="bgc-time-block bgc-tone-emerald">
+                  <strong class="bgc-h3">Automated Snapshot Audit</strong>
+                  <div class="bgc-muted">All sites · Checksum verify</div>
+                </div>
+              </div>
+              <div class="bgc-time-slot">
+                <span class="mono-data bgc-muted">11:00</span>
+                <div class="bgc-time-block bgc-tone-violet">
+                  <strong class="bgc-h3">Crew Shift Handoff</strong>
+                  <div class="bgc-muted">Review open cases and drift alerts</div>
+                </div>
+              </div>
+              <div class="bgc-time-slot">
+                <span class="mono-data bgc-muted">13:00</span>
+                <div class="bgc-time-block bgc-tone-gold">
+                  <strong class="bgc-h3">Kernel Patch · node-01</strong>
+                  <div class="bgc-muted">Drain workloads, reboot, verify SLA</div>
+                </div>
+              </div>
+              <div class="bgc-time-slot">
+                <span class="mono-data bgc-muted">15:00</span>
+                <div class="bgc-time-block bgc-tone-emerald">
+                  <strong class="bgc-h3">DNS Blocklist Refresh</strong>
+                  <div class="bgc-muted">Zero-downtime zone reload</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="console-footer bgc-footer">
+      <span>08 · Operations Schedule · Coordinated 3-Hue Ops</span>
+      <span>Live Filterable Stream</span>
+    </footer>
+  </div>
+</body>
+</html>

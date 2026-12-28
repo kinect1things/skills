@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>01 · Product Hub — Black Glass Console</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/black-glass-runtime.js"></script>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="topology-horizon" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+    <svg class="bgc-topo-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1">
+        <path d="M -80 620 Q 360 320 740 460 T 1520 260" />
+        <path d="M -60 240 Q 420 520 820 340 T 1500 640" />
+        <path d="M 180 -40 Q 520 420 960 520 T 1360 940" />
+        <circle cx="360" cy="430" r="140" />
+        <circle cx="1060" cy="390" r="210" />
+      </g>
+    </svg>
+
+    <!-- Single-Row Top Utility Bar (44px) -->
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <button type="button" class="bgc-brand" data-view-switch="landing" data-view-title="Platform Console">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <circle cx="12" cy="11" r="2.2" fill="var(--crimson)" stroke="none" />
+          </svg>
+          <span>AETHER</span>
+        </button>
+
+        <div class="bgc-menu-anchor">
+          <button type="button" class="bgc-btn bgc-btn-sm" data-menu-toggle="hub-console-menu">
+            <span>⊞</span>
+            <span data-console-label="true">Platform Console</span>
+            <span class="bgc-muted">▾</span>
+          </button>
+          <div id="hub-console-menu" data-menu-panel="true" class="console-popover bgc-popover-menu bgc-popover-menu-left bgc-popover-wide bgc-hidden">
+            <div class="bgc-col">
+              <button type="button" class="popover-tile bgc-menu-item" data-view-switch="landing" data-view-title="Platform Console">
+                <span class="bgc-text-cyan">⊞ All Topics</span>
+                <span class="mono-data bgc-muted">/</span>
+              </button>
+              <div class="bgc-grid-2">
+                <button type="button" class="popover-tile bgc-menu-item" data-view-switch="workspace" data-view-title="Inventory" data-cmdk-action="Open Inventory Workspace" data-cmdk-hint="Topic"><span>Inventory</span></button>
+                <button type="button" class="popover-tile bgc-menu-item" data-view-switch="workspace" data-view-title="DNS" data-cmdk-action="Open DNS Workspace" data-cmdk-hint="Topic"><span>DNS</span></button>
+                <button type="button" class="popover-tile bgc-menu-item" data-view-switch="workspace" data-view-title="DHCP" data-cmdk-action="Open DHCP Workspace" data-cmdk-hint="Topic"><span>DHCP</span></button>
+                <button type="button" class="popover-tile bgc-menu-item" data-view-switch="workspace" data-view-title="Identity" data-cmdk-action="Open Identity Workspace" data-cmdk-hint="Topic"><span>Identity</span></button>
+                <button type="button" class="popover-tile bgc-menu-item" data-view-switch="workspace" data-view-title="Messaging" data-cmdk-action="Open Messaging Workspace" data-cmdk-hint="Topic"><span>Messaging</span></button>
+                <button type="button" class="popover-tile bgc-menu-item" data-view-switch="workspace" data-view-title="Incidents" data-cmdk-action="Open Incidents Workspace" data-cmdk-hint="Topic"><span>Incidents</span></button>
+              </div>
+              <div class="bgc-menu-sep"></div>
+              <div class="bgc-grid-2">
+                <button type="button" class="bgc-menu-item" data-view-switch="workspace" data-view-title="Activity"><span>Activity</span></button>
+                <button type="button" class="bgc-menu-item bgc-text-cyan" data-view-switch="topology" data-view-title="Topology" data-cmdk-action="Open Concentric Topology" data-cmdk-hint="Canvas"><span>Topology</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bgc-topbar-group">
+        <button type="button" class="bgc-btn bgc-btn-sm bgc-hide-sm" data-cmdk-open="true">
+          <span class="bgc-secondary">Search</span>
+          <span class="bgc-kbd">⌘K</span>
+        </button>
+
+        <div class="bgc-menu-anchor bgc-hide-sm">
+          <button type="button" class="bgc-btn bgc-btn-ghost bgc-btn-sm" data-menu-toggle="hub-site-menu">
+            <span class="bgc-secondary">Site:</span>
+            <strong data-active-site="true">site-primary</strong>
+            <span class="bgc-muted">▾</span>
+          </button>
+          <div id="hub-site-menu" data-menu-panel="true" class="console-popover bgc-popover-menu bgc-hidden">
+            <button type="button" class="bgc-menu-item" data-select-site="All Sites"><span>All Sites</span></button>
+            <button type="button" class="bgc-menu-item bgc-text-cyan" data-select-site="site-primary"><span>site-primary</span></button>
+            <button type="button" class="bgc-menu-item" data-select-site="site-edge-01"><span>site-edge-01</span></button>
+          </div>
+        </div>
+
+        <button type="button" class="bgc-link bgc-hide-sm" data-view-switch="workspace" data-view-title="Downloads">Downloads</button>
+        <button type="button" class="bgc-link mono-data bgc-hide-sm" data-view-switch="workspace" data-view-title="API">&lt;/&gt; API</button>
+        <button type="button" class="bgc-link bgc-text-cyan" data-view-switch="settings" data-view-title="Settings" data-cmdk-action="Open Platform Settings" data-cmdk-hint="Admin">Settings</button>
+
+        <!-- Top-Right User Profile Dropdown -->
+        <div class="bgc-menu-anchor">
+          <button type="button" class="bgc-btn bgc-btn-sm" data-menu-toggle="hub-user-menu">
+            <span>operator</span>
+            <span class="bgc-muted">▾</span>
+          </button>
+          <div id="hub-user-menu" data-menu-panel="true" class="console-popover bgc-popover-menu bgc-hidden">
+            <button type="button" class="bgc-menu-item" data-drawer-open="hub-profile-drawer" data-drawer-title="Profile" data-drawer-sub="operator@example.local · Installation Admin"><span>Profile</span></button>
+            <button type="button" class="bgc-menu-item" data-drawer-open="hub-profile-drawer" data-drawer-title="Passkeys" data-drawer-sub="2 hardware security keys registered"><span>Passkeys</span></button>
+            <button type="button" class="bgc-menu-item" data-drawer-open="hub-profile-drawer" data-drawer-title="Sessions" data-drawer-sub="3 active browser sessions"><span>Sessions</span></button>
+            <button type="button" class="bgc-menu-item" data-drawer-open="hub-profile-drawer" data-drawer-title="Tokens" data-drawer-sub="Scoped API credentials"><span>Tokens</span></button>
+            <button type="button" class="bgc-menu-item" data-view-switch="settings" data-view-title="Settings"><span>Appearance</span></button>
+            <div class="bgc-menu-sep"></div>
+            <button type="button" class="bgc-menu-item bgc-text-crimson"><span>Sign Out</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- LANDING VIEW — ZERO LEFT PANE, 3 BALANCED BANDS              -->
+    <!-- ============================================================ -->
+    <main class="bgc-main" data-view-panel="landing">
+      <!-- BAND 1: 5-Card Executive Summary Strip -->
+      <section class="bgc-grid-5" aria-label="Platform overview">
+        <button type="button" class="console-strip kpi-card bgc-kpi-tile" data-view-switch="workspace" data-view-title="Inventory">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Assets</span>
+            <span class="bgc-dot bgc-dot-gold"></span>
+          </div>
+          <div class="bgc-big-num">48</div>
+          <div class="mono-data bgc-secondary bgc-truncate">46 in sync · 2 drifting</div>
+        </button>
+
+        <button type="button" class="console-strip kpi-card bgc-kpi-tile" data-view-switch="workspace" data-view-title="Agents">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Agents</span>
+            <span class="bgc-dot bgc-dot-emerald"></span>
+          </div>
+          <div class="bgc-big-num">12<span class="bgc-muted">/12</span></div>
+          <div class="mono-data bgc-secondary bgc-truncate">2/2 HA · Healthy</div>
+        </button>
+
+        <button type="button" class="console-strip kpi-card kpi-clock glass-lit-emerald bgc-kpi-tile bgc-kpi-tile-center" data-view-switch="workspace" data-view-title="Time">
+          <div class="bgc-row">
+            <span class="bgc-dot bgc-dot-emerald"></span>
+            <span class="bgc-label">Stratum 2 · Locked</span>
+          </div>
+          <div class="bgc-big-num" data-live-clock="true">--:--:--</div>
+          <div class="mono-data bgc-text-emerald bgc-truncate">±0.42ms · NTS :4460</div>
+        </button>
+
+        <button type="button" class="console-strip kpi-card bgc-kpi-tile" data-view-switch="workspace" data-view-title="Tickets">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Tickets</span>
+            <span class="bgc-dot bgc-dot-cyan"></span>
+          </div>
+          <div class="bgc-big-num">2</div>
+          <div class="mono-data bgc-secondary bgc-truncate">1 maint · 1 drift case</div>
+        </button>
+
+        <button type="button" class="console-strip kpi-card bgc-kpi-tile" data-view-switch="workspace" data-view-title="Incidents">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Incidents</span>
+            <span class="bgc-dot bgc-dot-emerald"></span>
+          </div>
+          <div class="bgc-big-num">0</div>
+          <div class="mono-data bgc-secondary bgc-truncate">3 mail held · #88412</div>
+        </button>
+      </section>
+
+      <div class="band-divider" aria-hidden="true"><span class="band-label">Topics</span></div>
+
+      <!-- BAND 2: 3x2 Machined 3D Optical Glass Product Squares -->
+      <section class="bookmarks-stage bgc-grid-3" aria-label="Product modules">
+        <div class="hud-module glass-lit-amber bgc-hub-tile" data-tilt="true" data-view-switch="workspace" data-view-title="Inventory" role="button" tabindex="0">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="bgc-row-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="7" rx="1.5" /><rect x="2" y="14" width="20" height="7" rx="1.5" /></svg>
+            </div>
+            <span class="bgc-hub-arrow">↗</span>
+          </div>
+          <div>
+            <h2 class="bgc-hub-title">Inventory</h2>
+            <p class="bgc-hub-desc">Assets, racks, IPAM prefixes, VLANs, and live wire drift.</p>
+            <div class="bgc-hub-posture"><span class="bgc-dot bgc-dot-gold"></span><span class="bgc-truncate">48 assets · 46 in sync · 2 drifting</span></div>
+          </div>
+          <div class="bgc-hub-foot">
+            <div class="bgc-hub-jumps">
+              <span class="bgc-link">Assets</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Racks</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">IPAM</span>
+            </div>
+            <strong>Open →</strong>
+          </div>
+        </div>
+
+        <div class="hud-module glass-lit-ice bgc-hub-tile" data-tilt="true" data-view-switch="workspace" data-view-title="DNS" role="button" tabindex="0">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="bgc-row-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9" /><line x1="3.6" y1="9" x2="20.4" y2="9" /><line x1="3.6" y1="15" x2="20.4" y2="15" /></svg>
+            </div>
+            <span class="bgc-hub-arrow">↗</span>
+          </div>
+          <div>
+            <h2 class="bgc-hub-title">DNS</h2>
+            <p class="bgc-hub-desc">Recursive DNSSEC zones, encrypted transport, and filter lists.</p>
+            <div class="bgc-hub-posture"><span class="bgc-dot bgc-dot-emerald"></span><span class="bgc-truncate">142.8k/24h · 28.4% blocked · 6 zones</span></div>
+          </div>
+          <div class="bgc-hub-foot">
+            <div class="bgc-hub-jumps">
+              <span class="bgc-link">Zones</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Queries</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Lookup</span>
+            </div>
+            <strong>Open →</strong>
+          </div>
+        </div>
+
+        <div class="hud-module bgc-hub-tile" data-tilt="true" data-view-switch="workspace" data-view-title="DHCP" role="button" tabindex="0">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="bgc-row-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg>
+            </div>
+            <span class="bgc-hub-arrow">↗</span>
+          </div>
+          <div>
+            <h2 class="bgc-hub-title">DHCP</h2>
+            <p class="bgc-hub-desc">Subnet scopes, static leases, and Stratum-2 authenticated time.</p>
+            <div class="bgc-hub-posture"><span class="bgc-dot bgc-dot-emerald"></span><span class="bgc-truncate">64 leases · S2 locked · ±0.42ms</span></div>
+          </div>
+          <div class="bgc-hub-foot">
+            <div class="bgc-hub-jumps">
+              <span class="bgc-link">Scopes</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Leases</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Time</span>
+            </div>
+            <strong>Open →</strong>
+          </div>
+        </div>
+
+        <div class="hud-module bgc-hub-tile" data-tilt="true" data-view-switch="workspace" data-view-title="Identity" role="button" tabindex="0">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="bgc-row-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+            </div>
+            <span class="bgc-hub-arrow">↗</span>
+          </div>
+          <div>
+            <h2 class="bgc-hub-title">Identity</h2>
+            <p class="bgc-hub-desc">Native OIDC, SAML single sign-on, passkeys, and signing keys.</p>
+            <div class="bgc-hub-posture"><span class="bgc-dot bgc-dot-emerald"></span><span class="bgc-truncate">14 apps · 6 sessions · Ed25519</span></div>
+          </div>
+          <div class="bgc-hub-foot">
+            <div class="bgc-hub-jumps">
+              <span class="bgc-link">Apps</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Users</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Keys</span>
+            </div>
+            <strong>Open →</strong>
+          </div>
+        </div>
+
+        <div class="hud-module bgc-hub-tile" data-tilt="true" data-view-switch="workspace" data-view-title="Messaging" role="button" tabindex="0">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="bgc-row-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5" /><path d="m21.5 7-9.5 6.5L2.5 7" /></svg>
+            </div>
+            <span class="bgc-hub-arrow">↗</span>
+          </div>
+          <div>
+            <h2 class="bgc-hub-title">Messaging</h2>
+            <p class="bgc-hub-desc">Operational alert mail, quarantine isolation, and routing rules.</p>
+            <div class="bgc-hub-posture"><span class="bgc-dot bgc-dot-gold"></span><span class="bgc-truncate">9 mailboxes · 3 quarantined · 0 dead</span></div>
+          </div>
+          <div class="bgc-hub-foot">
+            <div class="bgc-hub-jumps">
+              <span class="bgc-link">Inbox</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Quarantine</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Rules</span>
+            </div>
+            <strong>Open →</strong>
+          </div>
+        </div>
+
+        <div class="hud-module bgc-hub-tile" data-tilt="true" data-view-switch="workspace" data-view-title="Incidents" role="button" tabindex="0">
+          <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
+          <div class="bgc-row-between">
+            <div class="hud-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L21 5" /><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" /></svg>
+            </div>
+            <span class="bgc-hub-arrow">↗</span>
+          </div>
+          <div>
+            <h2 class="bgc-hub-title">Incidents</h2>
+            <p class="bgc-hub-desc">Service tickets, timelines, snapshots, and log archives.</p>
+            <div class="bgc-hub-posture"><span class="bgc-dot bgc-dot-emerald"></span><span class="bgc-truncate">2 tickets · 0 active · 12 monitors</span></div>
+          </div>
+          <div class="bgc-hub-foot">
+            <div class="bgc-hub-jumps">
+              <span class="bgc-link">Tickets</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Timeline</span><span class="bgc-muted">·</span>
+              <span class="bgc-link">Archives</span>
+            </div>
+            <strong>Open →</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="band-divider" aria-hidden="true"><span class="band-label">Live Signals</span></div>
+
+      <!-- BAND 3: 3 Droste Telemetry Panels + Scrollable Activity Table -->
+      <section class="bgc-grid-3" aria-label="Live telemetry">
+        <div class="bgc-card bgc-col">
+          <div class="bgc-row-between">
+            <span class="bgc-label">DNS Response Split (24h)</span>
+            <span class="mono-data">142.8k · 1.4ms</span>
+          </div>
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-body">
+              <div data-chart="segmented-bar" data-chart-config='{"title":"DNS split","segments":[{"label":"Cached 48%","value":48,"tone":"emerald"},{"label":"Auth 20%","value":20,"tone":"cyan"},{"label":"Blocked 28%","value":28,"tone":"crimson"},{"label":"NXD 4%","value":4,"tone":"gold"}]}'></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bgc-card bgc-col">
+          <div class="bgc-row-between">
+            <span class="bgc-label">Subnet Utilization</span>
+            <button type="button" class="bgc-link mono-data" data-view-switch="workspace" data-view-title="Inventory">Prefixes →</button>
+          </div>
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-body">
+              <div class="bgc-meter-row">
+                <span class="bgc-secondary">VLAN 10 Core</span>
+                <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":62,"tone":"emerald"},{"label":"","value":38,"tone":"muted"}]}'></div>
+                <span class="bgc-num-col">62%</span>
+              </div>
+              <div class="bgc-meter-row">
+                <span class="bgc-secondary">VLAN 20 Edge</span>
+                <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":84,"tone":"gold"},{"label":"","value":16,"tone":"muted"}]}'></div>
+                <span class="bgc-num-col">84%</span>
+              </div>
+              <div class="bgc-meter-row">
+                <span class="bgc-secondary">VLAN 30 Guest</span>
+                <div data-chart="segmented-bar" data-chart-config='{"segments":[{"label":"","value":18,"tone":"cyan"},{"label":"","value":82,"tone":"muted"}]}'></div>
+                <span class="bgc-num-col">18%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bgc-card bgc-row-between">
+          <div class="bgc-col">
+            <span class="bgc-label">Patching Compliance</span>
+            <div class="bgc-row mono-data"><span class="bgc-dot bgc-dot-crimson"></span><span><strong>3</strong> security updates</span></div>
+            <div class="bgc-row mono-data"><span class="bgc-dot bgc-dot-gold"></span><span><strong>2</strong> pending reboots</span></div>
+            <span class="mono-data bgc-secondary">45/48 within 7d window</span>
+          </div>
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-body" data-chart="ring-gauge" data-chart-config='{"value":94,"tone":"emerald","display":"94%","sublabel":"SLA"}'></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bgc-card bgc-card-tight bgc-col" aria-label="Recent activity">
+        <div class="bgc-row-between">
+          <span class="bgc-label">Recent Activity</span>
+          <button type="button" class="bgc-link mono-data" data-view-switch="workspace" data-view-title="Activity">Audit Log →</button>
+        </div>
+        <div class="bgc-table-wrap activity-scroll">
+          <table class="bgc-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Topic</th>
+                <th>Target</th>
+                <th>Event</th>
+                <th class="bgc-num-col">State</th>
+              </tr>
+            </thead>
+            <tbody class="activity-body">
+              <tr>
+                <td class="mono-data bgc-muted">2m ago</td>
+                <td class="bgc-text-cyan">Inventory</td>
+                <td class="mono-data">node-03.example.local</td>
+                <td class="bgc-secondary">New host observed on 192.0.2.33 via DHCP lease</td>
+                <td class="bgc-num-col"><span class="bgc-delta bgc-delta-info">Observed</span></td>
+              </tr>
+              <tr>
+                <td class="mono-data bgc-muted">9m ago</td>
+                <td class="bgc-secondary">DNS</td>
+                <td class="mono-data">example.local</td>
+                <td class="bgc-secondary">Zone serial 2026122704 signed and replicated (84 records)</td>
+                <td class="bgc-num-col"><span class="bgc-delta bgc-delta-up">Synced</span></td>
+              </tr>
+              <tr>
+                <td class="mono-data bgc-muted">24m ago</td>
+                <td class="bgc-text-gold">Patching</td>
+                <td class="mono-data">node-01.example.local</td>
+                <td class="bgc-secondary">Database service holding superseded TLS library in memory</td>
+                <td class="bgc-num-col"><span class="bgc-delta bgc-delta-warn">Restart</span></td>
+              </tr>
+              <tr>
+                <td class="mono-data bgc-muted">1h ago</td>
+                <td class="bgc-secondary">Identity</td>
+                <td class="mono-data">cluster-admin</td>
+                <td class="bgc-secondary">Passkey sign-in verified via OIDC PKCE</td>
+                <td class="bgc-num-col"><span class="bgc-delta bgc-delta-up">Verified</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- TOPIC-ISOLATED INNER WORKSPACE (1-WORD LEFT RAIL SUBJECTS)   -->
+    <!-- ============================================================ -->
+    <div class="bgc-body bgc-hidden" data-view-panel="workspace">
+      <aside class="console-rail bgc-rail">
+        <div class="bgc-label">Workspace</div>
+        <button type="button" class="bgc-nav-item is-active"><span>Physical</span><span class="bgc-count">18</span></button>
+        <button type="button" class="bgc-nav-item"><span>Virtual</span><span class="bgc-count">24</span></button>
+        <button type="button" class="bgc-nav-item"><span>Network</span><span class="bgc-count">6</span></button>
+        <button type="button" class="bgc-nav-item"><span>Racks</span><span class="bgc-count">2</span></button>
+        <button type="button" class="bgc-nav-item"><span>Prefixes</span><span class="bgc-count">9</span></button>
+        <button type="button" class="bgc-nav-item"><span>Exports</span></button>
+      </aside>
+      <main class="bgc-main">
+        <div class="bgc-row-between">
+          <div>
+            <div class="mono-data bgc-muted">Org (site-primary) &gt; <span data-console-label="true">Inventory</span> (Physical)</div>
+            <h1 class="bgc-h1">Physical</h1>
+            <p class="bgc-sub">Managed hosts, storage arrays, and rack hardware tracked at this site.</p>
+          </div>
+          <div class="bgc-row">
+            <button type="button" class="bgc-btn" data-view-switch="landing" data-view-title="Platform Console">← All Topics</button>
+            <button type="button" class="bgc-btn bgc-btn-primary" data-drawer-open="hub-profile-drawer" data-drawer-title="Add Asset" data-drawer-sub="Register a managed host in site-primary">+ Add Asset</button>
+          </div>
+        </div>
+        <div class="bgc-card bgc-card-tight">
+          <div class="bgc-table-wrap">
+            <table class="bgc-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Address</th>
+                  <th class="bgc-num-col">State</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-data">node-01.example.local</td>
+                  <td>Hypervisor · Rack 1 U4</td>
+                  <td class="mono-data bgc-secondary">192.0.2.10</td>
+                  <td class="bgc-num-col"><span class="bgc-delta bgc-delta-up">In Sync</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-data">storage-01.example.local</td>
+                  <td>Storage Pool · Rack 1 U6</td>
+                  <td class="mono-data bgc-secondary">192.0.2.20</td>
+                  <td class="bgc-num-col"><span class="bgc-delta bgc-delta-up">In Sync</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-data">sensor-04.example.local</td>
+                  <td>Appliance · VLAN 20</td>
+                  <td class="mono-data bgc-secondary">198.51.100.44</td>
+                  <td class="bgc-num-col"><span class="bgc-delta bgc-delta-warn">Drifting</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CONCENTRIC TOPOLOGY CANVAS VIEW (/topology)                  -->
+    <!-- ============================================================ -->
+    <div class="bgc-topo-stage bgc-hidden" data-view-panel="topology">
+      <div class="bgc-topo-canvas-wrap">
+        <canvas id="bg-topology-canvas" class="bgc-topo-canvas"></canvas>
+        <div class="console-strip bgc-topo-controls">
+          <span class="bgc-label">Topology</span>
+          <button type="button" class="bgc-seg-btn is-active" data-topo-filter="all">All</button>
+          <button type="button" class="bgc-seg-btn" data-topo-filter="metal">Metal</button>
+          <button type="button" class="bgc-seg-btn" data-topo-filter="fabric">Fabric</button>
+          <button type="button" class="bgc-seg-btn" data-topo-filter="workload">Workloads</button>
+          <button type="button" class="bgc-seg-btn" data-topo-filter="signal">Signals</button>
+          <div class="bgc-seg">
+            <button type="button" class="bgc-seg-btn is-active" data-topo-mode="hide">Hide</button>
+            <button type="button" class="bgc-seg-btn" data-topo-mode="fade">Fade</button>
+          </div>
+        </div>
+        <div class="console-strip bgc-topo-legend">
+          <span>Rings: Core → Fabric → Metal → Workloads</span>
+          <span>· Click any node to inspect</span>
+        </div>
+      </div>
+      <aside class="console-rail bgc-inspector-panel">
+        <div class="bgc-col">
+          <span id="topo-node-group" class="bgc-label">CORE</span>
+          <h2 id="topo-node-title" class="bgc-h2">Control Core</h2>
+          <p id="topo-node-detail" class="bgc-sub">Primary HA Control Plane · 2/2 Healthy</p>
+        </div>
+        <button type="button" class="bgc-btn bgc-btn-full" data-view-switch="landing" data-view-title="Platform Console">← Back to Platform Console</button>
+      </aside>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SETTINGS -> APPEARANCE VIEW (GLASS + 5 BACKDROPS)            -->
+    <!-- ============================================================ -->
+    <main class="bgc-main bgc-hidden" data-view-panel="settings">
+      <div class="bgc-row-between">
+        <div>
+          <div class="mono-data bgc-muted">Settings &gt; Appearance</div>
+          <h1 class="bgc-h1">Appearance</h1>
+          <p class="bgc-sub">Switch between Black Transparent Glass, White Transparent Glass, and clean backdrops.</p>
+        </div>
+        <button type="button" class="bgc-btn" data-view-switch="landing" data-view-title="Platform Console">← All Topics</button>
+      </div>
+      <div class="bgc-grid-2">
+        <button type="button" class="hud-module bgc-card bgc-row-between" data-set-glass="dark">
+          <div><div class="bgc-h2">Black Transparent Glass</div><p class="bgc-sub">Matte obsidian surfaces with zinc ink</p></div>
+          <span class="bgc-count">Dark</span>
+        </button>
+        <button type="button" class="hud-module bgc-card bgc-row-between" data-set-glass="light">
+          <div><div class="bgc-h2">White Transparent Glass</div><p class="bgc-sub">Inverted frosted alabaster glass</p></div>
+          <span class="bgc-count">Light</span>
+        </button>
+      </div>
+      <div class="bgc-grid-3">
+        <button type="button" class="hud-module bgc-card bgc-col" data-set-bg="topology-horizon"><strong class="bgc-h3">Topology + Horizon</strong><span class="bgc-sub">Orbital arcs with warm/cool horizon edge</span></button>
+        <button type="button" class="hud-module bgc-card bgc-col" data-set-bg="blueprint"><strong class="bgc-h3">Blueprint Grid</strong><span class="bgc-sub">Precision architectural hairlines and zenith glow</span></button>
+        <button type="button" class="hud-module bgc-card bgc-col" data-set-bg="matte"><strong class="bgc-h3">Matte</strong><span class="bgc-sub">Pure matte obsidian or alabaster canvas</span></button>
+        <button type="button" class="hud-module bgc-card bgc-col" data-set-bg="dots"><strong class="bgc-h3">Calibration Dots</strong><span class="bgc-sub">Restrained dot matrix texture</span></button>
+        <button type="button" class="hud-module bgc-card bgc-col" data-set-bg="horizon"><strong class="bgc-h3">Horizon Glow</strong><span class="bgc-sub">Soft amber and cyan ambient horizon light</span></button>
+      </div>
+    </main>
+
+    <!-- Slide-Over Profile / Action Drawer -->
+    <div id="hub-profile-drawer" class="bgc-drawer-backdrop bgc-hidden" role="dialog" aria-modal="true" aria-label="Details">
+      <div class="bgc-drawer">
+        <div class="bgc-drawer-head">
+          <div>
+            <h2 class="bgc-h2" data-drawer-bind="title">Profile</h2>
+            <p class="bgc-sub" data-drawer-bind="sub">operator@example.local</p>
+          </div>
+          <button type="button" class="bgc-btn bgc-btn-sm" data-drawer-close="true">Close</button>
+        </div>
+        <div class="bgc-drawer-body">
+          <div class="bgc-droste-frame">
+            <div class="bgc-droste-head"><span>Identity Posture</span><span>Verified</span></div>
+            <div class="bgc-droste-body">
+              <div class="bgc-spec-row"><span class="bgc-secondary">Account</span><span class="mono-data">operator</span></div>
+              <div class="bgc-spec-row"><span class="bgc-secondary">Role</span><span class="mono-data">Installation Admin</span></div>
+              <div class="bgc-spec-row"><span class="bgc-secondary">Auth Method</span><span class="mono-data">Passkey (FIDO2)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="bgc-drawer-foot">
+          <button type="button" class="bgc-btn" data-drawer-close="true">Cancel</button>
+          <button type="button" class="bgc-btn bgc-btn-primary" data-drawer-close="true">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="console-footer bgc-footer">
+      <div class="bgc-row">
+        <span class="bgc-secondary">AETHER v1.0.0</span>
+        <span class="bgc-hide-sm">·</span>
+        <span class="bgc-hide-sm">console-hub-01</span>
+      </div>
+      <div class="bgc-row">
+        <button type="button" class="bgc-link">Docs</button>
+        <button type="button" class="bgc-link">API</button>
+        <button type="button" class="bgc-link">System Status</button>
+        <span>MIT</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

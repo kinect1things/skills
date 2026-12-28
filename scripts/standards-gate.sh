@@ -208,7 +208,11 @@ run_portability_gate() {
 run_visual_gate() {
   require_git_repo
   local matches=""
-  matches="$(diff_cmd '*.css' '*.scss' '*.html' '*.tsx' '*.jsx' '*.vue' '*.svelte' '*.glsl' '*.js' '*.ts' \
+  matches="$(diff_cmd \
+      '*.css' '*.scss' '*.html' '*.tsx' '*.jsx' '*.vue' '*.svelte' '*.glsl' '*.js' '*.ts' \
+      ':(exclude)skills/*/templates/**' \
+      ':(exclude)skills/*/examples/**' \
+      ':(exclude)skills/*/references/**' \
     | grep -E '^[+-][^+-].*(backdrop-filter|z-index|perspective|rotateX|rotateY|data-glass|data-bg|data-hud-|@keyframes|ShaderMaterial|FogExp2|AdditiveBlending|\.brk)' || true)"
   if [[ -n "$matches" ]]; then
     record_fail "VISUAL_GATE [UI-1]: FAIL (protected visual/spatial primitives altered)"
@@ -694,6 +698,13 @@ run_selftest() {
     printf '.card { backdrop-filter: none; }\n' >> style.css
     if run_visual_gate >/dev/null 2>&1; then echo "SELFTEST FAIL: visual missed backdrop-filter change" >&2; exit 1; fi
     git checkout -q -- style.css
+
+    # Positive control 4b: visual gate allows design-system skill templates/examples/references
+    mkdir -p skills/demo-ui/templates
+    printf '<div data-glass="dark" data-bg="blueprint"></div>\n' > skills/demo-ui/templates/card.html
+    git add skills/demo-ui/templates/card.html
+    if ! run_visual_gate >/dev/null 2>&1; then echo "SELFTEST FAIL: visual gate blocked skills/*/templates/**" >&2; exit 1; fi
+    git reset -q HEAD skills/demo-ui/templates/card.html && rm -rf skills
 
     # Negative control 5a: security gate catches 0.0.0.0 bind
     printf 'export const bind = "0.0.0.0:8080";\n' >> app.ts

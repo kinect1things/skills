@@ -76,7 +76,7 @@ Determine the mode from the user's request (default to **`deepen`** if unspecifi
 
 - **When NOT to use `craft-engineer`:**
   - Trivial 1-line typo, copy, or README edits (just make the edit directly).
-  - Greenfield visual/UI design or layout builds — let dedicated design skills (e.g., `loki-glass-hud`, `black-glass-landing`) lead instead.
+  - Greenfield visual/UI design or layout builds — let dedicated design skills (e.g., `loki-glass-hud`, `black-glass`) lead instead.
 - **Mode Handoff Chains:**
   - `quality` surfaces a `BLOCKER` or `MAJOR` defect → hand off to **`fix`** (red-to-green loop).
   - `security` confirms a `VERIFIED` finding and the user picks it for remediation → hand off to **`fix`**.

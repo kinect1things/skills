@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>04 · Asset Command — Black Glass Console</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/black-glass-runtime.js"></script>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="horizon" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">VAULT COMMAND</span>
+        <span class="mono-data bgc-muted">Sunday · 27 Dec 2026</span>
+      </div>
+      <div class="bgc-topbar-group">
+        <div class="bgc-input-wrap bgc-hide-sm">
+          <input type="search" class="bgc-input" placeholder="Search vaults, keys, or quotas..." aria-label="Search assets" />
+          <span class="bgc-kbd">⌘K</span>
+        </div>
+        <button type="button" class="bgc-btn bgc-btn-sm" data-cmdk-open="true">Palette</button>
+      </div>
+    </header>
+
+    <div class="bgc-body">
+      <!-- Left Rail with Glowing Edge Active Notch (Image 1) -->
+      <aside class="console-rail bgc-rail" aria-label="Vault navigation">
+        <div class="bgc-rail-group">
+          <button type="button" class="bgc-nav-item is-active bgc-edge-notch"><span>Overview</span></button>
+          <button type="button" class="bgc-nav-item"><span>Vaults</span><span class="bgc-count">4</span></button>
+          <button type="button" class="bgc-nav-item"><span>Receipts</span><span class="bgc-count">128</span></button>
+          <button type="button" class="bgc-nav-item"><span>Policies</span></button>
+        </div>
+        <div class="bgc-menu-sep"></div>
+        <button type="button" class="bgc-nav-item"><span>Settings</span></button>
+      </aside>
+
+      <main class="bgc-main">
+        <div class="bgc-split-70-30">
+          <!-- LEFT PRIMARY COLUMN -->
+          <div class="bgc-col-lg">
+            <!-- Hero Balance / Quota Header -->
+            <section class="bgc-card glass-lit-amber bgc-row-between bgc-wrap">
+              <div class="bgc-col">
+                <span class="bgc-label">Signing Quota Balance</span>
+                <div class="bgc-row">
+                  <span class="bgc-hero-num">42,800</span>
+                  <span class="bgc-delta bgc-delta-info">Daily Delta +10.2%</span>
+                </div>
+              </div>
+              <div class="bgc-col">
+                <div class="bgc-row-between mono-data">
+                  <span class="bgc-text-emerald">+24.6%</span>
+                  <span class="bgc-muted">30d Velocity</span>
+                </div>
+                <div class="bgc-row">
+                  <button type="button" class="bgc-btn" data-drawer-open="asset-action-drawer" data-drawer-title="Revoke Quota" data-drawer-sub="Reduce active signing budget for selected key">Revoke</button>
+                  <button type="button" class="bgc-btn bgc-btn-primary" data-drawer-open="asset-action-drawer" data-drawer-title="Allocate Quota" data-drawer-sub="Approve new signing budget with hardware verification">Allocate</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Compact Entity Cards + Dashed View All Slot (Image 1) -->
+            <section class="bgc-grid-3" aria-label="Key vaults">
+              <button type="button" class="bgc-card bgc-card-tight bgc-col bgc-vault-card is-selected" data-select-group="vault" data-select-payload='{"name":"Ed25519 Root","tier":"Hardware TPM · Primary","current":"18,420 ops","prior":"16,120 ops","limit":"25,000 / mo","ratio":"73.6%"}'>
+                <div class="bgc-row-between">
+                  <strong class="bgc-h3">Ed25519 Root</strong>
+                  <span class="bgc-delta bgc-delta-up">+12%</span>
+                </div>
+                <div class="bgc-row-between">
+                  <span class="bgc-big-num">18.4k</span>
+                  <span class="bgc-btn bgc-btn-sm">Inspect</span>
+                </div>
+              </button>
+
+              <button type="button" class="bgc-card bgc-card-tight bgc-col bgc-vault-card" data-select-group="vault" data-select-payload='{"name":"Release Key","tier":"Artifact Signer · CI","current":"14,200 ops","prior":"12,840 ops","limit":"20,000 / mo","ratio":"71.0%"}'>
+                <div class="bgc-row-between">
+                  <strong class="bgc-h3">Release Key</strong>
+                  <span class="bgc-delta bgc-delta-info">+8.4%</span>
+                </div>
+                <div class="bgc-row-between">
+                  <span class="bgc-big-num">14.2k</span>
+                  <span class="bgc-btn bgc-btn-sm">Inspect</span>
+                </div>
+              </button>
+
+              <button type="button" class="bgc-dashed-slot" data-drawer-open="asset-action-drawer" data-drawer-title="All Vaults" data-drawer-sub="Browse all 8 managed key slots or create a new vault">
+                <span>+ View All Vaults</span>
+                <span class="mono-data">8 active slots</span>
+              </button>
+            </section>
+
+            <!-- Hero Milestone-Pinned Spline Chart (Image 1) -->
+            <section class="bgc-card bgc-col">
+              <div class="bgc-row-between bgc-wrap">
+                <div>
+                  <h2 class="bgc-h2" data-bind="vault.name">Ed25519 Root</h2>
+                  <span class="mono-data bgc-text-cyan" data-bind="vault.current">18,420 ops</span>
+                </div>
+                <div class="bgc-seg">
+                  <button type="button" class="bgc-seg-btn" data-range-group="asset-range" data-chart-target="asset-spline" data-chart-preset='{"labels":["00:00","04:00","08:00","12:00","16:00","20:00"],"values":[120,160,290,220,310,275],"ghost":[110,140,180,210,190,225],"milestoneIndex":2,"milestoneLabel":"Key Rotation"}'>1D</button>
+                  <button type="button" class="bgc-seg-btn" data-range-group="asset-range" data-chart-target="asset-spline" data-chart-preset='{"labels":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"values":[340,420,510,460,590,540,615],"ghost":[300,360,390,410,425,440,470],"milestoneIndex":4,"milestoneLabel":"Policy v3"}'>1W</button>
+                  <button type="button" class="bgc-seg-btn is-active" data-range-group="asset-range" data-chart-target="asset-spline" data-chart-preset='{"labels":["05/11","06/11","07/11","08/11","09/11","10/11","11/11"],"values":[115,175,245,165,145,240,225],"ghost":[130,140,175,230,215,170,195],"milestoneIndex":2,"milestoneLabel":"Epoch Rotation"}'>1M</button>
+                  <button type="button" class="bgc-seg-btn" data-range-group="asset-range" data-chart-target="asset-spline" data-chart-preset='{"labels":["Q1","Q2","Q3","Q4"],"values":[1420,1980,2340,2890],"ghost":[1200,1520,1810,2150],"milestoneIndex":2,"milestoneLabel":"TPM Cutover"}'>1Y</button>
+                </div>
+              </div>
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-body">
+                  <div id="asset-spline" class="bgc-chart-host bgc-chart-host-md" data-chart="milestone-spline" data-chart-config='{"labels":["05/11","06/11","07/11","08/11","09/11","10/11","11/11"],"values":[115,175,245,165,145,240,225],"ghost":[130,140,175,230,215,170,195],"milestoneIndex":2,"milestoneLabel":"Epoch Rotation"}'></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT RAIL: Monthly Flows Day Strip + Pinned Detail Spec Card (Image 1) -->
+          <div class="bgc-col-lg">
+            <section class="bgc-card bgc-col">
+              <div class="bgc-row-between">
+                <h2 class="bgc-h3">Monthly Flows</h2>
+                <span class="bgc-delta bgc-delta-info" data-bind="day.delta">+1,400 net</span>
+              </div>
+              <div class="bgc-day-strip" role="group" aria-label="Flow days">
+                <button type="button" class="bgc-day-pill" data-day-pill="true" data-day-group="flows" data-day-focus="0" data-day-chart="asset-flow-chart" data-day-delta="+150 net"><span>Sun</span><strong>11</strong></button>
+                <button type="button" class="bgc-day-pill" data-day-pill="true" data-day-group="flows" data-day-focus="1" data-day-chart="asset-flow-chart" data-day-delta="+280 net"><span>Mon</span><strong>12</strong></button>
+                <button type="button" class="bgc-day-pill is-active" data-day-pill="true" data-day-group="flows" data-day-focus="2" data-day-chart="asset-flow-chart" data-day-delta="+1,400 net"><span>Tue</span><strong>13</strong></button>
+                <button type="button" class="bgc-day-pill" data-day-pill="true" data-day-group="flows" data-day-focus="3" data-day-chart="asset-flow-chart" data-day-delta="+180 net"><span>Wed</span><strong>14</strong></button>
+                <button type="button" class="bgc-day-pill" data-day-pill="true" data-day-group="flows" data-day-focus="4" data-day-chart="asset-flow-chart" data-day-delta="+400 net"><span>Thu</span><strong>15</strong></button>
+              </div>
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-body">
+                  <div id="asset-flow-chart" class="bgc-chart-host bgc-chart-host-sm" data-chart="dual-area" data-chart-config='{"metricLabel":"Net Flow","currentLabel":"Approved","previousLabel":"Denied","tone":"cyan","focusIndex":2,"labels":["11","12","13","14","15"],"current":[240,390,460,340,520],"previous":[90,110,85,160,120]}'></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Pinned Selected Entity Detail Spec Card -->
+            <section class="bgc-card glass-lit-amber bgc-col">
+              <div class="bgc-col">
+                <span class="bgc-label">Focused Vault</span>
+                <h2 class="bgc-h2" data-bind="vault.name">Ed25519 Root</h2>
+                <span class="bgc-sub" data-bind="vault.tier">Hardware TPM · Primary</span>
+              </div>
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-body bgc-spec-list">
+                  <div class="bgc-spec-row"><span class="bgc-secondary">Current Window</span><strong class="mono-data bgc-text-cyan" data-bind="vault.current">18,420 ops</strong></div>
+                  <div class="bgc-spec-row"><span class="bgc-secondary">Prior Window</span><span class="mono-data" data-bind="vault.prior">16,120 ops</span></div>
+                  <div class="bgc-spec-row"><span class="bgc-secondary">Monthly Ceiling</span><span class="mono-data" data-bind="vault.limit">25,000 / mo</span></div>
+                  <div class="bgc-spec-row"><span class="bgc-secondary">Utilization</span><span class="mono-data" data-bind="vault.ratio">73.6%</span></div>
+                </div>
+              </div>
+              <div class="bgc-col">
+                <button type="button" class="bgc-btn bgc-btn-full" data-drawer-open="asset-action-drawer" data-drawer-title="Rotate Key" data-drawer-sub="Schedule an attested key rotation ceremony">Rotate Key</button>
+                <button type="button" class="bgc-btn bgc-btn-primary bgc-btn-full" data-drawer-open="asset-action-drawer" data-drawer-title="Sign Payload" data-drawer-sub="Open attested signing ceremony for selected vault">Sign Payload</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="asset-action-drawer" class="bgc-drawer-backdrop bgc-hidden" role="dialog" aria-modal="true" aria-label="Vault action">
+      <div class="bgc-drawer">
+        <div class="bgc-drawer-head">
+          <div>
+            <h2 class="bgc-h2" data-drawer-bind="title">Action</h2>
+            <p class="bgc-sub" data-drawer-bind="sub">Confirm operation parameters</p>
+          </div>
+          <button type="button" class="bgc-btn bgc-btn-sm" data-drawer-close="true">Close</button>
+        </div>
+        <div class="bgc-drawer-body">
+          <label class="bgc-col"><span class="bgc-label">Reason</span><input type="text" class="bgc-field" placeholder="Change reference or ticket ID" /></label>
+          <label class="bgc-col"><span class="bgc-label">Scope</span><input type="text" class="bgc-field" value="site-primary" /></label>
+        </div>
+        <div class="bgc-drawer-foot">
+          <button type="button" class="bgc-btn" data-drawer-close="true">Cancel</button>
+          <button type="button" class="bgc-btn bgc-btn-primary" data-drawer-close="true">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="console-footer bgc-footer">
+      <span>04 · Asset Command · Milestone Spline + Focused Inspector</span>
+      <span>Hardware Verified</span>
+    </footer>
+  </div>
+</body>
+</html>

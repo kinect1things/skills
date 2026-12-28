@@ -1,0 +1,1358 @@
+/* SPDX-License-Identifier: MIT */
+/* Black Glass Console — Chart, Bento, Spatial, Board, Schedule & Gallery Widgets (Strict-CSP) */
+
+/* ================================================================
+   DROSTE SELF-SIMILAR MICRO-FRAMES (RECURSIVE SCALE GRAMMAR)
+   Nested hairline frames with stepped opacity lips — zero muddy
+   double backdrop-filter compositing.
+   ================================================================ */
+.bgc-droste-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+[data-glass="light"] .bgc-droste-frame {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.bgc-droste-head {
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--border-footer);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bgc-droste-body {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Receding recursive depth stack (card-in-card Droste trail) */
+.bgc-droste-stack {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.bgc-droste-stack::before,
+.bgc-droste-stack::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: 12px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-top: none;
+  background: var(--surface-well);
+  pointer-events: none;
+}
+
+.bgc-droste-stack::after {
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  opacity: 0.55;
+}
+
+.bgc-droste-nested {
+  position: relative;
+  z-index: 2;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Edge-bridging floating entity chip (Image 3 SOL/MATIC motif) */
+.bgc-droste-bridge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  background: var(--surface-elevated);
+  box-shadow: var(--specular), 0 8px 20px -10px rgba(0, 0, 0, 0.8);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+/* Droste Orbital Ring Widget (Image 4 Crew / Agent Orbit Motif) */
+.bgc-orbital-stage {
+  position: relative;
+  height: 124px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.12), transparent 56%),
+    var(--surface-well);
+  overflow: hidden;
+}
+
+.bgc-orbital-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  border: 1px dashed var(--border-subtle);
+  pointer-events: none;
+}
+
+.bgc-orbital-ring-sm { width: 76px; height: 76px; }
+.bgc-orbital-ring-lg { width: 136px; height: 136px; }
+
+.bgc-orbital-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hover);
+  background: var(--surface-elevated);
+  box-shadow: var(--specular), 0 0 24px rgba(139, 92, 246, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 3;
+}
+
+.bgc-orbital-sat {
+  position: absolute;
+  z-index: 4;
+}
+.bgc-sat-1 { top: 14px; left: 26%; }
+.bgc-sat-2 { top: 14px; right: 26%; }
+.bgc-sat-3 { bottom: 14px; left: 20%; }
+.bgc-sat-4 { bottom: 14px; right: 20%; }
+
+/* Droste Illuminated Keycap Matrix Backdrop (Image 4 Command Strip Motif) */
+.bgc-keycap-stage {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(245, 158, 11, 0.14), transparent 70%),
+    var(--surface-well);
+  overflow: hidden;
+}
+
+.bgc-keycap-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 10px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.bgc-keycap {
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.bgc-keycap-lit {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--text-primary);
+}
+
+/* Bento Card Focus Modal (Live Expand Cue) */
+.bgc-focus-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.bgc-focus-modal {
+  width: 680px;
+  max-width: 94vw;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-hover);
+  background: var(--bar-bg);
+  box-shadow: var(--specular), 0 36px 90px -18px rgba(0, 0, 0, 0.94);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Hub-and-Spoke Radial SVG Connector Lines (Template 07) */
+.bgc-spatial-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bgc-spoke-line {
+  stroke: var(--gold);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+  opacity: 0.62;
+  transition: opacity 200ms ease, stroke 200ms ease;
+}
+
+.bgc-spoke-line.is-off {
+  stroke: var(--text-faint);
+  opacity: 0.22;
+  stroke-dasharray: 2 6;
+}
+
+/* Vault Active Selection, Sortable Headers, Kanban Move Controls */
+.bgc-vault-card {
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.bgc-vault-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.bgc-vault-card.is-selected {
+  border-color: rgba(245, 158, 11, 0.48);
+  background: var(--card-hover);
+}
+
+.bgc-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.bgc-sort-btn:hover {
+  color: var(--text-primary);
+}
+
+.bgc-kanban-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--row-divider);
+}
+
+.bgc-kanban-step {
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--seg-bg);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.bgc-kanban-step:hover {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.bgc-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ================================================================
+   DECLARATIVE SVG CHART CONTAINERS & FLOATING TOOLTIPS
+   ================================================================ */
+.bgc-chart-host {
+  position: relative;
+  width: 100%;
+  height: 196px;
+}
+
+.bgc-chart-host-sm { height: 132px; }
+.bgc-chart-host-md { height: 224px; }
+.bgc-chart-host-lg { height: 268px; }
+
+[data-chart="sparkline"] { width: 100%; height: 40px; }
+[data-chart="segmented-bar"] { width: 100%; height: 34px; }
+[data-chart="ring-gauge"] { width: 92px; height: 92px; flex-shrink: 0; margin: 0 auto; }
+[data-chart="arc-gauge"] { width: 100%; max-width: 210px; height: 126px; margin: 0 auto; }
+[data-chart="capacity-cells"] { width: 100%; max-width: 224px; height: 54px; }
+[data-chart="diverging-bars"] { width: 100%; height: 146px; }
+[data-chart="radar"] { width: 100%; max-width: 220px; height: 206px; margin: 0 auto; }
+
+.bgc-meter-row [data-chart="segmented-bar"] { height: 16px; }
+
+.bgc-chart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.bgc-chart-tooltip {
+  position: absolute;
+  top: 8px;
+  left: 54px;
+  z-index: 12;
+  min-width: 176px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  background: var(--tooltip-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--specular), var(--shadow-popover);
+  pointer-events: none;
+  font-size: 11px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.bgc-chart-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bgc-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.bgc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bgc-legend-line {
+  width: 14px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--violet-text);
+}
+
+.bgc-legend-line-dashed {
+  width: 14px;
+  height: 0;
+  border-top: 2px dotted var(--text-muted);
+}
+
+.bgc-legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.bgc-swatch-violet { background: var(--violet-text); }
+.bgc-swatch-cyan { background: var(--cyan); }
+.bgc-swatch-emerald { background: var(--emerald); }
+.bgc-swatch-gold { background: var(--gold); }
+.bgc-swatch-crimson { background: var(--crimson); }
+.bgc-swatch-hatched {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(167, 139, 250, 0.55),
+    rgba(167, 139, 250, 0.55) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  border: 1px solid rgba(167, 139, 250, 0.5);
+}
+
+/* ================================================================
+   TEMPLATE 01 — PRODUCT HUB TILES & LIVE SIGNALS
+   ================================================================ */
+.bgc-hub-tile {
+  padding: 24px;
+  height: 244px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bgc-hub-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.bgc-hub-desc {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bgc-hub-posture {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.bgc-hub-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-footer);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.bgc-hub-jumps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.bgc-hub-arrow {
+  color: var(--text-muted);
+  transition: color 140ms ease, transform 140ms ease;
+}
+.hud-module:hover .bgc-hub-arrow {
+  color: var(--text-primary);
+  transform: translate(2px, -2px);
+}
+
+.bgc-kpi-tile {
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bgc-kpi-tile-center {
+  text-align: center;
+}
+
+.bgc-kpi-tile-center .bgc-row {
+  justify-content: center;
+}
+
+button.bgc-card {
+  width: 100%;
+  text-align: left;
+}
+
+.bgc-meter-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.bgc-meter-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track-bg);
+  overflow: hidden;
+}
+
+/* ================================================================
+   TEMPLATE 03 — MODULAR BENTO TELEMETRY WALL
+   ================================================================ */
+.bgc-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(110px, auto);
+  gap: 14px;
+}
+
+.bgc-span-3 { grid-column: span 3; }
+.bgc-span-4 { grid-column: span 4; }
+.bgc-span-5 { grid-column: span 5; }
+.bgc-span-6 { grid-column: span 6; }
+.bgc-span-8 { grid-column: span 8; }
+.bgc-span-12 { grid-column: span 12; }
+.bgc-row-2 { grid-row: span 2; }
+
+.bgc-expand-cue {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+.bgc-expand-cue:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.bgc-pulse-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+.bgc-pulse-bar {
+  width: 3px;
+  border-radius: 99px;
+  background: var(--cyan);
+}
+.bgc-pulse-bar-1 { height: 7px; opacity: 0.45; }
+.bgc-pulse-bar-2 { height: 14px; opacity: 0.85; }
+.bgc-pulse-bar-3 { height: 18px; }
+.bgc-pulse-bar-4 { height: 10px; opacity: 0.65; }
+.bgc-pulse-bar-5 { height: 15px; opacity: 0.9; }
+
+.bgc-timeframe-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bgc-timeframe-cell {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-well);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ================================================================
+   TEMPLATE 04 — ASSET COMMAND (DASHED SLOT, DAY STRIP, SPEC CARD)
+   ================================================================ */
+.bgc-dashed-slot {
+  border: 1px dashed var(--border-dashed);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 108px;
+  font-size: 12.5px;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.bgc-dashed-slot:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: var(--surface-well);
+}
+
+.bgc-day-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.bgc-day-pill {
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.bgc-day-pill:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-day-pill.is-active {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.bgc-spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bgc-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--row-divider);
+  font-size: 12px;
+}
+
+.bgc-spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ================================================================
+   TEMPLATE 05 — TELEMETRY WORKBENCH & PROPERTY INSPECTOR
+   ================================================================ */
+.bgc-workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.bgc-inspector-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+}
+
+.bgc-tree-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: left;
+  border: 1px solid transparent;
+}
+
+.bgc-tree-item:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-tree-item.is-selected {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bgc-prop-row {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+/* ================================================================
+   TEMPLATE 06 — MASTER-DETAIL FLEET & ZONE MAP
+   ================================================================ */
+.bgc-entity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 640px;
+}
+
+.bgc-entity-row {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.bgc-entity-row:hover {
+  border-color: var(--border-hover);
+  background: var(--seg-bg);
+}
+
+.bgc-entity-row.is-selected {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+}
+
+.bgc-zone-stage {
+  position: relative;
+  min-height: 290px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.06), transparent 65%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  overflow: hidden;
+}
+
+.bgc-map-pin {
+  position: absolute;
+  padding: 8px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  background: var(--bar-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--specular), 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.bgc-map-pin:hover,
+.bgc-map-pin.is-active {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.bgc-pin-a { top: 18%; left: 10%; }
+.bgc-pin-b { top: 22%; right: 12%; }
+.bgc-pin-c { bottom: 18%; left: 18%; }
+.bgc-pin-d { bottom: 16%; right: 14%; }
+
+/* ================================================================
+   TEMPLATE 07 — SPATIAL STAGE, INTEGRATIONS STACK & TOGGLES
+   ================================================================ */
+.bgc-spatial-canvas {
+  position: relative;
+  min-height: 460px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.08), transparent 46%),
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.05), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  overflow: hidden;
+}
+
+.bgc-spatial-node {
+  position: absolute;
+  width: 176px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  background: var(--bar-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--specular), var(--shadow);
+  z-index: 4;
+}
+
+.bgc-snode-tl { top: 24px; left: 24px; }
+.bgc-snode-tr { top: 24px; right: 24px; }
+.bgc-snode-bl { bottom: 72px; left: 24px; }
+.bgc-snode-br { bottom: 24px; right: 24px; }
+
+.bgc-spatial-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 118px;
+  height: 118px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hover);
+  background: var(--bar-bg);
+  box-shadow: var(--specular), 0 0 42px rgba(245, 158, 11, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  z-index: 4;
+}
+
+.bgc-alert-toast {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(239, 68, 68, 0.36);
+  background: var(--bar-bg);
+  backdrop-filter: blur(18px);
+  font-size: 12px;
+}
+
+/* Crisp Toggle Switch */
+.bgc-switch {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--seg-bg);
+  flex-shrink: 0;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.bgc-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--text-muted);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.bgc-switch[aria-checked="true"] {
+  background: var(--emerald-soft);
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.bgc-switch[aria-checked="true"]::after {
+  transform: translateX(15px);
+  background: var(--emerald-text);
+}
+
+/* Depth-Fade Connected Integrations Stack (Image 4) */
+.bgc-integration-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bgc-integration-row {
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+.bgc-integration-row.is-dim {
+  opacity: 0.62;
+}
+.bgc-integration-row.is-dim:hover {
+  opacity: 0.92;
+  border-color: var(--border-hover);
+}
+
+/* ================================================================
+   TEMPLATE 08 — LIVE SYNC INBOX, CALENDAR & HOURLY TIMELINE
+   ================================================================ */
+.bgc-inbox-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 140ms ease, opacity 140ms ease;
+}
+
+.bgc-inbox-item:hover {
+  border-color: var(--border-hover);
+}
+
+.bgc-inbox-item.is-aged {
+  opacity: 0.65;
+}
+
+.bgc-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.bgc-cal-head {
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
+.bgc-cal-day {
+  padding: 6px 2px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  position: relative;
+}
+
+.bgc-cal-day:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-cal-day.is-today {
+  background: var(--seg-active);
+  color: var(--text-primary);
+  font-weight: 600;
+  border: 1px solid var(--border-hover);
+}
+
+.bgc-cal-day.has-dot::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--cyan);
+}
+
+.bgc-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bgc-time-slot {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.bgc-time-block {
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left-width: 3px;
+  background: var(--surface-well);
+}
+
+.bgc-tone-emerald { border-left-color: var(--emerald); }
+.bgc-tone-gold { border-left-color: var(--gold); }
+.bgc-tone-violet { border-left-color: var(--violet); }
+.bgc-tone-cyan { border-left-color: var(--cyan); }
+
+/* ================================================================
+   TEMPLATE 09 — MULTI-VIEW BOARD (4x2 CARDS / KANBAN / GANTT)
+   ================================================================ */
+.bgc-kanban {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.bgc-kanban-col {
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  border-top-width: 2px;
+  background: var(--strip-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bgc-kanban-col-backlog { border-top-color: var(--text-muted); }
+.bgc-kanban-col-active { border-top-color: var(--cyan); }
+.bgc-kanban-col-review { border-top-color: var(--gold); }
+.bgc-kanban-col-done { border-top-color: var(--emerald); }
+
+.bgc-task-card {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.bgc-task-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.bgc-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+}
+
+.bgc-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-elevated);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bgc-avatar + .bgc-avatar {
+  margin-left: -6px;
+}
+
+/* Gantt Roadmap Grid */
+.bgc-gantt-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--row-divider);
+}
+
+.bgc-gantt-track {
+  position: relative;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(100% / 6 - 1px),
+      var(--grid-line) calc(100% / 6 - 1px),
+      var(--grid-line) calc(100% / 6)
+    ),
+    var(--surface-well);
+  border: 1px solid var(--border-subtle);
+}
+
+.bgc-gantt-bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 6px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-card);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.bgc-gantt-1 { left: 4%; width: 42%; background: var(--violet-soft); color: var(--violet-text); border-color: rgba(139, 92, 246, 0.4); }
+.bgc-gantt-2 { left: 22%; width: 46%; background: var(--cyan-soft); color: var(--cyan); border-color: rgba(56, 189, 248, 0.4); }
+.bgc-gantt-3 { left: 48%; width: 34%; background: var(--gold-soft); color: var(--gold); border-color: rgba(245, 158, 11, 0.4); }
+.bgc-gantt-4 { left: 10%; width: 58%; background: var(--emerald-soft); color: var(--emerald-text); border-color: rgba(34, 197, 94, 0.4); }
+.bgc-gantt-5 { left: 60%; width: 32%; background: var(--seg-active); color: var(--text-primary); }
+
+/* ================================================================
+   TEMPLATE 10 — FACETED DIRECTORY RAIL
+   ================================================================ */
+.bgc-facet-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-footer);
+}
+
+.bgc-facet-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+.bgc-facet-btn:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-facet-btn.is-active {
+  background: var(--seg-active);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ================================================================
+   TOPOLOGY CANVAS STAGE (SHARED BY 01-PRODUCT-HUB)
+   ================================================================ */
+.bgc-topo-stage {
+  position: relative;
+  flex: 1;
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  overflow: hidden;
+}
+
+.bgc-topo-canvas-wrap {
+  position: relative;
+  min-height: 520px;
+}
+
+.bgc-topo-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.bgc-topo-canvas:active {
+  cursor: grabbing;
+}
+
+.bgc-topo-controls {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bgc-topo-legend {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 6;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* ================================================================
+   INTERACTIVE GALLERY SHELL (templates/index.html)
+   ================================================================ */
+.gallery-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gallery-bar {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  z-index: 30;
+}
+
+.gallery-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+}
+
+.gallery-sidebar {
+  padding: 14px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gallery-card {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.gallery-card:hover {
+  border-color: var(--border-hover);
+  background: var(--seg-bg);
+}
+
+.gallery-card.is-active {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+}
+
+.gallery-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #020204;
+}
+
+.gallery-meta-strip {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.gallery-frame-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  overflow: auto;
+  padding: 0;
+}
+
+.gallery-frame-wrap.is-tablet {
+  padding: 18px;
+}
+
+.gallery-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--bg-canvas);
+  transition: width 200ms ease;
+}
+
+.gallery-frame-wrap.is-tablet .gallery-frame {
+  width: 980px;
+  max-width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-popover);
+}
+
+.gallery-cmd-box {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  color: var(--text-secondary);
+  max-width: 440px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .bgc-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .bgc-span-3, .bgc-span-4, .bgc-span-5 { grid-column: span 3; }
+  .bgc-span-6, .bgc-span-8, .bgc-span-12 { grid-column: span 6; }
+  .bgc-kanban { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bgc-workbench-grid,
+  .bgc-topo-stage,
+  .gallery-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .bgc-bento { grid-template-columns: minmax(0, 1fr); }
+  .bgc-span-3, .bgc-span-4, .bgc-span-5, .bgc-span-6, .bgc-span-8, .bgc-span-12 { grid-column: span 1; }
+  .bgc-kanban { grid-template-columns: minmax(0, 1fr); }
+  .bgc-gantt-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bgc-spatial-node { position: static; width: auto; margin: 10px; }
+  .bgc-spatial-hub { position: static; transform: none; margin: 14px auto; }
+  .bgc-alert-toast { position: static; margin: 10px; }
+}

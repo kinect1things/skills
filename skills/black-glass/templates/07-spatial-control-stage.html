@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>07 · Spatial Control Stage — Black Glass Console</title>
+  <link rel="stylesheet" href="../references/tokens-and-themes.css" />
+  <link rel="stylesheet" href="../references/widgets.css" />
+  <script defer src="../references/black-glass-runtime.js"></script>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="blueprint" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">SPATIAL STAGE</span>
+        <nav class="bgc-row bgc-hide-sm" aria-label="Spatial views">
+          <button type="button" class="bgc-btn bgc-btn-sm">Rooms</button>
+          <button type="button" class="bgc-btn bgc-btn-ghost bgc-btn-sm">Services</button>
+          <button type="button" class="bgc-btn bgc-btn-ghost bgc-btn-sm">Relays</button>
+        </nav>
+      </div>
+      <div class="bgc-topbar-group">
+        <button type="button" class="bgc-btn bgc-btn-sm" data-cmdk-open="true">⌘K</button>
+      </div>
+    </header>
+
+    <main class="bgc-main">
+      <!-- 55/45 ASYMMETRIC SPLIT (Smart Home + Orion + Image 4 Hub & Integrations Stack) -->
+      <section class="bgc-split-55-45">
+        <!-- LEFT 55%: Interactive Hub-and-Spoke Spatial Stage with Droste Callout Cards -->
+        <div class="bgc-spatial-canvas">
+          <svg class="bgc-spatial-links" viewBox="0 0 600 460" preserveAspectRatio="none" aria-hidden="true">
+            <line id="spoke-ingress" class="bgc-spoke-line" x1="300" y1="230" x2="112" y2="62" />
+            <line id="spoke-dns" class="bgc-spoke-line" x1="300" y1="230" x2="488" y2="62" />
+            <line id="spoke-zfs" class="bgc-spoke-line" x1="300" y1="230" x2="112" y2="352" />
+            <line id="spoke-thermal" class="bgc-spoke-line" x1="300" y1="230" x2="488" y2="404" />
+          </svg>
+
+          <div class="bgc-spatial-hub glass-lit-amber">
+            <span class="bgc-label">CORE HUB</span>
+            <strong class="bgc-h2">site-01</strong>
+            <span class="mono-data bgc-text-emerald">4 / 4 Linked</span>
+          </div>
+
+          <div class="bgc-spatial-node bgc-snode-tl">
+            <div class="bgc-row-between">
+              <strong class="bgc-h3">Ingress Proxy</strong>
+              <button type="button" class="bgc-switch" role="switch" aria-checked="true" aria-label="Toggle ingress proxy" data-switch="true" data-switch-label="sw-ingress" data-switch-spoke="spoke-ingress"></button>
+            </div>
+            <div class="mono-data bgc-secondary">Edge · <span id="sw-ingress">Active</span></div>
+          </div>
+
+          <div class="bgc-spatial-node bgc-snode-tr">
+            <div class="bgc-row-between">
+              <strong class="bgc-h3">DNS Filter</strong>
+              <button type="button" class="bgc-switch" role="switch" aria-checked="true" aria-label="Toggle DNS filter" data-switch="true" data-switch-label="sw-dns" data-switch-spoke="spoke-dns"></button>
+            </div>
+            <div class="mono-data bgc-secondary">28.4% blocked · <span id="sw-dns">Active</span></div>
+          </div>
+
+          <div class="bgc-spatial-node bgc-snode-bl">
+            <div class="bgc-row-between">
+              <strong class="bgc-h3">Storage Mirror</strong>
+              <button type="button" class="bgc-switch" role="switch" aria-checked="true" aria-label="Toggle storage mirror" data-switch="true" data-switch-label="sw-zfs" data-switch-spoke="spoke-zfs"></button>
+            </div>
+            <div class="mono-data bgc-secondary">ZFS Sync · <span id="sw-zfs">Active</span></div>
+          </div>
+
+          <div class="bgc-spatial-node bgc-snode-br">
+            <div class="bgc-row-between">
+              <strong class="bgc-h3">Rack Thermal</strong>
+              <span class="mono-data bgc-text-cyan">27°C</span>
+            </div>
+            <div class="mono-data bgc-secondary">Intake nominal</div>
+          </div>
+
+          <div class="bgc-alert-toast" role="status">
+            <span class="bgc-dot bgc-dot-crimson"></span>
+            <div>
+              <strong>Sensor 04 · Signal Drift</strong>
+              <div class="bgc-muted">Lease shifted on VLAN 20</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 45%: Peak Capsule Bar Chart + Metric Pair + Depth-Fading Connected Services -->
+        <div class="bgc-col-lg">
+          <section class="bgc-card bgc-col">
+            <div class="bgc-row-between bgc-wrap">
+              <div>
+                <h1 class="bgc-h2">Power Draw</h1>
+                <p class="bgc-sub">Peak-highlighted interval consumption across rack PDUs.</p>
+              </div>
+              <div class="bgc-seg">
+                <button type="button" class="bgc-seg-btn is-active" data-range-group="sp-pow" data-chart-target="sp-bar-chart" data-chart-preset='{"tone":"cyan","peakTone":"emerald","labels":["09:00","10:00","11:00","12:00","13:00","14:00","15:00"],"values":[380,415,512,468,440,485,430]}'>Day</button>
+                <button type="button" class="bgc-seg-btn" data-range-group="sp-pow" data-chart-target="sp-bar-chart" data-chart-preset='{"tone":"violet","peakTone":"gold","labels":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"values":[420,448,462,534,490,395,410]}'>Week</button>
+                <button type="button" class="bgc-seg-btn" data-range-group="sp-pow" data-chart-target="sp-bar-chart" data-chart-preset='{"tone":"cyan","peakTone":"emerald","labels":["W1","W2","W3","W4"],"values":[430,475,498,460]}'>Month</button>
+              </div>
+            </div>
+            <div class="bgc-droste-frame">
+              <div class="bgc-droste-body">
+                <div id="sp-bar-chart" class="bgc-chart-host bgc-chart-host-sm" data-chart="capsule-bars" data-chart-config='{"tone":"cyan","peakTone":"emerald","labels":["09:00","10:00","11:00","12:00","13:00","14:00","15:00"],"values":[380,415,512,468,440,485,430]}'></div>
+              </div>
+            </div>
+            <div class="bgc-grid-2">
+              <div class="bgc-well bgc-col">
+                <span class="bgc-label">Est. Monthly</span>
+                <strong class="bgc-big-num">765.8 kWh</strong>
+              </div>
+              <div class="bgc-well bgc-col">
+                <span class="bgc-label">Current Load</span>
+                <strong class="bgc-big-num bgc-text-emerald">412 W</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Connected Integrations Stack (Image 4 Warm Top-Rim Active Row + Depth Fade) -->
+          <section class="bgc-card bgc-col">
+            <div class="bgc-row-between">
+              <h2 class="bgc-h2">Connected Bridges</h2>
+              <span class="bgc-count">3 Active</span>
+            </div>
+            <div class="bgc-integration-stack">
+              <div class="bgc-integration-row glass-lit-amber">
+                <div>
+                  <strong class="bgc-h3">Telemetry Relay</strong>
+                  <div class="bgc-muted">Streaming signed metrics over TLS 1.3</div>
+                </div>
+                <span class="bgc-delta bgc-delta-warn">Connected</span>
+              </div>
+              <div class="bgc-integration-row">
+                <div>
+                  <strong class="bgc-h3">OIDC Directory</strong>
+                  <div class="bgc-muted">Passkey session assertions active</div>
+                </div>
+                <span class="bgc-delta bgc-delta-up">Connected</span>
+              </div>
+              <div class="bgc-integration-row is-dim">
+                <div>
+                  <strong class="bgc-h3">Offsite Snapshot</strong>
+                  <div class="bgc-muted">Next encrypted sync at 02:00 UTC</div>
+                </div>
+                <span class="bgc-delta bgc-delta-neutral">Standby</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="console-footer bgc-footer">
+      <span>07 · Spatial Control Stage · 55/45 Canvas + Live Toggles</span>
+      <span>Zero External Canvas Libs</span>
+    </footer>
+  </div>
+</body>
+</html>

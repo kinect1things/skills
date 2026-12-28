@@ -1,0 +1,4362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>08 · Operations Schedule — Black Glass Console</title>
+  <style>
+/* SPDX-License-Identifier: MIT */
+/* Black Glass Console — Matte Obsidian & White Transparent Glass Design System (Strict-CSP, Zero-CDN) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root,
+[data-glass="dark"] {
+  color-scheme: dark;
+
+  /* 3-Step Obsidian Surface Ladder (Canvas -> Glass Panel -> Recessed Well) */
+  --bg-canvas: #050507;
+  --surface-base: #050507;
+  --surface-panel: rgba(11, 12, 16, 0.76);
+  --surface-well: rgba(255, 255, 255, 0.032);
+  --surface-elevated: rgba(18, 20, 26, 0.88);
+
+  /* Preserved Core Glass Tokens */
+  --bar-bg: rgba(8, 8, 11, 0.86);
+  --strip-bg: rgba(10, 11, 15, 0.74);
+  --card-bg: rgba(10, 11, 15, 0.74);
+  --card-hover: rgba(18, 20, 26, 0.84);
+  --rail-bg: rgba(8, 9, 12, 0.86);
+  --icon-bg: rgba(255, 255, 255, 0.035);
+
+  /* Hairlines & Optical Speculars */
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-card: rgba(255, 255, 255, 0.10);
+  --border-hover: rgba(255, 255, 255, 0.24);
+  --border-footer: rgba(255, 255, 255, 0.065);
+  --border-dashed: rgba(255, 255, 255, 0.16);
+  --bracket: rgba(255, 255, 255, 0.22);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.92);
+  --shadow-popover: 0 24px 60px -12px rgba(0, 0, 0, 0.88);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --grid-cross: rgba(255, 255, 255, 0.18);
+
+  /* Typography Ink Scale (Zinc) */
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --text-faint: #52525B;
+
+  /* Coordinated Semantic & Chart Accents */
+  --emerald: #22C55E;
+  --emerald-text: #4ADE80;
+  --emerald-soft: rgba(34, 197, 94, 0.14);
+  --cyan: #38BDF8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --gold: #F59E0B;
+  --gold-soft: rgba(245, 158, 11, 0.14);
+  --crimson: #EF4444;
+  --crimson-soft: rgba(239, 68, 68, 0.14);
+  --violet: #8B5CF6;
+  --violet-text: #A78BFA;
+  --violet-soft: rgba(139, 92, 246, 0.18);
+
+  /* Segmented Controls & Interactive States */
+  --seg-bg: rgba(255, 255, 255, 0.04);
+  --seg-active: rgba(255, 255, 255, 0.12);
+  --row-hover: rgba(255, 255, 255, 0.03);
+  --row-divider: rgba(255, 255, 255, 0.048);
+  --track-bg: rgba(255, 255, 255, 0.06);
+  --tooltip-bg: rgba(12, 13, 18, 0.96);
+
+  /* Layout Metrics */
+  --radius-sm: 0.45rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-glass="light"] {
+  color-scheme: light;
+
+  /* Inverted Zinc White Transparent Glass Ladder */
+  --bg-canvas: #F4F4F5;
+  --surface-base: #F4F4F5;
+  --surface-panel: rgba(255, 255, 255, 0.78);
+  --surface-well: rgba(9, 9, 11, 0.036);
+  --surface-elevated: rgba(255, 255, 255, 0.94);
+
+  --bar-bg: rgba(255, 255, 255, 0.82);
+  --strip-bg: rgba(255, 255, 255, 0.76);
+  --card-bg: rgba(255, 255, 255, 0.76);
+  --card-hover: rgba(255, 255, 255, 0.94);
+  --rail-bg: rgba(255, 255, 255, 0.82);
+  --icon-bg: rgba(9, 9, 11, 0.04);
+
+  --border-subtle: rgba(9, 9, 11, 0.09);
+  --border-card: rgba(9, 9, 11, 0.105);
+  --border-hover: rgba(9, 9, 11, 0.25);
+  --border-footer: rgba(9, 9, 11, 0.08);
+  --border-dashed: rgba(9, 9, 11, 0.20);
+  --bracket: rgba(9, 9, 11, 0.22);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow: 0 18px 42px -22px rgba(9, 9, 11, 0.16);
+  --shadow-popover: 0 24px 48px -14px rgba(9, 9, 11, 0.20);
+  --grid-line: rgba(9, 9, 11, 0.055);
+  --grid-cross: rgba(9, 9, 11, 0.18);
+
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --text-faint: #A1A1AA;
+
+  --emerald: #16A34A;
+  --emerald-text: #15803D;
+  --emerald-soft: rgba(22, 163, 74, 0.12);
+  --cyan: #0284C7;
+  --cyan-soft: rgba(2, 132, 199, 0.12);
+  --gold: #D97706;
+  --gold-soft: rgba(217, 119, 6, 0.12);
+  --crimson: #DC2626;
+  --crimson-soft: rgba(220, 38, 38, 0.12);
+  --violet: #7C3AED;
+  --violet-text: #6D28D9;
+  --violet-soft: rgba(124, 58, 237, 0.13);
+
+  --seg-bg: rgba(9, 9, 11, 0.045);
+  --seg-active: #FFFFFF;
+  --row-hover: rgba(9, 9, 11, 0.03);
+  --row-divider: rgba(9, 9, 11, 0.06);
+  --track-bg: rgba(9, 9, 11, 0.07);
+  --tooltip-bg: rgba(255, 255, 255, 0.97);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ================================================================
+   5 SELECTABLE ATMOSPHERIC BACKDROPS
+   Values: topology-horizon (default) | blueprint | matte | dots | horizon | topology
+   ================================================================ */
+.bgc-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 240ms ease, opacity 240ms ease;
+}
+
+.bgc-topo-svg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--text-primary);
+}
+
+[data-bg="topology-horizon"] .bgc-topo-svg,
+[data-bg="topology"] .bgc-topo-svg {
+  display: block;
+}
+
+/* 1. Topology + Horizon (Default Signature Backdrop) */
+[data-glass="dark"][data-bg="topology-horizon"] .bgc-backdrop {
+  background:
+    radial-gradient(ellipse 55% 40% at 15% 10%, rgba(239, 68, 68, 0.11), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 85% 85%, rgba(56, 189, 248, 0.09), transparent 62%),
+    radial-gradient(ellipse 65% 35% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 60%),
+    #040507;
+}
+[data-glass="light"][data-bg="topology-horizon"] .bgc-backdrop {
+  background:
+    radial-gradient(ellipse 55% 40% at 15% 10%, rgba(220, 38, 38, 0.075), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 85% 85%, rgba(2, 132, 199, 0.095), transparent 62%),
+    linear-gradient(180deg, #F8FAFC 0%, #EAEEF5 100%);
+}
+
+/* 2. Blueprint — Precision Architectural Grid + Crosshair Intersections */
+[data-glass="dark"][data-bg="blueprint"] .bgc-backdrop {
+  background-color: #050507;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 50% -6%, rgba(139, 92, 246, 0.12), transparent 64%),
+    radial-gradient(ellipse 45% 35% at 82% 88%, rgba(245, 158, 11, 0.08), transparent 62%),
+    radial-gradient(circle at 0 0, var(--grid-cross) 1px, transparent 1.4px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 48px 48px;
+}
+[data-glass="light"][data-bg="blueprint"] .bgc-backdrop {
+  background-color: #F3F4F7;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 50% -6%, rgba(124, 58, 237, 0.075), transparent 64%),
+    radial-gradient(circle at 0 0, var(--grid-cross) 1px, transparent 1.4px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px, 48px 48px;
+}
+
+/* 3. Matte — Pure Matte Obsidian / Alabaster + Whisper Zenith Bloom */
+[data-glass="dark"][data-bg="matte"] .bgc-backdrop {
+  background: radial-gradient(ellipse 75% 42% at 50% -12%, rgba(255, 255, 255, 0.055), transparent 68%), #050507;
+}
+[data-glass="light"][data-bg="matte"] .bgc-backdrop {
+  background: radial-gradient(ellipse 75% 42% at 50% -12%, rgba(255, 255, 255, 1), transparent 68%), #EFF1F5;
+}
+
+/* 4. Dots — Calibration Dot Matrix */
+[data-glass="dark"][data-bg="dots"] .bgc-backdrop {
+  background-color: #050507;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px;
+}
+[data-glass="light"][data-bg="dots"] .bgc-backdrop {
+  background-color: #F2F4F8;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.9), transparent 65%),
+    radial-gradient(rgba(9, 9, 11, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px;
+}
+
+/* 5. Horizon — Deep Cosmos Amber & Cool Edge Light */
+[data-glass="dark"][data-bg="horizon"] .bgc-backdrop {
+  background:
+    radial-gradient(ellipse 55% 40% at 15% 12%, rgba(245, 158, 11, 0.11), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 85% 85%, rgba(56, 189, 248, 0.09), transparent 62%),
+    radial-gradient(ellipse 65% 35% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 60%),
+    #040507;
+}
+[data-glass="light"][data-bg="horizon"] .bgc-backdrop {
+  background:
+    radial-gradient(ellipse 55% 40% at 15% 12%, rgba(217, 119, 6, 0.08), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 85% 85%, rgba(2, 132, 199, 0.10), transparent 62%),
+    linear-gradient(180deg, #F8FAFC 0%, #EAEEF5 100%);
+}
+
+/* 6. Topology — Pure Concentric Arcs Over Matte */
+[data-glass="dark"][data-bg="topology"] .bgc-backdrop {
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.035), transparent 65%), #050507;
+}
+[data-glass="light"][data-bg="topology"] .bgc-backdrop {
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.95), transparent 65%), #EFF2F6;
+}
+
+/* ================================================================
+   FROSTED GLASS SURFACES & 3D OPTICAL TILES (PROTECTED PRIMITIVES)
+   ================================================================ */
+.console-topbar {
+  background: var(--bar-bg);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.console-strip {
+  background: var(--strip-bg);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--specular);
+}
+
+.console-rail {
+  background: var(--rail-bg);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.console-footer {
+  background: var(--bar-bg);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.console-popover {
+  background: var(--bar-bg);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--specular), var(--shadow-popover);
+}
+
+.popover-tile {
+  border: 1px solid var(--border-subtle);
+  background: var(--seg-bg);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.popover-tile:hover {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+}
+
+/* Luminous Hairline Band Dividers */
+.band-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 0;
+}
+.band-divider::before,
+.band-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+[data-glass="dark"] .band-divider::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 70%, rgba(239, 68, 68, 0.38) 100%);
+}
+[data-glass="dark"] .band-divider::after {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.38) 0%, rgba(255, 255, 255, 0.14) 30%, transparent 100%);
+}
+[data-glass="light"] .band-divider::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(9, 9, 11, 0.14) 70%, rgba(220, 38, 38, 0.35) 100%);
+}
+[data-glass="light"] .band-divider::after {
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.35) 0%, rgba(9, 9, 11, 0.14) 30%, transparent 100%);
+}
+.band-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 3D Perspective Stage & Machined Optical-Glass Tile */
+.bookmarks-stage {
+  perspective: 1200px;
+}
+
+.hud-module {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  border: 1px solid var(--border-card);
+  border-bottom-color: rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 20px 44px -18px rgba(0, 0, 0, 0.92),
+    0 6px 14px -6px rgba(0, 0, 0, 0.65);
+  border-radius: var(--radius-lg);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 220ms ease;
+  overflow: hidden;
+}
+
+[data-glass="light"] .hud-module {
+  border-bottom-color: rgba(9, 9, 11, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 0 rgba(9, 9, 11, 0.08),
+    0 20px 38px -18px rgba(9, 9, 11, 0.20),
+    0 4px 10px -4px rgba(9, 9, 11, 0.08);
+}
+
+.hud-module::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.09), transparent 65%);
+}
+[data-glass="light"] .hud-module::after {
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.65), transparent 65%);
+}
+.hud-module:hover::after {
+  opacity: 1;
+}
+
+.hud-module:hover {
+  background: var(--card-hover);
+  border-color: var(--border-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.55),
+    0 28px 58px -16px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+[data-glass="light"] .hud-module:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(9, 9, 11, 0.10),
+    0 26px 46px -16px rgba(9, 9, 11, 0.24);
+}
+
+/* Directional Top-Rim Horizon Light-Spill (Restrained Specular Beam, Zero Neon Glow) */
+.glass-lit-amber,
+.glass-lit-ice,
+.glass-lit-violet,
+.glass-lit-emerald {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-lit-amber::before,
+.glass-lit-ice::before,
+.glass-lit-violet::before,
+.glass-lit-emerald::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glass-lit-amber::before {
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.78), transparent);
+}
+.glass-lit-ice::before {
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.78), transparent);
+}
+.glass-lit-violet::before {
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.80), transparent);
+}
+.glass-lit-emerald::before {
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.78), transparent);
+}
+
+[data-glass="dark"] .glass-lit-amber {
+  background-image: radial-gradient(ellipse 65% 42% at 50% -18%, rgba(245, 158, 11, 0.16), transparent 72%);
+}
+[data-glass="dark"] .glass-lit-ice {
+  background-image: radial-gradient(ellipse 65% 42% at 50% -18%, rgba(56, 189, 248, 0.15), transparent 72%);
+}
+[data-glass="dark"] .glass-lit-violet {
+  background-image: radial-gradient(ellipse 65% 42% at 50% -18%, rgba(139, 92, 246, 0.18), transparent 72%);
+}
+[data-glass="dark"] .glass-lit-emerald {
+  background-image: radial-gradient(ellipse 65% 42% at 50% -18%, rgba(34, 197, 94, 0.15), transparent 72%);
+}
+
+[data-glass="light"] .glass-lit-amber {
+  background-image: radial-gradient(ellipse 65% 42% at 50% -18%, rgba(217, 119, 6, 0.10), transparent 72%);
+}
+[data-glass="light"] .glass-lit-ice {
+  background-image: radial-gradient(ellipse 65% 42% at 50% -18%, rgba(2, 132, 199, 0.10), transparent 72%);
+}
+[data-glass="light"] .glass-lit-violet {
+  background-image: radial-gradient(ellipse 65% 42% at 50% -18%, rgba(124, 58, 237, 0.10), transparent 72%);
+}
+[data-glass="light"] .glass-lit-emerald {
+  background-image: radial-gradient(ellipse 65% 42% at 50% -18%, rgba(22, 163, 74, 0.10), transparent 72%);
+}
+
+/* Precision Inner Corner Registration Brackets */
+.brk {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  z-index: 2;
+}
+.brk-tl { top: 8px; left: 8px; border-top: 1px solid var(--bracket); border-left: 1px solid var(--bracket); }
+.brk-tr { top: 8px; right: 8px; border-top: 1px solid var(--bracket); border-right: 1px solid var(--bracket); }
+.brk-bl { bottom: 8px; left: 8px; border-bottom: 1px solid var(--bracket); border-left: 1px solid var(--bracket); }
+.brk-br { bottom: 8px; right: 8px; border-bottom: 1px solid var(--bracket); border-right: 1px solid var(--bracket); }
+
+.hud-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--icon-bg);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.hud-module:hover .hud-icon {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+.kpi-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+.kpi-clock {
+  border-top: 1px solid rgba(52, 211, 153, 0.45);
+}
+
+.mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Slim Scrollbars */
+.activity-scroll::-webkit-scrollbar,
+.bgc-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.activity-scroll::-webkit-scrollbar-track,
+.bgc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.activity-scroll::-webkit-scrollbar-thumb,
+.bgc-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+.activity-scroll::-webkit-scrollbar-thumb:hover,
+.bgc-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+[data-glass="light"] .activity-scroll::-webkit-scrollbar-thumb,
+[data-glass="light"] .bgc-scroll::-webkit-scrollbar-thumb {
+  background: rgba(9, 9, 11, 0.16);
+}
+
+.activity-body tr + tr {
+  border-top: 1px solid var(--row-divider);
+}
+
+/* ================================================================
+   ZERO-CDN SHELL & LAYOUT PRIMITIVES
+   ================================================================ */
+.bgc-app {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.bgc-app-locked {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bgc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.bgc-topbar-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bgc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.bgc-body {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.bgc-rail {
+  width: 228px;
+  flex-shrink: 0;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bgc-rail-slim {
+  width: 60px;
+  flex-shrink: 0;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bgc-rail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.bgc-rail-slim .bgc-rail-group {
+  align-items: center;
+}
+
+.bgc-nav-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  text-align: left;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.bgc-nav-item:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-nav-item.is-active {
+  background: var(--seg-active);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Glowing Edge Active Notch (Mined From Asset Command Rail) */
+.bgc-nav-item.is-active.bgc-edge-notch::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+}
+
+.bgc-nav-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.bgc-nav-icon-btn:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-nav-icon-btn.is-active {
+  background: var(--seg-active);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.bgc-main {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bgc-footer {
+  position: relative;
+  z-index: 20;
+  height: 36px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Responsive Grid Helpers */
+.bgc-grid { display: grid; gap: 16px; }
+.bgc-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bgc-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bgc-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.bgc-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.bgc-split-70-30 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(260px, 3fr); gap: 16px; }
+.bgc-split-60-40 { display: grid; grid-template-columns: minmax(0, 6fr) minmax(300px, 4fr); gap: 16px; }
+.bgc-split-55-45 { display: grid; grid-template-columns: minmax(0, 55fr) minmax(320px, 45fr); gap: 16px; }
+.bgc-split-30-70 { display: grid; grid-template-columns: minmax(250px, 280px) minmax(0, 1fr); gap: 16px; }
+.bgc-split-fleet { display: grid; grid-template-columns: minmax(240px, 270px) minmax(0, 1fr) minmax(250px, 290px); gap: 16px; }
+
+.bgc-card {
+  position: relative;
+  background: var(--strip-bg);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--specular);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+
+.bgc-card-tight {
+  padding: 14px 16px;
+}
+
+.bgc-well {
+  background: var(--surface-well);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+/* Monochrome Frosted-Glass Buttons & Controls (Zero Neon Glow) */
+.bgc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--seg-bg);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.bgc-btn:hover {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+}
+
+.bgc-btn-primary {
+  background: var(--text-primary);
+  color: var(--bg-canvas);
+  border-color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bgc-btn-primary:hover {
+  background: var(--text-primary);
+  opacity: 0.9;
+}
+
+.bgc-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.bgc-btn-ghost:hover {
+  background: var(--seg-bg);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.bgc-btn-danger {
+  border-color: rgba(239, 68, 68, 0.36);
+  background: var(--crimson-soft);
+  color: var(--crimson);
+}
+
+.bgc-btn-danger:hover {
+  border-color: var(--crimson);
+}
+
+.bgc-btn-sm {
+  padding: 4px 9px;
+  font-size: 11.5px;
+}
+
+.bgc-btn-full {
+  width: 100%;
+}
+
+.bgc-link {
+  color: var(--text-secondary);
+  transition: color 140ms ease;
+}
+.bgc-link:hover {
+  color: var(--text-primary);
+}
+
+/* Inputs & Search Bars */
+.bgc-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  color: var(--text-secondary);
+}
+
+.bgc-input-wrap:focus-within {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.bgc-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.bgc-input::placeholder {
+  color: var(--text-muted);
+}
+
+.bgc-field {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.bgc-field:focus {
+  border-color: var(--border-hover);
+  outline: none;
+}
+
+.bgc-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--seg-bg);
+  color: var(--text-muted);
+}
+
+/* Segmented Controls & Underline Tabs */
+.bgc-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--seg-bg);
+}
+
+.bgc-seg-btn {
+  padding: 4px 10px;
+  border-radius: calc(var(--radius-sm) - 2px);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.bgc-seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.bgc-seg-btn.is-active {
+  background: var(--seg-active);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bgc-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bgc-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 2px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  transition: color 140ms ease;
+}
+
+.bgc-tab:hover {
+  color: var(--text-primary);
+}
+
+.bgc-tab.is-active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bgc-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 999px;
+}
+
+.bgc-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--seg-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+/* Status Dots & Restraint Delta Pills */
+.bgc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+  background: var(--text-muted);
+}
+.bgc-dot-emerald { background: var(--emerald); }
+.bgc-dot-cyan { background: var(--cyan); }
+.bgc-dot-gold { background: var(--gold); }
+.bgc-dot-crimson { background: var(--crimson); }
+.bgc-dot-violet { background: var(--violet); }
+
+.bgc-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bgc-delta-up { background: var(--emerald-soft); color: var(--emerald-text); }
+.bgc-delta-down { background: var(--crimson-soft); color: var(--crimson); }
+.bgc-delta-warn { background: var(--gold-soft); color: var(--gold); }
+.bgc-delta-info { background: var(--cyan-soft); color: var(--cyan); }
+.bgc-delta-violet { background: var(--violet-soft); color: var(--violet-text); }
+.bgc-delta-neutral { background: var(--seg-bg); color: var(--text-secondary); }
+
+/* Clean Typography Utilities */
+.bgc-h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.bgc-h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.bgc-h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: -0.005em; }
+.bgc-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.bgc-sub { margin: 0; font-size: 12px; color: var(--text-secondary); }
+.bgc-muted { color: var(--text-muted); }
+.bgc-secondary { color: var(--text-secondary); }
+.bgc-text-emerald { color: var(--emerald-text); }
+.bgc-text-cyan { color: var(--cyan); }
+.bgc-text-gold { color: var(--gold); }
+.bgc-text-crimson { color: var(--crimson); }
+.bgc-text-violet { color: var(--violet-text); }
+
+.bgc-big-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.bgc-hero-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.bgc-row { display: flex; align-items: center; gap: 10px; }
+.bgc-row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bgc-col { display: flex; flex-direction: column; gap: 8px; }
+.bgc-col-lg { display: flex; flex-direction: column; gap: 16px; }
+.bgc-wrap { flex-wrap: wrap; }
+.bgc-grow { flex: 1; min-width: 0; }
+.bgc-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bgc-hidden { display: none !important; }
+
+/* Enterprise Tables */
+.bgc-table-wrap {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.bgc-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.bgc-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 9px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bar-bg);
+  border-bottom: 1px solid var(--border-footer);
+  white-space: nowrap;
+}
+
+.bgc-table tbody td {
+  padding: 10px 14px;
+  border-top: 1px solid var(--row-divider);
+  vertical-align: middle;
+}
+
+.bgc-table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.bgc-table tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.bgc-num-col {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Menus & Slide-Over Drawers */
+.bgc-menu-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.bgc-popover-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  z-index: 60;
+}
+
+.bgc-popover-menu-left {
+  left: 0;
+  right: auto;
+}
+
+.bgc-popover-wide {
+  width: 380px;
+  max-width: 92vw;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+}
+
+.bgc-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.bgc-menu-item:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-menu-sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--border-footer);
+}
+
+.bgc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bgc-drawer {
+  width: 420px;
+  max-width: 94vw;
+  height: 100%;
+  background: var(--bar-bg);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border-left: 1px solid var(--border-card);
+  box-shadow: var(--shadow-popover);
+  display: flex;
+  flex-direction: column;
+}
+
+.bgc-drawer-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bgc-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bgc-drawer-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Global Cmd+K Command Palette */
+.bgc-cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+}
+
+.bgc-cmdk-panel {
+  width: 560px;
+  max-width: 92vw;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-hover);
+  background: var(--bar-bg);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  box-shadow: var(--specular), 0 32px 80px -16px rgba(0, 0, 0, 0.92);
+}
+
+.bgc-cmdk-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bgc-cmdk-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bgc-cmdk-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.bgc-cmdk-item:hover,
+.bgc-cmdk-item.is-selected {
+  background: var(--seg-active);
+  color: var(--text-primary);
+}
+
+.bgc-cmdk-foot {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border-footer);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .bgc-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bgc-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bgc-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bgc-split-70-30,
+  .bgc-split-60-40,
+  .bgc-split-55-45,
+  .bgc-split-30-70,
+  .bgc-split-fleet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bgc-app-locked {
+    height: auto;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .bgc-body { flex-direction: column; }
+  .bgc-rail,
+  .bgc-rail-slim {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 10px 12px;
+  }
+  .bgc-grid-2,
+  .bgc-grid-3,
+  .bgc-grid-4,
+  .bgc-grid-5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bgc-hide-sm { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* SPDX-License-Identifier: MIT */
+/* Black Glass Console — Chart, Bento, Spatial, Board, Schedule & Gallery Widgets (Strict-CSP) */
+
+/* ================================================================
+   DROSTE SELF-SIMILAR MICRO-FRAMES (RECURSIVE SCALE GRAMMAR)
+   Nested hairline frames with stepped opacity lips — zero muddy
+   double backdrop-filter compositing.
+   ================================================================ */
+.bgc-droste-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+[data-glass="light"] .bgc-droste-frame {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.bgc-droste-head {
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--border-footer);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bgc-droste-body {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Receding recursive depth stack (card-in-card Droste trail) */
+.bgc-droste-stack {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.bgc-droste-stack::before,
+.bgc-droste-stack::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: 12px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-top: none;
+  background: var(--surface-well);
+  pointer-events: none;
+}
+
+.bgc-droste-stack::after {
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  opacity: 0.55;
+}
+
+.bgc-droste-nested {
+  position: relative;
+  z-index: 2;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Edge-bridging floating entity chip (Image 3 SOL/MATIC motif) */
+.bgc-droste-bridge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  background: var(--surface-elevated);
+  box-shadow: var(--specular), 0 8px 20px -10px rgba(0, 0, 0, 0.8);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+/* Droste Orbital Ring Widget (Image 4 Crew / Agent Orbit Motif) */
+.bgc-orbital-stage {
+  position: relative;
+  height: 124px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.12), transparent 56%),
+    var(--surface-well);
+  overflow: hidden;
+}
+
+.bgc-orbital-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  border: 1px dashed var(--border-subtle);
+  pointer-events: none;
+}
+
+.bgc-orbital-ring-sm { width: 76px; height: 76px; }
+.bgc-orbital-ring-lg { width: 136px; height: 136px; }
+
+.bgc-orbital-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hover);
+  background: var(--surface-elevated);
+  box-shadow: var(--specular), 0 0 24px rgba(139, 92, 246, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 3;
+}
+
+.bgc-orbital-sat {
+  position: absolute;
+  z-index: 4;
+}
+.bgc-sat-1 { top: 14px; left: 26%; }
+.bgc-sat-2 { top: 14px; right: 26%; }
+.bgc-sat-3 { bottom: 14px; left: 20%; }
+.bgc-sat-4 { bottom: 14px; right: 20%; }
+
+/* Droste Illuminated Keycap Matrix Backdrop (Image 4 Command Strip Motif) */
+.bgc-keycap-stage {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(245, 158, 11, 0.14), transparent 70%),
+    var(--surface-well);
+  overflow: hidden;
+}
+
+.bgc-keycap-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 10px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.bgc-keycap {
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.bgc-keycap-lit {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--text-primary);
+}
+
+/* Bento Card Focus Modal (Live Expand Cue) */
+.bgc-focus-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.bgc-focus-modal {
+  width: 680px;
+  max-width: 94vw;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-hover);
+  background: var(--bar-bg);
+  box-shadow: var(--specular), 0 36px 90px -18px rgba(0, 0, 0, 0.94);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Hub-and-Spoke Radial SVG Connector Lines (Template 07) */
+.bgc-spatial-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bgc-spoke-line {
+  stroke: var(--gold);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+  opacity: 0.62;
+  transition: opacity 200ms ease, stroke 200ms ease;
+}
+
+.bgc-spoke-line.is-off {
+  stroke: var(--text-faint);
+  opacity: 0.22;
+  stroke-dasharray: 2 6;
+}
+
+/* Vault Active Selection, Sortable Headers, Kanban Move Controls */
+.bgc-vault-card {
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.bgc-vault-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.bgc-vault-card.is-selected {
+  border-color: rgba(245, 158, 11, 0.48);
+  background: var(--card-hover);
+}
+
+.bgc-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.bgc-sort-btn:hover {
+  color: var(--text-primary);
+}
+
+.bgc-kanban-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--row-divider);
+}
+
+.bgc-kanban-step {
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--seg-bg);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.bgc-kanban-step:hover {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.bgc-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ================================================================
+   DECLARATIVE SVG CHART CONTAINERS & FLOATING TOOLTIPS
+   ================================================================ */
+.bgc-chart-host {
+  position: relative;
+  width: 100%;
+  height: 196px;
+}
+
+.bgc-chart-host-sm { height: 132px; }
+.bgc-chart-host-md { height: 224px; }
+.bgc-chart-host-lg { height: 268px; }
+
+[data-chart="sparkline"] { width: 100%; height: 40px; }
+[data-chart="segmented-bar"] { width: 100%; height: 34px; }
+[data-chart="ring-gauge"] { width: 92px; height: 92px; flex-shrink: 0; margin: 0 auto; }
+[data-chart="arc-gauge"] { width: 100%; max-width: 210px; height: 126px; margin: 0 auto; }
+[data-chart="capacity-cells"] { width: 100%; max-width: 224px; height: 54px; }
+[data-chart="diverging-bars"] { width: 100%; height: 146px; }
+[data-chart="radar"] { width: 100%; max-width: 220px; height: 206px; margin: 0 auto; }
+
+.bgc-meter-row [data-chart="segmented-bar"] { height: 16px; }
+
+.bgc-chart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.bgc-chart-tooltip {
+  position: absolute;
+  top: 8px;
+  left: 54px;
+  z-index: 12;
+  min-width: 176px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  background: var(--tooltip-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--specular), var(--shadow-popover);
+  pointer-events: none;
+  font-size: 11px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.bgc-chart-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bgc-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.bgc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bgc-legend-line {
+  width: 14px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--violet-text);
+}
+
+.bgc-legend-line-dashed {
+  width: 14px;
+  height: 0;
+  border-top: 2px dotted var(--text-muted);
+}
+
+.bgc-legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.bgc-swatch-violet { background: var(--violet-text); }
+.bgc-swatch-cyan { background: var(--cyan); }
+.bgc-swatch-emerald { background: var(--emerald); }
+.bgc-swatch-gold { background: var(--gold); }
+.bgc-swatch-crimson { background: var(--crimson); }
+.bgc-swatch-hatched {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(167, 139, 250, 0.55),
+    rgba(167, 139, 250, 0.55) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  border: 1px solid rgba(167, 139, 250, 0.5);
+}
+
+/* ================================================================
+   TEMPLATE 01 — PRODUCT HUB TILES & LIVE SIGNALS
+   ================================================================ */
+.bgc-hub-tile {
+  padding: 24px;
+  height: 244px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bgc-hub-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.bgc-hub-desc {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bgc-hub-posture {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.bgc-hub-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-footer);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.bgc-hub-jumps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.bgc-hub-arrow {
+  color: var(--text-muted);
+  transition: color 140ms ease, transform 140ms ease;
+}
+.hud-module:hover .bgc-hub-arrow {
+  color: var(--text-primary);
+  transform: translate(2px, -2px);
+}
+
+.bgc-kpi-tile {
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bgc-kpi-tile-center {
+  text-align: center;
+}
+
+.bgc-kpi-tile-center .bgc-row {
+  justify-content: center;
+}
+
+button.bgc-card {
+  width: 100%;
+  text-align: left;
+}
+
+.bgc-meter-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.bgc-meter-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track-bg);
+  overflow: hidden;
+}
+
+/* ================================================================
+   TEMPLATE 03 — MODULAR BENTO TELEMETRY WALL
+   ================================================================ */
+.bgc-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(110px, auto);
+  gap: 14px;
+}
+
+.bgc-span-3 { grid-column: span 3; }
+.bgc-span-4 { grid-column: span 4; }
+.bgc-span-5 { grid-column: span 5; }
+.bgc-span-6 { grid-column: span 6; }
+.bgc-span-8 { grid-column: span 8; }
+.bgc-span-12 { grid-column: span 12; }
+.bgc-row-2 { grid-row: span 2; }
+
+.bgc-expand-cue {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+.bgc-expand-cue:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.bgc-pulse-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+.bgc-pulse-bar {
+  width: 3px;
+  border-radius: 99px;
+  background: var(--cyan);
+}
+.bgc-pulse-bar-1 { height: 7px; opacity: 0.45; }
+.bgc-pulse-bar-2 { height: 14px; opacity: 0.85; }
+.bgc-pulse-bar-3 { height: 18px; }
+.bgc-pulse-bar-4 { height: 10px; opacity: 0.65; }
+.bgc-pulse-bar-5 { height: 15px; opacity: 0.9; }
+
+.bgc-timeframe-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bgc-timeframe-cell {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-well);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ================================================================
+   TEMPLATE 04 — ASSET COMMAND (DASHED SLOT, DAY STRIP, SPEC CARD)
+   ================================================================ */
+.bgc-dashed-slot {
+  border: 1px dashed var(--border-dashed);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 108px;
+  font-size: 12.5px;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.bgc-dashed-slot:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: var(--surface-well);
+}
+
+.bgc-day-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.bgc-day-pill {
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.bgc-day-pill:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-day-pill.is-active {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.bgc-spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bgc-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--row-divider);
+  font-size: 12px;
+}
+
+.bgc-spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ================================================================
+   TEMPLATE 05 — TELEMETRY WORKBENCH & PROPERTY INSPECTOR
+   ================================================================ */
+.bgc-workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.bgc-inspector-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+}
+
+.bgc-tree-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: left;
+  border: 1px solid transparent;
+}
+
+.bgc-tree-item:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-tree-item.is-selected {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bgc-prop-row {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+/* ================================================================
+   TEMPLATE 06 — MASTER-DETAIL FLEET & ZONE MAP
+   ================================================================ */
+.bgc-entity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 640px;
+}
+
+.bgc-entity-row {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.bgc-entity-row:hover {
+  border-color: var(--border-hover);
+  background: var(--seg-bg);
+}
+
+.bgc-entity-row.is-selected {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+}
+
+.bgc-zone-stage {
+  position: relative;
+  min-height: 290px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.06), transparent 65%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  overflow: hidden;
+}
+
+.bgc-map-pin {
+  position: absolute;
+  padding: 8px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  background: var(--bar-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--specular), 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.bgc-map-pin:hover,
+.bgc-map-pin.is-active {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.bgc-pin-a { top: 18%; left: 10%; }
+.bgc-pin-b { top: 22%; right: 12%; }
+.bgc-pin-c { bottom: 18%; left: 18%; }
+.bgc-pin-d { bottom: 16%; right: 14%; }
+
+/* ================================================================
+   TEMPLATE 07 — SPATIAL STAGE, INTEGRATIONS STACK & TOGGLES
+   ================================================================ */
+.bgc-spatial-canvas {
+  position: relative;
+  min-height: 460px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.08), transparent 46%),
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.05), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  overflow: hidden;
+}
+
+.bgc-spatial-node {
+  position: absolute;
+  width: 176px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  background: var(--bar-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--specular), var(--shadow);
+  z-index: 4;
+}
+
+.bgc-snode-tl { top: 24px; left: 24px; }
+.bgc-snode-tr { top: 24px; right: 24px; }
+.bgc-snode-bl { bottom: 72px; left: 24px; }
+.bgc-snode-br { bottom: 24px; right: 24px; }
+
+.bgc-spatial-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 118px;
+  height: 118px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hover);
+  background: var(--bar-bg);
+  box-shadow: var(--specular), 0 0 42px rgba(245, 158, 11, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  z-index: 4;
+}
+
+.bgc-alert-toast {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(239, 68, 68, 0.36);
+  background: var(--bar-bg);
+  backdrop-filter: blur(18px);
+  font-size: 12px;
+}
+
+/* Crisp Toggle Switch */
+.bgc-switch {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--seg-bg);
+  flex-shrink: 0;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.bgc-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--text-muted);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.bgc-switch[aria-checked="true"] {
+  background: var(--emerald-soft);
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.bgc-switch[aria-checked="true"]::after {
+  transform: translateX(15px);
+  background: var(--emerald-text);
+}
+
+/* Depth-Fade Connected Integrations Stack (Image 4) */
+.bgc-integration-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bgc-integration-row {
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+.bgc-integration-row.is-dim {
+  opacity: 0.62;
+}
+.bgc-integration-row.is-dim:hover {
+  opacity: 0.92;
+  border-color: var(--border-hover);
+}
+
+/* ================================================================
+   TEMPLATE 08 — LIVE SYNC INBOX, CALENDAR & HOURLY TIMELINE
+   ================================================================ */
+.bgc-inbox-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 140ms ease, opacity 140ms ease;
+}
+
+.bgc-inbox-item:hover {
+  border-color: var(--border-hover);
+}
+
+.bgc-inbox-item.is-aged {
+  opacity: 0.65;
+}
+
+.bgc-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.bgc-cal-head {
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
+.bgc-cal-day {
+  padding: 6px 2px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  position: relative;
+}
+
+.bgc-cal-day:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-cal-day.is-today {
+  background: var(--seg-active);
+  color: var(--text-primary);
+  font-weight: 600;
+  border: 1px solid var(--border-hover);
+}
+
+.bgc-cal-day.has-dot::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--cyan);
+}
+
+.bgc-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bgc-time-slot {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.bgc-time-block {
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left-width: 3px;
+  background: var(--surface-well);
+}
+
+.bgc-tone-emerald { border-left-color: var(--emerald); }
+.bgc-tone-gold { border-left-color: var(--gold); }
+.bgc-tone-violet { border-left-color: var(--violet); }
+.bgc-tone-cyan { border-left-color: var(--cyan); }
+
+/* ================================================================
+   TEMPLATE 09 — MULTI-VIEW BOARD (4x2 CARDS / KANBAN / GANTT)
+   ================================================================ */
+.bgc-kanban {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.bgc-kanban-col {
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  border-top-width: 2px;
+  background: var(--strip-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bgc-kanban-col-backlog { border-top-color: var(--text-muted); }
+.bgc-kanban-col-active { border-top-color: var(--cyan); }
+.bgc-kanban-col-review { border-top-color: var(--gold); }
+.bgc-kanban-col-done { border-top-color: var(--emerald); }
+
+.bgc-task-card {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.bgc-task-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.bgc-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+}
+
+.bgc-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--surface-elevated);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bgc-avatar + .bgc-avatar {
+  margin-left: -6px;
+}
+
+/* Gantt Roadmap Grid */
+.bgc-gantt-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--row-divider);
+}
+
+.bgc-gantt-track {
+  position: relative;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(100% / 6 - 1px),
+      var(--grid-line) calc(100% / 6 - 1px),
+      var(--grid-line) calc(100% / 6)
+    ),
+    var(--surface-well);
+  border: 1px solid var(--border-subtle);
+}
+
+.bgc-gantt-bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 6px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-card);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.bgc-gantt-1 { left: 4%; width: 42%; background: var(--violet-soft); color: var(--violet-text); border-color: rgba(139, 92, 246, 0.4); }
+.bgc-gantt-2 { left: 22%; width: 46%; background: var(--cyan-soft); color: var(--cyan); border-color: rgba(56, 189, 248, 0.4); }
+.bgc-gantt-3 { left: 48%; width: 34%; background: var(--gold-soft); color: var(--gold); border-color: rgba(245, 158, 11, 0.4); }
+.bgc-gantt-4 { left: 10%; width: 58%; background: var(--emerald-soft); color: var(--emerald-text); border-color: rgba(34, 197, 94, 0.4); }
+.bgc-gantt-5 { left: 60%; width: 32%; background: var(--seg-active); color: var(--text-primary); }
+
+/* ================================================================
+   TEMPLATE 10 — FACETED DIRECTORY RAIL
+   ================================================================ */
+.bgc-facet-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-footer);
+}
+
+.bgc-facet-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+.bgc-facet-btn:hover {
+  background: var(--seg-bg);
+  color: var(--text-primary);
+}
+
+.bgc-facet-btn.is-active {
+  background: var(--seg-active);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ================================================================
+   TOPOLOGY CANVAS STAGE (SHARED BY 01-PRODUCT-HUB)
+   ================================================================ */
+.bgc-topo-stage {
+  position: relative;
+  flex: 1;
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  overflow: hidden;
+}
+
+.bgc-topo-canvas-wrap {
+  position: relative;
+  min-height: 520px;
+}
+
+.bgc-topo-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.bgc-topo-canvas:active {
+  cursor: grabbing;
+}
+
+.bgc-topo-controls {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bgc-topo-legend {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 6;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* ================================================================
+   INTERACTIVE GALLERY SHELL (templates/index.html)
+   ================================================================ */
+.gallery-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gallery-bar {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  z-index: 30;
+}
+
+.gallery-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+}
+
+.gallery-sidebar {
+  padding: 14px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gallery-card {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.gallery-card:hover {
+  border-color: var(--border-hover);
+  background: var(--seg-bg);
+}
+
+.gallery-card.is-active {
+  background: var(--seg-active);
+  border-color: var(--border-hover);
+}
+
+.gallery-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #020204;
+}
+
+.gallery-meta-strip {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.gallery-frame-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  overflow: auto;
+  padding: 0;
+}
+
+.gallery-frame-wrap.is-tablet {
+  padding: 18px;
+}
+
+.gallery-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--bg-canvas);
+  transition: width 200ms ease;
+}
+
+.gallery-frame-wrap.is-tablet .gallery-frame {
+  width: 980px;
+  max-width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-popover);
+}
+
+.gallery-cmd-box {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-well);
+  color: var(--text-secondary);
+  max-width: 440px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .bgc-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .bgc-span-3, .bgc-span-4, .bgc-span-5 { grid-column: span 3; }
+  .bgc-span-6, .bgc-span-8, .bgc-span-12 { grid-column: span 6; }
+  .bgc-kanban { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bgc-workbench-grid,
+  .bgc-topo-stage,
+  .gallery-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .bgc-bento { grid-template-columns: minmax(0, 1fr); }
+  .bgc-span-3, .bgc-span-4, .bgc-span-5, .bgc-span-6, .bgc-span-8, .bgc-span-12 { grid-column: span 1; }
+  .bgc-kanban { grid-template-columns: minmax(0, 1fr); }
+  .bgc-gantt-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bgc-spatial-node { position: static; width: auto; margin: 10px; }
+  .bgc-spatial-hub { position: static; transform: none; margin: 14px auto; }
+  .bgc-alert-toast { position: static; margin: 10px; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app" data-glass="dark" data-bg="dots" class="bgc-app">
+    <div class="bgc-backdrop" aria-hidden="true"></div>
+
+    <header class="console-topbar bgc-topbar">
+      <div class="bgc-topbar-group">
+        <span class="bgc-brand">OPERATIONS SCHEDULE</span>
+        <div class="bgc-legend bgc-hide-sm">
+          <span class="bgc-legend-item"><span class="bgc-legend-swatch bgc-swatch-emerald"></span>Automated</span>
+          <span class="bgc-legend-item"><span class="bgc-legend-swatch bgc-swatch-gold"></span>Maintenance</span>
+          <span class="bgc-legend-item"><span class="bgc-legend-swatch bgc-swatch-violet"></span>Crew</span>
+        </div>
+      </div>
+      <div class="bgc-topbar-group">
+        <button type="button" class="bgc-btn bgc-btn-sm" data-cmdk-open="true">⌘K</button>
+      </div>
+    </header>
+
+    <main class="bgc-main">
+      <!-- 60/40 SPLIT: Bento Posture + Live Sync Inbox | Calendar + Hourly Runbook Timeline -->
+      <section class="bgc-split-60-40">
+        <!-- LEFT 60%: Coordinated 3-Hue Bento Stat Tiles + Count-Badged Live Sync Inbox -->
+        <div class="bgc-col-lg">
+          <section class="bgc-grid-3">
+            <article class="bgc-card glass-lit-emerald bgc-col">
+              <div class="bgc-row-between">
+                <span class="bgc-label">Automated Runs</span>
+                <span class="bgc-dot bgc-dot-emerald"></span>
+              </div>
+              <div class="bgc-hero-num">80%</div>
+              <div data-chart="sparkline" data-chart-config='{"tone":"emerald","values":[68,72,74,77,79,80]}'><svg class="bgc-chart-svg" viewBox="0 0 136 38" role="img"><defs><linearGradient id="sp-18" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--emerald)" stop-opacity="0.32"/><stop offset="100%" stop-color="var(--emerald)" stop-opacity="0"/></linearGradient></defs><path d="M 3.0 33.0 C 7.3 31.4, 20.3 26.0, 29.0 23.7 C 37.7 21.3, 46.3 20.9, 55.0 19.0 C 63.7 17.1, 72.3 13.9, 81.0 12.0 C 89.7 10.1, 98.3 8.5, 107.0 7.3 C 115.7 6.2, 128.7 5.4, 133.0 5.0 L 133 38 L 3 38 Z" fill="url(#sp-18)"/><path d="M 3.0 33.0 C 7.3 31.4, 20.3 26.0, 29.0 23.7 C 37.7 21.3, 46.3 20.9, 55.0 19.0 C 63.7 17.1, 72.3 13.9, 81.0 12.0 C 89.7 10.1, 98.3 8.5, 107.0 7.3 C 115.7 6.2, 128.7 5.4, 133.0 5.0" fill="none" stroke="var(--emerald)" stroke-width="1.8"/></svg></div>
+            </article>
+
+            <article class="bgc-card glass-lit-amber bgc-col">
+              <div class="bgc-row-between">
+                <span class="bgc-label">Windows Booked</span>
+                <span class="bgc-dot bgc-dot-gold"></span>
+              </div>
+              <div class="bgc-hero-num">22</div>
+              <span class="mono-data bgc-secondary">4 scheduled today</span>
+            </article>
+
+            <article class="bgc-card glass-lit-violet bgc-col">
+              <div class="bgc-row-between">
+                <span class="bgc-label">Crew Orbit</span>
+                <span class="bgc-dot bgc-dot-violet"></span>
+              </div>
+              <div class="bgc-orbital-stage" aria-label="Active crew orbit">
+                <div class="bgc-orbital-ring bgc-orbital-ring-sm"></div>
+                <div class="bgc-orbital-ring bgc-orbital-ring-lg"></div>
+                <div class="bgc-orbital-hub"><span>6</span></div>
+                <span class="bgc-avatar bgc-orbital-sat bgc-sat-1">AL</span>
+                <span class="bgc-avatar bgc-orbital-sat bgc-sat-2">KM</span>
+                <span class="bgc-avatar bgc-orbital-sat bgc-sat-3">JR</span>
+                <span class="bgc-avatar bgc-orbital-sat bgc-sat-4">DR</span>
+              </div>
+              <span class="mono-data bgc-secondary">All shifts staffed</span>
+            </article>
+          </section>
+
+          <!-- Count-Badged Droste Live Sync Inbox (Image 4 "Stay in Sync") -->
+          <section class="bgc-card bgc-col">
+            <div class="bgc-row-between bgc-wrap">
+              <div>
+                <h1 class="bgc-h2">Live Sync Inbox</h1>
+                <p class="bgc-sub">Real-time deploy, backup, and crew handoff alerts filtered in place.</p>
+              </div>
+              <div class="bgc-seg">
+                <button type="button" class="bgc-seg-btn is-active" data-filter-group="inbox" data-filter-value="all">All <span class="bgc-count">5</span></button>
+                <button type="button" class="bgc-seg-btn" data-filter-group="inbox" data-filter-value="crew">Crew <span class="bgc-count">2</span></button>
+                <button type="button" class="bgc-seg-btn" data-filter-group="inbox" data-filter-value="system">System <span class="bgc-count">3</span></button>
+              </div>
+            </div>
+
+            <div class="bgc-droste-stack">
+              <div class="bgc-droste-frame">
+                <div class="bgc-droste-head"><span>Inbox Stream</span><span>Live</span></div>
+                <div class="bgc-droste-body">
+                  <div class="bgc-inbox-item glass-lit-ice" data-filter-item="inbox" data-filter-tags="crew">
+                    <div>
+                      <strong class="bgc-h3">Release v2.4 deployed to site-primary</strong>
+                      <div class="bgc-muted">Verified clean smoke check across 12 agents</div>
+                    </div>
+                    <span class="mono-data bgc-muted">3m ago</span>
+                  </div>
+                  <div class="bgc-inbox-item" data-filter-item="inbox" data-filter-tags="system">
+                    <div>
+                      <strong class="bgc-h3">Nightly ZFS scrub finished with zero errors</strong>
+                      <div class="bgc-muted">storage-01.example.local · 4.8 TB checked</div>
+                    </div>
+                    <span class="mono-data bgc-muted">18m ago</span>
+                  </div>
+                  <div class="bgc-inbox-item" data-filter-item="inbox" data-filter-tags="system">
+                    <div>
+                      <strong class="bgc-h3">TLS certificate bundle rotated cleanly</strong>
+                      <div class="bgc-muted">Valid 90 days · zero dropped connections</div>
+                    </div>
+                    <span class="mono-data bgc-muted">44m ago</span>
+                  </div>
+                  <div class="bgc-inbox-item is-aged" data-filter-item="inbox" data-filter-tags="crew">
+                    <div>
+                      <strong class="bgc-h3">Maintenance window approved for node-01</strong>
+                      <div class="bgc-muted">Scheduled 13:00–14:00 UTC</div>
+                    </div>
+                    <span class="mono-data bgc-muted">2h ago</span>
+                  </div>
+                  <div class="bgc-inbox-item is-aged" data-filter-item="inbox" data-filter-tags="system">
+                    <div>
+                      <strong class="bgc-h3">Backup snapshot mirrored offsite</strong>
+                      <div class="bgc-muted">SHA-256 manifest verified</div>
+                    </div>
+                    <span class="mono-data bgc-muted">4h ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT 40%: Monthly Calendar + Hourly Coordinated Timeline (DStudio) -->
+        <aside class="bgc-card bgc-col-lg" aria-label="Calendar and hourly schedule">
+          <div class="bgc-col">
+            <div class="bgc-row-between">
+              <h2 class="bgc-h2">December 2026</h2>
+              <span class="mono-data bgc-muted">UTC</span>
+            </div>
+            <div class="bgc-droste-frame">
+              <div class="bgc-droste-body">
+                <div class="bgc-cal-grid">
+                  <span class="bgc-cal-head">Su</span><span class="bgc-cal-head">Mo</span><span class="bgc-cal-head">Tu</span><span class="bgc-cal-head">We</span><span class="bgc-cal-head">Th</span><span class="bgc-cal-head">Fr</span><span class="bgc-cal-head">Sa</span>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 20">20</button>
+                  <button type="button" class="bgc-cal-day has-dot" data-cal-day="Dec 21">21</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 22">22</button>
+                  <button type="button" class="bgc-cal-day has-dot" data-cal-day="Dec 23">23</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 24">24</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 25">25</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 26">26</button>
+                  <button type="button" class="bgc-cal-day is-today has-dot" data-cal-day="Dec 27">27</button>
+                  <button type="button" class="bgc-cal-day has-dot" data-cal-day="Dec 28">28</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 29">29</button>
+                  <button type="button" class="bgc-cal-day has-dot" data-cal-day="Dec 30">30</button>
+                  <button type="button" class="bgc-cal-day" data-cal-day="Dec 31">31</button>
+                  <span class="bgc-cal-day bgc-muted">1</span><span class="bgc-cal-day bgc-muted">2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bgc-col">
+            <div class="bgc-row-between">
+              <span class="bgc-label">Runbook · <span data-bind="cal.selected">Dec 27</span></span>
+              <span class="bgc-count">4 Blocks</span>
+            </div>
+            <div class="bgc-timeline">
+              <div class="bgc-time-slot">
+                <span class="mono-data bgc-muted">09:00</span>
+                <div class="bgc-time-block bgc-tone-emerald">
+                  <strong class="bgc-h3">Automated Snapshot Audit</strong>
+                  <div class="bgc-muted">All sites · Checksum verify</div>
+                </div>
+              </div>
+              <div class="bgc-time-slot">
+                <span class="mono-data bgc-muted">11:00</span>
+                <div class="bgc-time-block bgc-tone-violet">
+                  <strong class="bgc-h3">Crew Shift Handoff</strong>
+                  <div class="bgc-muted">Review open cases and drift alerts</div>
+                </div>
+              </div>
+              <div class="bgc-time-slot">
+                <span class="mono-data bgc-muted">13:00</span>
+                <div class="bgc-time-block bgc-tone-gold">
+                  <strong class="bgc-h3">Kernel Patch · node-01</strong>
+                  <div class="bgc-muted">Drain workloads, reboot, verify SLA</div>
+                </div>
+              </div>
+              <div class="bgc-time-slot">
+                <span class="mono-data bgc-muted">15:00</span>
+                <div class="bgc-time-block bgc-tone-emerald">
+                  <strong class="bgc-h3">DNS Blocklist Refresh</strong>
+                  <div class="bgc-muted">Zero-downtime zone reload</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="console-footer bgc-footer">
+      <span>08 · Operations Schedule · Coordinated 3-Hue Ops</span>
+      <span>Live Filterable Stream</span>
+    </footer>
+  </div>
+  <script>
+/* SPDX-License-Identifier: MIT */
+/* Black Glass Console — Strict-CSP Zero-Dep Interactive & SVG Chart Runtime */
+(function () {
+  'use strict';
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var VALID_GLASS = { dark: true, light: true };
+  var VALID_BG = {
+    'topology-horizon': true,
+    blueprint: true,
+    matte: true,
+    dots: true,
+    horizon: true,
+    topology: true
+  };
+
+  var TONE_MAP = {
+    violet: 'var(--violet-text)',
+    cyan: 'var(--cyan)',
+    emerald: 'var(--emerald)',
+    gold: 'var(--gold)',
+    crimson: 'var(--crimson)',
+    muted: 'var(--text-muted)',
+    primary: 'var(--text-primary)'
+  };
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (attrs[k] !== null && attrs[k] !== undefined) {
+          node.setAttribute(k, String(attrs[k]));
+        }
+      });
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = String(text);
+    }
+    return node;
+  }
+
+  function svgEl(tag, attrs, text) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (attrs[k] !== null && attrs[k] !== undefined) {
+          node.setAttribute(k, String(attrs[k]));
+        }
+      });
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = String(text);
+    }
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) {
+      node.removeChild(node.firstChild);
+    }
+  }
+
+  function toneColor(name) {
+    return TONE_MAP[name] || TONE_MAP.cyan;
+  }
+
+  function smoothPath(points) {
+    if (!points.length) return '';
+    if (points.length === 1) return 'M ' + points[0].x + ' ' + points[0].y;
+    var d = 'M ' + points[0].x.toFixed(1) + ' ' + points[0].y.toFixed(1);
+    for (var i = 0; i < points.length - 1; i++) {
+      var p0 = points[i === 0 ? i : i - 1];
+      var p1 = points[i];
+      var p2 = points[i + 1];
+      var p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+      var cp1x = p1.x + (p2.x - p0.x) / 6;
+      var cp1y = p1.y + (p2.y - p0.y) / 6;
+      var cp2x = p2.x - (p3.x - p1.x) / 6;
+      var cp2y = p2.y - (p3.y - p1.y) / 6;
+      d += ' C ' + cp1x.toFixed(1) + ' ' + cp1y.toFixed(1) + ', ' +
+        cp2x.toFixed(1) + ' ' + cp2y.toFixed(1) + ', ' +
+        p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+    }
+    return d;
+  }
+
+  /* ================================================================
+     THEME & BACKDROP STATE (URL params -> localStorage -> postMessage)
+     ================================================================ */
+  function getAppRoot() {
+    return document.getElementById('app') || document.documentElement;
+  }
+
+  function applyTheme(glass, bg, persist) {
+    var root = getAppRoot();
+    if (glass && VALID_GLASS[glass]) {
+      root.setAttribute('data-glass', glass);
+      document.documentElement.setAttribute('data-glass', glass);
+    }
+    if (bg && VALID_BG[bg]) {
+      root.setAttribute('data-bg', bg);
+      document.documentElement.setAttribute('data-bg', bg);
+    }
+    if (persist) {
+      try {
+        if (glass && VALID_GLASS[glass]) localStorage.setItem('bgc-glass', glass);
+        if (bg && VALID_BG[bg]) localStorage.setItem('bgc-bg', bg);
+      } catch (_err) {
+        /* ignore storage restrictions in sandboxed views */
+      }
+    }
+    syncThemeButtons();
+  }
+
+  function syncThemeButtons() {
+    var root = getAppRoot();
+    var g = root.getAttribute('data-glass') || 'dark';
+    var b = root.getAttribute('data-bg') || 'topology-horizon';
+    document.querySelectorAll('[data-set-glass]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-set-glass') === g);
+    });
+    document.querySelectorAll('[data-set-bg]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-set-bg') === b);
+    });
+  }
+
+  function initTheme() {
+    var params = new URLSearchParams(window.location.search);
+    var glass = params.get('glass');
+    var bg = params.get('bg');
+    try {
+      if (!glass) glass = localStorage.getItem('bgc-glass');
+      if (!bg) bg = localStorage.getItem('bgc-bg');
+    } catch (_err) {
+      /* ignore */
+    }
+    var root = getAppRoot();
+    applyTheme(
+      VALID_GLASS[glass] ? glass : (root.getAttribute('data-glass') || 'dark'),
+      VALID_BG[bg] ? bg : (root.getAttribute('data-bg') || 'topology-horizon'),
+      false
+    );
+
+    window.addEventListener('message', function (ev) {
+      var data = ev.data;
+      if (!data || typeof data !== 'object' || data.type !== 'bgc-theme') return;
+      applyTheme(data.glass, data.bg, false);
+    });
+  }
+
+  /* ================================================================
+     SVG CHART RENDERERS (STRICT-CSP, ZERO INLINE STYLE ATTRIBUTES)
+     ================================================================ */
+  var chartSeq = 0;
+
+  function renderDualArea(host, cfg) {
+    clearNode(host);
+    var w = 680;
+    var h = 220;
+    var pad = { t: 18, r: 16, b: 28, l: 38 };
+    var pw = w - pad.l - pad.r;
+    var ph = h - pad.t - pad.b;
+    var labels = cfg.labels || [];
+    var curr = cfg.current || [];
+    var prev = cfg.previous || [];
+    var maxVal = Math.max.apply(null, curr.concat(prev).concat([1])) * 1.16;
+    var uid = 'da-' + (++chartSeq);
+    var color = toneColor(cfg.tone || 'violet');
+
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': cfg.title || 'Comparison trend' });
+    var defs = svgEl('defs');
+    var grad = svgEl('linearGradient', { id: uid, x1: '0', y1: '0', x2: '0', y2: '1' });
+    grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': '0.32' }));
+    grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0.01' }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    for (var g = 0; g <= 4; g++) {
+      var gy = pad.t + (ph / 4) * g;
+      var tickVal = Math.round(maxVal - (maxVal / 4) * g);
+      svg.appendChild(svgEl('line', { x1: pad.l, y1: gy, x2: w - pad.r, y2: gy, stroke: 'var(--grid-line)', 'stroke-width': '1' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 8, y: gy + 3, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': '10', 'font-family': 'var(--font-mono)' }, tickVal));
+    }
+
+    function toPts(arr) {
+      return arr.map(function (v, idx) {
+        var x = pad.l + (arr.length > 1 ? (idx / (arr.length - 1)) * pw : pw / 2);
+        var y = pad.t + ph - (v / maxVal) * ph;
+        return { x: x, y: y, v: v };
+      });
+    }
+
+    var currPts = toPts(curr);
+    var prevPts = toPts(prev);
+
+    if (prevPts.length) {
+      svg.appendChild(svgEl('path', {
+        d: smoothPath(prevPts),
+        fill: 'none',
+        stroke: 'var(--text-muted)',
+        'stroke-width': '1.6',
+        'stroke-dasharray': '3 4',
+        opacity: '0.8'
+      }));
+    }
+
+    if (currPts.length) {
+      var lineD = smoothPath(currPts);
+      var areaD = lineD + ' L ' + currPts[currPts.length - 1].x.toFixed(1) + ' ' + (pad.t + ph) +
+        ' L ' + currPts[0].x.toFixed(1) + ' ' + (pad.t + ph) + ' Z';
+      svg.appendChild(svgEl('path', { d: areaD, fill: 'url(#' + uid + ')' }));
+      svg.appendChild(svgEl('path', { d: lineD, fill: 'none', stroke: color, 'stroke-width': '2.2' }));
+    }
+
+    labels.forEach(function (lbl, idx) {
+      if (idx === 0 || idx === labels.length - 1 || idx === Math.floor(labels.length / 2)) {
+        var x = pad.l + (labels.length > 1 ? (idx / (labels.length - 1)) * pw : pw / 2);
+        svg.appendChild(svgEl('text', { x: x, y: h - 6, 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': '10', 'font-family': 'var(--font-mono)' }, lbl));
+      }
+    });
+
+    var focusIdx = typeof cfg.focusIndex === 'number' ? cfg.focusIndex : Math.floor(currPts.length * 0.45);
+    var guideLine = svgEl('line', { x1: 0, y1: pad.t, x2: 0, y2: pad.t + ph, stroke: color, 'stroke-width': '1', opacity: '0.65' });
+    var currDot = svgEl('circle', { r: '4.5', fill: 'var(--bg-canvas)', stroke: color, 'stroke-width': '2.2' });
+    var prevDot = svgEl('circle', { r: '3.5', fill: 'var(--bg-canvas)', stroke: 'var(--text-secondary)', 'stroke-width': '1.8' });
+    svg.appendChild(guideLine);
+    svg.appendChild(currDot);
+    if (prevPts.length) svg.appendChild(prevDot);
+
+    var tooltip = el('div', { class: 'bgc-chart-tooltip is-visible' });
+    host.appendChild(svg);
+    host.appendChild(tooltip);
+
+    function setFocus(idx) {
+      if (!currPts[idx]) return;
+      var cp = currPts[idx];
+      var pp = prevPts[idx];
+      guideLine.setAttribute('x1', cp.x.toFixed(1));
+      guideLine.setAttribute('x2', cp.x.toFixed(1));
+      currDot.setAttribute('cx', cp.x.toFixed(1));
+      currDot.setAttribute('cy', cp.y.toFixed(1));
+      if (pp) {
+        prevDot.setAttribute('cx', pp.x.toFixed(1));
+        prevDot.setAttribute('cy', pp.y.toFixed(1));
+      }
+      clearNode(tooltip);
+      tooltip.appendChild(el('div', { class: 'bgc-h3' }, (cfg.metricLabel || 'Total') + ' · ' + (labels[idx] || '')));
+      var cRow = el('div', { class: 'bgc-row-between mono-data' });
+      cRow.appendChild(el('span', { class: 'bgc-secondary' }, cfg.currentLabel || 'Current'));
+      cRow.appendChild(el('strong', null, String(cp.v) + (cfg.unit || '')));
+      tooltip.appendChild(cRow);
+      if (pp) {
+        var pRow = el('div', { class: 'bgc-row-between mono-data' });
+        pRow.appendChild(el('span', { class: 'bgc-muted' }, cfg.previousLabel || 'Prior'));
+        pRow.appendChild(el('span', { class: 'bgc-muted' }, String(pp.v) + (cfg.unit || '')));
+        tooltip.appendChild(pRow);
+        var pct = pp.v ? (((cp.v - pp.v) / pp.v) * 100).toFixed(1) : '0.0';
+        var sign = Number(pct) >= 0 ? '+' : '';
+        tooltip.appendChild(el('div', { class: Number(pct) >= 0 ? 'bgc-text-emerald mono-data' : 'bgc-text-crimson mono-data' }, sign + pct + '% vs prior period'));
+      }
+    }
+
+    currPts.forEach(function (pt, idx) {
+      var bandW = pw / Math.max(currPts.length, 1);
+      var hit = svgEl('rect', { x: pt.x - bandW / 2, y: pad.t, width: bandW, height: ph, fill: 'transparent', cursor: 'crosshair' });
+      hit.addEventListener('mouseenter', function () { setFocus(idx); });
+      hit.addEventListener('click', function () { setFocus(idx); });
+      svg.appendChild(hit);
+    });
+
+    setFocus(focusIdx);
+  }
+
+  function renderHatchedFunnel(host, cfg) {
+    clearNode(host);
+    var w = 960;
+    var h = 230;
+    var pad = { t: 20, r: 16, b: 32, l: 38 };
+    var pw = w - pad.l - pad.r;
+    var ph = h - pad.t - pad.b;
+    var stages = cfg.stages || [];
+    var uid = 'hf-' + (++chartSeq);
+    var color = toneColor(cfg.tone || 'violet');
+
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': cfg.title || 'Stage comparison funnel' });
+    var defs = svgEl('defs');
+    var pat = svgEl('pattern', { id: uid, width: '7', height: '7', patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' });
+    pat.appendChild(svgEl('rect', { width: '7', height: '7', fill: 'var(--violet-soft)' }));
+    pat.appendChild(svgEl('line', { x1: '0', y1: '0', x2: '0', y2: '7', stroke: color, 'stroke-width': '2.4', opacity: '0.72' }));
+    defs.appendChild(pat);
+    svg.appendChild(defs);
+
+    [100, 75, 50, 25, 0].forEach(function (pct) {
+      var gy = pad.t + ph - (pct / 100) * ph;
+      svg.appendChild(svgEl('line', { x1: pad.l, y1: gy, x2: w - pad.r, y2: gy, stroke: 'var(--grid-line)', 'stroke-width': '1' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 8, y: gy + 3, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': '10', 'font-family': 'var(--font-mono)' }, pct + '%'));
+    });
+
+    var slotW = pw / Math.max(stages.length, 1);
+    var barW = Math.min(54, slotW * 0.34);
+    var gap = 8;
+
+    stages.forEach(function (st, idx) {
+      var cx = pad.l + slotW * idx + slotW / 2;
+      var xPrev = cx - barW - gap / 2;
+      var xCurr = cx + gap / 2;
+      var trackHPrev = (Math.max(st.track || st.prev, st.prev) / 100) * ph;
+      var trackHCurr = (Math.max(st.track || st.curr, st.curr) / 100) * ph;
+      var hPrev = (st.prev / 100) * ph;
+      var hCurr = (st.curr / 100) * ph;
+
+      svg.appendChild(svgEl('rect', { x: xPrev, y: pad.t + ph - trackHPrev, width: barW, height: trackHPrev, rx: '6', fill: 'var(--track-bg)' }));
+      svg.appendChild(svgEl('rect', { x: xCurr, y: pad.t + ph - trackHCurr, width: barW, height: trackHCurr, rx: '6', fill: 'var(--track-bg)' }));
+
+      svg.appendChild(svgEl('rect', { x: xPrev, y: pad.t + ph - hPrev, width: barW, height: hPrev, rx: '6', fill: 'url(#' + uid + ')' }));
+      svg.appendChild(svgEl('rect', { x: xCurr, y: pad.t + ph - hCurr, width: barW, height: hCurr, rx: '6', fill: color, opacity: '0.88' }));
+
+      function addPill(x, topY, pctText, countText) {
+        var pillW = barW - 4;
+        var pillY = Math.max(pad.t + 2, Math.min(pad.t + ph - 32, topY - 12));
+        svg.appendChild(svgEl('rect', { x: x + 2, y: pillY, width: pillW, height: 28, rx: '5', fill: 'var(--tooltip-bg)', stroke: 'var(--border-card)', 'stroke-width': '1' }));
+        svg.appendChild(svgEl('text', { x: x + barW / 2, y: pillY + 12, 'text-anchor': 'middle', fill: 'var(--text-primary)', 'font-size': '10', 'font-weight': '600', 'font-family': 'var(--font-mono)' }, pctText));
+        svg.appendChild(svgEl('text', { x: x + barW / 2, y: pillY + 23, 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': '9', 'font-family': 'var(--font-mono)' }, countText));
+      }
+
+      addPill(xPrev, pad.t + ph - hPrev, st.prev + '%', st.prevCount || '');
+      addPill(xCurr, pad.t + ph - hCurr, st.curr + '%', st.currCount || '');
+
+      svg.appendChild(svgEl('text', { x: cx, y: h - 8, 'text-anchor': 'middle', fill: 'var(--text-secondary)', 'font-size': '11' }, st.label));
+    });
+
+    host.appendChild(svg);
+  }
+
+  function renderArcGauge(host, cfg) {
+    clearNode(host);
+    var value = Number(cfg.value || 0);
+    var max = Number(cfg.max || 100);
+    var pct = Math.max(0, Math.min(1, value / max));
+    var uid = 'ag-' + (++chartSeq);
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 200 124', role: 'img', 'aria-label': (cfg.label || 'Gauge') + ' ' + value });
+    var defs = svgEl('defs');
+    var grad = svgEl('linearGradient', { id: uid, x1: '0', y1: '0', x2: '1', y2: '0' });
+    grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': toneColor(cfg.startTone || 'cyan') }));
+    grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': toneColor(cfg.endTone || cfg.tone || 'violet') }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    var cx = 100;
+    var cy = 100;
+    var r = 74;
+    var arcLen = Math.PI * r;
+    var d = 'M ' + (cx - r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy;
+
+    svg.appendChild(svgEl('path', { d: d, fill: 'none', stroke: 'var(--track-bg)', 'stroke-width': '11', 'stroke-linecap': 'round' }));
+    svg.appendChild(svgEl('path', {
+      d: d,
+      fill: 'none',
+      stroke: 'url(#' + uid + ')',
+      'stroke-width': '11',
+      'stroke-linecap': 'round',
+      'stroke-dasharray': arcLen.toFixed(1),
+      'stroke-dashoffset': (arcLen * (1 - pct)).toFixed(1)
+    }));
+
+    if (cfg.needle) {
+      var ang = Math.PI + pct * Math.PI;
+      var nx = cx + Math.cos(ang) * (r - 18);
+      var ny = cy + Math.sin(ang) * (r - 18);
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: nx.toFixed(1), y2: ny.toFixed(1), stroke: 'var(--text-primary)', 'stroke-width': '2', 'stroke-linecap': 'round' }));
+      svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: '4', fill: 'var(--text-primary)' }));
+    }
+
+    svg.appendChild(svgEl('text', { x: cx, y: cy - 16, 'text-anchor': 'middle', fill: 'var(--text-primary)', 'font-size': '28', 'font-weight': '600', 'font-family': 'var(--font-mono)' }, cfg.display || (value + (cfg.suffix || ''))));
+    svg.appendChild(svgEl('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': '11' }, cfg.sublabel || ''));
+    host.appendChild(svg);
+  }
+
+  function renderRingGauge(host, cfg) {
+    clearNode(host);
+    var value = Number(cfg.value || 0);
+    var max = Number(cfg.max || 100);
+    var pct = Math.max(0, Math.min(1, value / max));
+    var r = 34;
+    var circ = 2 * Math.PI * r;
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 92 92', role: 'img', 'aria-label': (cfg.label || 'Score') + ' ' + value });
+    svg.appendChild(svgEl('circle', { cx: '46', cy: '46', r: r, fill: 'none', stroke: 'var(--track-bg)', 'stroke-width': '7' }));
+    svg.appendChild(svgEl('circle', {
+      cx: '46',
+      cy: '46',
+      r: r,
+      fill: 'none',
+      stroke: toneColor(cfg.tone || 'emerald'),
+      'stroke-width': '7',
+      'stroke-linecap': 'round',
+      'stroke-dasharray': circ.toFixed(1),
+      'stroke-dashoffset': (circ * (1 - pct)).toFixed(1),
+      transform: 'rotate(-90 46 46)'
+    }));
+    svg.appendChild(svgEl('text', { x: '46', y: '48', 'text-anchor': 'middle', fill: 'var(--text-primary)', 'font-size': '17', 'font-weight': '600', 'font-family': 'var(--font-mono)' }, cfg.display || (value + '%')));
+    if (cfg.sublabel) {
+      svg.appendChild(svgEl('text', { x: '46', y: '61', 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': '9', 'font-family': 'var(--font-mono)' }, cfg.sublabel));
+    }
+    host.appendChild(svg);
+  }
+
+  function renderDivergingBars(host, cfg) {
+    clearNode(host);
+    var w = 360;
+    var h = 150;
+    var pad = { t: 12, r: 8, b: 22, l: 8 };
+    var pw = w - pad.l - pad.r;
+    var ph = h - pad.t - pad.b;
+    var midY = pad.t + ph / 2;
+    var up = cfg.up || [];
+    var down = cfg.down || [];
+    var n = Math.max(up.length, down.length, 1);
+    var maxV = Math.max.apply(null, up.concat(down).concat([1]));
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': cfg.title || 'Diverging activity' });
+
+    svg.appendChild(svgEl('line', { x1: pad.l, y1: midY, x2: w - pad.r, y2: midY, stroke: 'var(--border-subtle)', 'stroke-width': '1' }));
+
+    var step = pw / n;
+    var barW = Math.max(4, step * 0.56);
+    for (var i = 0; i < n; i++) {
+      var x = pad.l + i * step + (step - barW) / 2;
+      var uh = ((up[i] || 0) / maxV) * (ph / 2 - 4);
+      var dh = ((down[i] || 0) / maxV) * (ph / 2 - 4);
+      svg.appendChild(svgEl('rect', { x: x, y: midY - uh, width: barW, height: uh, rx: '2', fill: toneColor(cfg.upTone || 'cyan'), opacity: '0.88' }));
+      svg.appendChild(svgEl('rect', { x: x, y: midY + 1, width: barW, height: dh, rx: '2', fill: toneColor(cfg.downTone || 'violet'), opacity: '0.82' }));
+    }
+    (cfg.axisLabels || []).forEach(function (lbl, idx, arr) {
+      var lx = pad.l + (arr.length > 1 ? (idx / (arr.length - 1)) * pw : pw / 2);
+      svg.appendChild(svgEl('text', { x: lx, y: h - 4, 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': '9.5', 'font-family': 'var(--font-mono)' }, lbl));
+    });
+    host.appendChild(svg);
+  }
+
+  function renderCapsuleBars(host, cfg) {
+    clearNode(host);
+    var w = 440;
+    var h = 180;
+    var pad = { t: 18, r: 10, b: 26, l: 34 };
+    var pw = w - pad.l - pad.r;
+    var ph = h - pad.t - pad.b;
+    var values = cfg.values || [];
+    var labels = cfg.labels || [];
+    var maxV = Math.max.apply(null, values.concat([1])) * 1.15;
+    var peakIdx = values.indexOf(Math.max.apply(null, values));
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': cfg.title || 'Bar chart' });
+
+    for (var g = 0; g <= 3; g++) {
+      var gy = pad.t + (ph / 3) * g;
+      svg.appendChild(svgEl('line', { x1: pad.l, y1: gy, x2: w - pad.r, y2: gy, stroke: 'var(--grid-line)', 'stroke-width': '1' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 6, y: gy + 3, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': '9.5', 'font-family': 'var(--font-mono)' }, Math.round(maxV - (maxV / 3) * g)));
+    }
+
+    var step = pw / Math.max(values.length, 1);
+    var bw = Math.min(20, step * 0.48);
+    values.forEach(function (v, idx) {
+      var x = pad.l + idx * step + (step - bw) / 2;
+      var bh = (v / maxV) * ph;
+      var isPeak = idx === peakIdx;
+      svg.appendChild(svgEl('rect', { x: x, y: pad.t, width: bw, height: ph, rx: bw / 2, fill: 'var(--track-bg)' }));
+      svg.appendChild(svgEl('rect', {
+        x: x,
+        y: pad.t + ph - bh,
+        width: bw,
+        height: bh,
+        rx: bw / 2,
+        fill: isPeak ? toneColor(cfg.peakTone || 'emerald') : toneColor(cfg.tone || 'cyan'),
+        opacity: isPeak ? '1' : '0.68'
+      }));
+      if (labels[idx]) {
+        svg.appendChild(svgEl('text', {
+          x: x + bw / 2,
+          y: h - 6,
+          'text-anchor': 'middle',
+          fill: isPeak ? 'var(--text-primary)' : 'var(--text-muted)',
+          'font-size': '9.5',
+          'font-weight': isPeak ? '600' : '400',
+          'font-family': 'var(--font-mono)'
+        }, labels[idx]));
+      }
+    });
+    host.appendChild(svg);
+  }
+
+  function renderMilestoneSpline(host, cfg) {
+    clearNode(host);
+    var w = 640;
+    var h = 210;
+    var pad = { t: 24, r: 16, b: 28, l: 38 };
+    var pw = w - pad.l - pad.r;
+    var ph = h - pad.t - pad.b;
+    var curr = cfg.values || [];
+    var ghost = cfg.ghost || [];
+    var labels = cfg.labels || [];
+    var maxV = Math.max.apply(null, curr.concat(ghost).concat([1])) * 1.15;
+    var uid = 'ms-' + (++chartSeq);
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': cfg.title || 'Milestone series' });
+    var defs = svgEl('defs');
+    var grad = svgEl('linearGradient', { id: uid, x1: '0', y1: '0', x2: '1', y2: '0' });
+    grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'var(--violet-text)' }));
+    grad.appendChild(svgEl('stop', { offset: '55%', 'stop-color': 'var(--crimson)' }));
+    grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'var(--gold)' }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    for (var g = 0; g <= 3; g++) {
+      var gy = pad.t + (ph / 3) * g;
+      svg.appendChild(svgEl('line', { x1: pad.l, y1: gy, x2: w - pad.r, y2: gy, stroke: 'var(--grid-line)', 'stroke-width': '1' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 8, y: gy + 3, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': '10', 'font-family': 'var(--font-mono)' }, Math.round(maxV - (maxV / 3) * g)));
+    }
+
+    function pts(arr) {
+      return arr.map(function (v, idx) {
+        return {
+          x: pad.l + (arr.length > 1 ? (idx / (arr.length - 1)) * pw : pw / 2),
+          y: pad.t + ph - (v / maxV) * ph
+        };
+      });
+    }
+
+    var gPts = pts(ghost);
+    var cPts = pts(curr);
+    if (gPts.length) {
+      svg.appendChild(svgEl('path', { d: smoothPath(gPts), fill: 'none', stroke: 'var(--text-muted)', 'stroke-width': '1.4', opacity: '0.35' }));
+    }
+    if (cPts.length) {
+      svg.appendChild(svgEl('path', { d: smoothPath(cPts), fill: 'none', stroke: 'url(#' + uid + ')', 'stroke-width': '2.8', 'stroke-linecap': 'round' }));
+    }
+
+    var mIdx = typeof cfg.milestoneIndex === 'number' ? cfg.milestoneIndex : Math.floor(cPts.length * 0.35);
+    if (cPts[mIdx] && cfg.milestoneLabel) {
+      var mp = cPts[mIdx];
+      svg.appendChild(svgEl('line', { x1: mp.x, y1: pad.t + 16, x2: mp.x, y2: pad.t + ph, stroke: 'var(--gold)', 'stroke-width': '1', 'stroke-dasharray': '3 3', opacity: '0.75' }));
+      svg.appendChild(svgEl('circle', { cx: mp.x, cy: mp.y, r: '4.5', fill: 'var(--bg-canvas)', stroke: 'var(--gold)', 'stroke-width': '2' }));
+      var pillW = Math.max(92, cfg.milestoneLabel.length * 6.8 + 16);
+      svg.appendChild(svgEl('rect', { x: mp.x - pillW / 2, y: 4, width: pillW, height: 22, rx: '6', fill: 'var(--tooltip-bg)', stroke: 'var(--border-card)', 'stroke-width': '1' }));
+      svg.appendChild(svgEl('text', { x: mp.x, y: 18, 'text-anchor': 'middle', fill: 'var(--text-primary)', 'font-size': '10', 'font-family': 'var(--font-mono)' }, cfg.milestoneLabel));
+    }
+
+    labels.forEach(function (lbl, idx) {
+      var lx = pad.l + (labels.length > 1 ? (idx / (labels.length - 1)) * pw : pw / 2);
+      svg.appendChild(svgEl('text', { x: lx, y: h - 6, 'text-anchor': 'middle', fill: idx === mIdx ? 'var(--text-primary)' : 'var(--text-muted)', 'font-size': '10', 'font-family': 'var(--font-mono)' }, lbl));
+    });
+    host.appendChild(svg);
+  }
+
+  function renderSparkline(host, cfg) {
+    clearNode(host);
+    var w = 136;
+    var h = 38;
+    var vals = cfg.values || [10, 14, 12, 18, 16, 22];
+    var minV = Math.min.apply(null, vals);
+    var maxV = Math.max.apply(null, vals);
+    var span = maxV - minV || 1;
+    var uid = 'sp-' + (++chartSeq);
+    var color = toneColor(cfg.tone || 'cyan');
+    var pts = vals.map(function (v, idx) {
+      return {
+        x: 3 + (idx / Math.max(vals.length - 1, 1)) * (w - 6),
+        y: 5 + (1 - (v - minV) / span) * (h - 10)
+      };
+    });
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': cfg.title || 'Sparkline' });
+    var defs = svgEl('defs');
+    var grad = svgEl('linearGradient', { id: uid, x1: '0', y1: '0', x2: '0', y2: '1' });
+    grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': '0.32' }));
+    grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0' }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+    var lineD = smoothPath(pts);
+    svg.appendChild(svgEl('path', { d: lineD + ' L ' + (w - 3) + ' ' + h + ' L 3 ' + h + ' Z', fill: 'url(#' + uid + ')' }));
+    svg.appendChild(svgEl('path', { d: lineD, fill: 'none', stroke: color, 'stroke-width': '1.8' }));
+    host.appendChild(svg);
+  }
+
+  function renderSegmentedBar(host, cfg) {
+    clearNode(host);
+    var w = 480;
+    var h = 38;
+    var segments = cfg.segments || [];
+    var total = segments.reduce(function (acc, s) { return acc + Number(s.value || 0); }, 0) || 1;
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': cfg.title || 'Allocation bar' });
+    var x = 0;
+    var gap = 4;
+    var avail = w - gap * Math.max(segments.length - 1, 0);
+    segments.forEach(function (s) {
+      var sw = Math.max(8, (Number(s.value || 0) / total) * avail);
+      svg.appendChild(svgEl('rect', { x: x.toFixed(1), y: 4, width: sw.toFixed(1), height: 10, rx: '5', fill: toneColor(s.tone || 'cyan') }));
+      if (sw > 46) {
+        svg.appendChild(svgEl('text', { x: (x + 2).toFixed(1), y: 29, fill: 'var(--text-secondary)', 'font-size': '10', 'font-family': 'var(--font-mono)' }, s.label));
+      }
+      x += sw + gap;
+    });
+    host.appendChild(svg);
+  }
+
+  function renderCapacityCells(host, cfg) {
+    clearNode(host);
+    var count = Number(cfg.cells || 10);
+    var filled = Math.round((Number(cfg.percent || 0) / 100) * count);
+    var w = 220;
+    var h = 52;
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': (cfg.percent || 0) + '% capacity' });
+    svg.appendChild(svgEl('rect', { x: '2', y: '6', width: '202', height: '40', rx: '8', fill: 'var(--surface-well)', stroke: 'var(--border-card)', 'stroke-width': '1.2' }));
+    svg.appendChild(svgEl('rect', { x: '206', y: '18', width: '8', height: '16', rx: '3', fill: 'var(--border-hover)' }));
+    var gap = 5;
+    var cw = (188 - gap * (count - 1)) / count;
+    for (var i = 0; i < count; i++) {
+      var active = i < filled;
+      svg.appendChild(svgEl('rect', {
+        x: (9 + i * (cw + gap)).toFixed(1),
+        y: '13',
+        width: cw.toFixed(1),
+        height: '26',
+        rx: '3',
+        fill: active ? toneColor(cfg.tone || 'emerald') : 'var(--track-bg)',
+        opacity: active ? '0.92' : '1'
+      }));
+    }
+    host.appendChild(svg);
+  }
+
+  function renderRadar(host, cfg) {
+    clearNode(host);
+    var size = 210;
+    var cx = size / 2;
+    var cy = size / 2;
+    var r = 68;
+    var axes = cfg.axes || [];
+    var n = Math.max(axes.length, 3);
+    var svg = svgEl('svg', { class: 'bgc-chart-svg', viewBox: '0 0 ' + size + ' ' + size, role: 'img', 'aria-label': cfg.title || 'Distribution radar' });
+
+    [0.33, 0.66, 1].forEach(function (scale) {
+      svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: (r * scale).toFixed(1), fill: 'none', stroke: 'var(--grid-line)', 'stroke-width': '1' }));
+    });
+
+    var polyPts = [];
+    axes.forEach(function (ax, idx) {
+      var ang = -Math.PI / 2 + (idx / n) * Math.PI * 2;
+      var ox = cx + Math.cos(ang) * r;
+      var oy = cy + Math.sin(ang) * r;
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: ox.toFixed(1), y2: oy.toFixed(1), stroke: 'var(--grid-line)', 'stroke-width': '1' }));
+      var lx = cx + Math.cos(ang) * (r + 18);
+      var ly = cy + Math.sin(ang) * (r + 14);
+      svg.appendChild(svgEl('text', { x: lx.toFixed(1), y: ly.toFixed(1), 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': '9.5', 'font-family': 'var(--font-mono)' }, ax.label));
+      var vr = (Math.max(0, Math.min(100, Number(ax.value || 0))) / 100) * r;
+      polyPts.push((cx + Math.cos(ang) * vr).toFixed(1) + ',' + (cy + Math.sin(ang) * vr).toFixed(1));
+    });
+
+    svg.appendChild(svgEl('polygon', { points: polyPts.join(' '), fill: 'var(--cyan-soft)', stroke: 'var(--cyan)', 'stroke-width': '1.8' }));
+    host.appendChild(svg);
+  }
+
+  function renderChartHost(host) {
+    var kind = host.getAttribute('data-chart');
+    var raw = host.getAttribute('data-chart-config');
+    if (!kind || !raw) return;
+    var cfg;
+    try {
+      cfg = JSON.parse(raw);
+    } catch (_err) {
+      return;
+    }
+    if (kind === 'dual-area') renderDualArea(host, cfg);
+    else if (kind === 'hatched-funnel') renderHatchedFunnel(host, cfg);
+    else if (kind === 'arc-gauge') renderArcGauge(host, cfg);
+    else if (kind === 'ring-gauge') renderRingGauge(host, cfg);
+    else if (kind === 'diverging-bars') renderDivergingBars(host, cfg);
+    else if (kind === 'capsule-bars') renderCapsuleBars(host, cfg);
+    else if (kind === 'milestone-spline') renderMilestoneSpline(host, cfg);
+    else if (kind === 'sparkline') renderSparkline(host, cfg);
+    else if (kind === 'segmented-bar') renderSegmentedBar(host, cfg);
+    else if (kind === 'capacity-cells') renderCapacityCells(host, cfg);
+    else if (kind === 'radar') renderRadar(host, cfg);
+  }
+
+  function initCharts() {
+    document.querySelectorAll('[data-chart]').forEach(renderChartHost);
+  }
+
+  /* ================================================================
+     3D OPTICAL TILT ON .hud-module TILES
+     ================================================================ */
+  function initTilt() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-tilt="true"]').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var rx = ((y / rect.height) - 0.5) * -7;
+        var ry = ((x / rect.width) - 0.5) * 7;
+        card.style.setProperty('--mx', x.toFixed(0) + 'px');
+        card.style.setProperty('--my', y.toFixed(0) + 'px');
+        card.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+      });
+      card.addEventListener('mouseleave', function () {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ================================================================
+     LIVE CLOCKS, MENUS, TABS, FILTERS, SEARCH, DRAWERS, SWITCHES
+     ================================================================ */
+  function initClocks() {
+    var nodes = document.querySelectorAll('[data-live-clock]');
+    if (!nodes.length) return;
+    function tick() {
+      var now = new Date();
+      var txt = now.toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      nodes.forEach(function (n) { n.textContent = txt; });
+    }
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
+  function closeAllMenus(exceptId) {
+    document.querySelectorAll('[data-menu-panel]').forEach(function (panel) {
+      if (panel.id !== exceptId) panel.classList.add('bgc-hidden');
+    });
+  }
+
+  function initInteractions() {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-menu-toggle]');
+      if (btn) {
+        e.stopPropagation();
+        var targetId = btn.getAttribute('data-menu-toggle');
+        var panel = document.getElementById(targetId);
+        if (panel) {
+          var willOpen = panel.classList.contains('bgc-hidden');
+          closeAllMenus(targetId);
+          panel.classList.toggle('bgc-hidden', !willOpen);
+        }
+        return;
+      }
+
+      if (!e.target.closest('[data-menu-panel]')) {
+        closeAllMenus(null);
+      }
+
+      var glassBtn = e.target.closest('[data-set-glass]');
+      if (glassBtn) {
+        applyTheme(glassBtn.getAttribute('data-set-glass'), null, true);
+        return;
+      }
+
+      var bgBtn = e.target.closest('[data-set-bg]');
+      if (bgBtn) {
+        applyTheme(null, bgBtn.getAttribute('data-set-bg'), true);
+        return;
+      }
+
+      var siteOpt = e.target.closest('[data-select-site]');
+      if (siteOpt) {
+        var site = siteOpt.getAttribute('data-select-site');
+        document.querySelectorAll('[data-active-site]').forEach(function (n) { n.textContent = site; });
+        closeAllMenus(null);
+        return;
+      }
+
+      var tabBtn = e.target.closest('[data-tab-target]');
+      if (tabBtn) {
+        var grp = tabBtn.getAttribute('data-tab-group');
+        var tgt = tabBtn.getAttribute('data-tab-target');
+        document.querySelectorAll('[data-tab-group="' + grp + '"]').forEach(function (b) {
+          b.classList.toggle('is-active', b === tabBtn);
+        });
+        document.querySelectorAll('[data-tab-panel="' + grp + '"]').forEach(function (p) {
+          p.classList.toggle('bgc-hidden', p.getAttribute('data-tab-id') !== tgt);
+        });
+        return;
+      }
+
+      var rangeBtn = e.target.closest('[data-chart-preset]');
+      if (rangeBtn) {
+        var chartId = rangeBtn.getAttribute('data-chart-target');
+        var presetRaw = rangeBtn.getAttribute('data-chart-preset');
+        var rGrp = rangeBtn.getAttribute('data-range-group');
+        if (rGrp) {
+          document.querySelectorAll('[data-range-group="' + rGrp + '"]').forEach(function (b) {
+            b.classList.toggle('is-active', b === rangeBtn);
+          });
+        }
+        var chartHost = document.getElementById(chartId);
+        if (chartHost && presetRaw) {
+          chartHost.setAttribute('data-chart-config', presetRaw);
+          renderChartHost(chartHost);
+        }
+        return;
+      }
+
+      var filterBtn = e.target.closest('[data-filter-value]');
+      if (filterBtn) {
+        var fGroup = filterBtn.getAttribute('data-filter-group');
+        var fVal = filterBtn.getAttribute('data-filter-value');
+        document.querySelectorAll('[data-filter-group="' + fGroup + '"]').forEach(function (b) {
+          b.classList.toggle('is-active', b === filterBtn);
+        });
+        document.querySelectorAll('[data-filter-item="' + fGroup + '"]').forEach(function (item) {
+          var tags = (item.getAttribute('data-filter-tags') || '').split(',');
+          var show = fVal === 'all' || tags.indexOf(fVal) !== -1;
+          item.classList.toggle('bgc-hidden', !show);
+        });
+        return;
+      }
+
+      var selectRow = e.target.closest('[data-select-payload]');
+      if (selectRow) {
+        var sGrp = selectRow.getAttribute('data-select-group');
+        document.querySelectorAll('[data-select-group="' + sGrp + '"]').forEach(function (r) {
+          r.classList.toggle('is-selected', r === selectRow);
+        });
+        try {
+          var payload = JSON.parse(selectRow.getAttribute('data-select-payload'));
+          Object.keys(payload).forEach(function (key) {
+            if (key === 'stateTone') {
+              document.querySelectorAll('[data-bind-tone="' + sGrp + '.state"]').forEach(function (badge) {
+                badge.classList.remove('bgc-delta-up', 'bgc-delta-warn', 'bgc-delta-down', 'bgc-delta-info');
+                badge.classList.add('bgc-delta-' + payload.stateTone);
+              });
+              return;
+            }
+            document.querySelectorAll('[data-bind="' + sGrp + '.' + key + '"]').forEach(function (target) {
+              target.textContent = String(payload[key]);
+            });
+          });
+        } catch (_err) {
+          /* ignore invalid payload */
+        }
+        var chartMapRaw = selectRow.getAttribute('data-select-charts');
+        if (chartMapRaw) {
+          try {
+            var chartMap = JSON.parse(chartMapRaw);
+            Object.keys(chartMap).forEach(function (cid) {
+              var ch = document.getElementById(cid);
+              if (ch) {
+                ch.setAttribute('data-chart-config', JSON.stringify(chartMap[cid]));
+                renderChartHost(ch);
+              }
+            });
+          } catch (_err) {
+            /* ignore invalid chart map */
+          }
+        }
+        return;
+      }
+
+      var dayBtn = e.target.closest('[data-day-pill]');
+      if (dayBtn) {
+        var dGrp = dayBtn.getAttribute('data-day-group');
+        document.querySelectorAll('[data-day-group="' + dGrp + '"]').forEach(function (b) {
+          b.classList.toggle('is-active', b === dayBtn);
+        });
+        var dDelta = dayBtn.getAttribute('data-day-delta');
+        if (dDelta) {
+          document.querySelectorAll('[data-bind="day.delta"]').forEach(function (n) { n.textContent = dDelta; });
+        }
+        var dFocus = dayBtn.getAttribute('data-day-focus');
+        var dChart = document.getElementById(dayBtn.getAttribute('data-day-chart') || '');
+        if (dChart && dFocus !== null) {
+          try {
+            var cfg = JSON.parse(dChart.getAttribute('data-chart-config') || '{}');
+            cfg.focusIndex = Number(dFocus);
+            dChart.setAttribute('data-chart-config', JSON.stringify(cfg));
+            renderChartHost(dChart);
+          } catch (_err) {
+            /* ignore */
+          }
+        }
+        return;
+      }
+
+      var calDay = e.target.closest('[data-cal-day]');
+      if (calDay) {
+        var calHost = calDay.closest('.bgc-cal-grid');
+        if (calHost) {
+          calHost.querySelectorAll('[data-cal-day]').forEach(function (d) { d.classList.toggle('is-today', d === calDay); });
+        }
+        var calLabel = calDay.getAttribute('data-cal-day');
+        document.querySelectorAll('[data-bind="cal.selected"]').forEach(function (n) { n.textContent = calLabel; });
+        return;
+      }
+
+      var pinBtn = e.target.closest('[data-map-pin]');
+      if (pinBtn) {
+        var zone = pinBtn.getAttribute('data-map-pin');
+        var wasActive = pinBtn.classList.contains('is-active');
+        var stage = pinBtn.closest('.bgc-zone-stage');
+        if (stage) {
+          stage.querySelectorAll('[data-map-pin]').forEach(function (p) { p.classList.remove('is-active'); });
+        }
+        if (!wasActive) pinBtn.classList.add('is-active');
+        var filterTarget = pinBtn.getAttribute('data-map-filter');
+        if (filterTarget) {
+          document.querySelectorAll('[data-search-item="' + filterTarget + '"]').forEach(function (row) {
+            var hay = (row.getAttribute('data-search-text') || '').toLowerCase();
+            var match = wasActive || hay.indexOf(zone.toLowerCase()) !== -1;
+            row.classList.toggle('bgc-hidden', !match);
+          });
+        }
+        return;
+      }
+
+      var expandBtn = e.target.closest('[data-expand-card]');
+      if (expandBtn) {
+        var card = expandBtn.closest('article, section');
+        if (card) openFocusModal(card);
+        return;
+      }
+
+      if (e.target.closest('[data-focus-close]') || e.target.classList.contains('bgc-focus-backdrop')) {
+        closeFocusModal();
+        return;
+      }
+
+      var kanbanMove = e.target.closest('[data-kanban-move]');
+      if (kanbanMove) {
+        var dir = kanbanMove.getAttribute('data-kanban-move');
+        var kCard = kanbanMove.closest('.bgc-task-card');
+        var kCol = kanbanMove.closest('.bgc-kanban-col');
+        var kBoard = kanbanMove.closest('.bgc-kanban');
+        if (kCard && kCol && kBoard) {
+          var cols = Array.prototype.slice.call(kBoard.querySelectorAll('.bgc-kanban-col'));
+          var idx = cols.indexOf(kCol);
+          var nextIdx = dir === 'next' ? idx + 1 : idx - 1;
+          if (nextIdx >= 0 && nextIdx < cols.length) {
+            cols[nextIdx].appendChild(kCard);
+            cols.forEach(function (c) {
+              var badge = c.querySelector('.bgc-count');
+              if (badge) badge.textContent = String(c.querySelectorAll('.bgc-task-card').length);
+            });
+          }
+        }
+        return;
+      }
+
+      var sortBtn = e.target.closest('[data-sort-col]');
+      if (sortBtn) {
+        var colIdx = Number(sortBtn.getAttribute('data-sort-col'));
+        var table = sortBtn.closest('table');
+        if (table && table.tBodies[0]) {
+          var tbody = table.tBodies[0];
+          var asc = sortBtn.getAttribute('data-sort-dir') !== 'asc';
+          table.querySelectorAll('[data-sort-col]').forEach(function (b) {
+            b.removeAttribute('data-sort-dir');
+            var arr = b.querySelector('.bgc-sort-arrow');
+            if (arr) arr.textContent = '↕';
+          });
+          sortBtn.setAttribute('data-sort-dir', asc ? 'asc' : 'desc');
+          var activeArr = sortBtn.querySelector('.bgc-sort-arrow');
+          if (activeArr) activeArr.textContent = asc ? '↑' : '↓';
+          var rows = Array.prototype.slice.call(tbody.rows);
+          rows.sort(function (a, b) {
+            var av = (a.cells[colIdx] ? a.cells[colIdx].textContent : '').trim();
+            var bv = (b.cells[colIdx] ? b.cells[colIdx].textContent : '').trim();
+            var an = Number(av);
+            var bn = Number(bv);
+            var cmp = (!isNaN(an) && !isNaN(bn) && av !== '' && bv !== '') ? (an - bn) : av.localeCompare(bv);
+            return asc ? cmp : -cmp;
+          });
+          rows.forEach(function (r) { tbody.appendChild(r); });
+        }
+        return;
+      }
+
+      var createSubmit = e.target.closest('[data-create-submit]');
+      if (createSubmit) {
+        var kind = createSubmit.getAttribute('data-create-submit');
+        handleLiveCreate(kind, createSubmit.closest('.bgc-drawer'));
+        return;
+      }
+
+      var sw = e.target.closest('[data-switch]');
+      if (sw) {
+        var cur = sw.getAttribute('aria-checked') === 'true';
+        var nextState = !cur;
+        sw.setAttribute('aria-checked', nextState ? 'true' : 'false');
+        var statusTarget = sw.getAttribute('data-switch-label');
+        if (statusTarget) {
+          var labelNode = document.getElementById(statusTarget);
+          if (labelNode) labelNode.textContent = nextState ? 'Active' : 'Standby';
+        }
+        var spokeId = sw.getAttribute('data-switch-spoke');
+        if (spokeId) {
+          var spokeEl = document.getElementById(spokeId);
+          if (spokeEl) spokeEl.classList.toggle('is-off', !nextState);
+        }
+        return;
+      }
+
+      var drawerOpen = e.target.closest('[data-drawer-open]');
+      if (drawerOpen) {
+        var dId = drawerOpen.getAttribute('data-drawer-open');
+        var drawer = document.getElementById(dId);
+        if (drawer) {
+          var title = drawerOpen.getAttribute('data-drawer-title');
+          var sub = drawerOpen.getAttribute('data-drawer-sub');
+          if (title) {
+            var tNode = drawer.querySelector('[data-drawer-bind="title"]');
+            if (tNode) tNode.textContent = title;
+          }
+          if (sub) {
+            var sNode = drawer.querySelector('[data-drawer-bind="sub"]');
+            if (sNode) sNode.textContent = sub;
+          }
+          drawer.classList.remove('bgc-hidden');
+        }
+        closeAllMenus(null);
+        return;
+      }
+
+      if (e.target.closest('[data-drawer-close]') || e.target.classList.contains('bgc-drawer-backdrop')) {
+        document.querySelectorAll('.bgc-drawer-backdrop').forEach(function (d) { d.classList.add('bgc-hidden'); });
+        return;
+      }
+
+      var viewBtn = e.target.closest('[data-view-switch]');
+      if (viewBtn) {
+        var targetView = viewBtn.getAttribute('data-view-switch');
+        var viewTitle = viewBtn.getAttribute('data-view-title');
+        document.querySelectorAll('[data-view-panel]').forEach(function (vp) {
+          vp.classList.toggle('bgc-hidden', vp.getAttribute('data-view-panel') !== targetView);
+        });
+        if (viewTitle) {
+          document.querySelectorAll('[data-console-label]').forEach(function (n) { n.textContent = viewTitle; });
+        }
+        if (targetView === 'topology') {
+          startTopologyCanvas();
+        }
+        closeAllMenus(null);
+        return;
+      }
+
+      var cmdTrigger = e.target.closest('[data-cmdk-open]');
+      if (cmdTrigger) {
+        openCmdk();
+        return;
+      }
+
+      if (e.target.classList.contains('bgc-cmdk-backdrop')) {
+        closeCmdk();
+      }
+    });
+
+    document.addEventListener('input', function (e) {
+      var search = e.target.closest('[data-search-group]');
+      if (search) {
+        var grp = search.getAttribute('data-search-group');
+        var q = search.value.trim().toLowerCase();
+        document.querySelectorAll('[data-search-item="' + grp + '"]').forEach(function (item) {
+          var hay = (item.getAttribute('data-search-text') || item.textContent || '').toLowerCase();
+          item.classList.toggle('bgc-hidden', q.length > 0 && hay.indexOf(q) === -1);
+        });
+      }
+
+      var confirmInp = e.target.closest('[data-confirm-target]');
+      if (confirmInp) {
+        var btnId = confirmInp.getAttribute('data-confirm-btn');
+        var expected = (confirmInp.getAttribute('data-confirm-target') || '').trim().toLowerCase();
+        var btn = btnId ? document.getElementById(btnId) : null;
+        if (btn) {
+          btn.disabled = confirmInp.value.trim().toLowerCase() !== expected;
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmdk();
+      } else if (e.key === 'Escape') {
+        closeAllMenus(null);
+        closeCmdk();
+        closeFocusModal();
+        document.querySelectorAll('.bgc-drawer-backdrop').forEach(function (d) { d.classList.add('bgc-hidden'); });
+      }
+    });
+  }
+
+  /* ================================================================
+     BENTO FOCUS ZOOM MODAL & LIVE CREATE HELPERS (ZERO innerHTML)
+     ================================================================ */
+  var focusBackdrop = null;
+
+  function closeFocusModal() {
+    if (focusBackdrop && focusBackdrop.parentNode) {
+      focusBackdrop.parentNode.removeChild(focusBackdrop);
+    }
+    focusBackdrop = null;
+  }
+
+  function openFocusModal(card) {
+    closeFocusModal();
+    focusBackdrop = el('div', { class: 'bgc-focus-backdrop', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Focused module' });
+    var modal = el('div', { class: 'bgc-focus-modal glass-lit-violet' });
+    var bar = el('div', { class: 'bgc-row-between' });
+    bar.appendChild(el('span', { class: 'bgc-label' }, 'Focused Module Inspection'));
+    var closeBtn = el('button', { type: 'button', class: 'bgc-btn bgc-btn-sm', 'data-focus-close': 'true' }, 'Close (Esc)');
+    bar.appendChild(closeBtn);
+    var cloned = card.cloneNode(true);
+    cloned.querySelectorAll('[data-expand-card]').forEach(function (b) { b.remove(); });
+    modal.appendChild(bar);
+    modal.appendChild(cloned);
+    focusBackdrop.appendChild(modal);
+    document.body.appendChild(focusBackdrop);
+  }
+
+  function handleLiveCreate(kind, drawer) {
+    if (!drawer) return;
+    if (kind === 'initiative') {
+      var titleInp = drawer.querySelector('[data-field="title"]');
+      var crewInp = drawer.querySelector('[data-field="crew"]');
+      var titleVal = titleInp && titleInp.value.trim() ? titleInp.value.trim() : 'New Rollout Item';
+      var crewVal = crewInp && crewInp.value.trim() ? crewInp.value.trim() : 'Core Platform Crew';
+      var rootScope = drawer.closest('.studio-pane') || document;
+      var queuedCol = rootScope.querySelector('.bgc-kanban-col-backlog');
+      if (queuedCol) {
+        var newTask = el('div', { class: 'bgc-task-card' });
+        newTask.appendChild(el('strong', null, titleVal));
+        newTask.appendChild(el('span', { class: 'bgc-muted' }, crewVal));
+        var act = el('div', { class: 'bgc-kanban-actions' });
+        act.appendChild(el('button', { type: 'button', class: 'bgc-kanban-step', 'data-kanban-move': 'prev' }, '←'));
+        act.appendChild(el('button', { type: 'button', class: 'bgc-kanban-step', 'data-kanban-move': 'next' }, 'Move →'));
+        newTask.appendChild(act);
+        queuedCol.appendChild(newTask);
+        var qCnt = queuedCol.querySelector('.bgc-count');
+        if (qCnt) qCnt.textContent = String(queuedCol.querySelectorAll('.bgc-task-card').length);
+      }
+      if (titleInp) titleInp.value = '';
+    } else if (kind === 'member') {
+      var nameInp = drawer.querySelector('[data-field="name"]');
+      var emailInp = drawer.querySelector('[data-field="email"]');
+      var roleInp = drawer.querySelector('[data-field="role"]');
+      var nameVal = nameInp && nameInp.value.trim() ? nameInp.value.trim() : 'New Operator';
+      var emailVal = emailInp && emailInp.value.trim() ? emailInp.value.trim() : 'new.operator@example.local';
+      var roleVal = roleInp && roleInp.value.trim() ? roleInp.value.trim() : 'Operator';
+      var dScope = drawer.closest('.studio-pane') || document;
+      var tbody = dScope.querySelector('[data-directory-body]');
+      if (tbody) {
+        var initials = nameVal.split(/\s+/).slice(0, 2).map(function (s) { return s.charAt(0).toUpperCase(); }).join('') || 'OP';
+        var tr = el('tr', { 'data-filter-item': 'dir', 'data-filter-tags': 'operator,pending', 'data-search-item': 'dir-rows' });
+        var td1 = el('td');
+        var rowDiv = el('div', { class: 'bgc-row' });
+        rowDiv.appendChild(el('span', { class: 'bgc-avatar' }, initials));
+        var infoDiv = el('div');
+        infoDiv.appendChild(el('strong', null, nameVal));
+        infoDiv.appendChild(el('div', { class: 'mono-data bgc-muted' }, emailVal));
+        rowDiv.appendChild(infoDiv);
+        td1.appendChild(rowDiv);
+        tr.appendChild(td1);
+        tr.appendChild(el('td', null, roleVal));
+        tr.appendChild(el('td', { class: 'mono-data bgc-secondary' }, 'site-primary'));
+        tr.appendChild(el('td', { class: 'bgc-num-col' }, '0'));
+        var td5 = el('td');
+        td5.appendChild(el('span', { class: 'bgc-delta bgc-delta-warn' }, 'Setup Pending'));
+        tr.appendChild(td5);
+        var td6 = el('td', { class: 'bgc-num-col' });
+        td6.appendChild(el('span', { class: 'mono-data bgc-muted' }, 'Added'));
+        tr.appendChild(td6);
+        tbody.insertBefore(tr, tbody.firstChild);
+      }
+      if (nameInp) nameInp.value = '';
+      if (emailInp) emailInp.value = '';
+    }
+    var backdrop = drawer.closest('.bgc-drawer-backdrop');
+    if (backdrop) backdrop.classList.add('bgc-hidden');
+  }
+
+  /* ================================================================
+     GLOBAL CMD+K COMMAND PALETTE (AUTO-MOUNTED ON EVERY TEMPLATE)
+     ================================================================ */
+  var cmdkBackdrop = null;
+  var cmdkInput = null;
+  var cmdkList = null;
+
+  function buildCmdkCommands() {
+    var items = [
+      { label: 'Switch Surface: Black Transparent Glass', hint: 'Theme', run: function () { applyTheme('dark', null, true); } },
+      { label: 'Switch Surface: White Transparent Glass', hint: 'Theme', run: function () { applyTheme('light', null, true); } },
+      { label: 'Backdrop: Topology + Horizon', hint: 'Backdrop', run: function () { applyTheme(null, 'topology-horizon', true); } },
+      { label: 'Backdrop: Blueprint Grid', hint: 'Backdrop', run: function () { applyTheme(null, 'blueprint', true); } },
+      { label: 'Backdrop: Matte', hint: 'Backdrop', run: function () { applyTheme(null, 'matte', true); } },
+      { label: 'Backdrop: Calibration Dots', hint: 'Backdrop', run: function () { applyTheme(null, 'dots', true); } },
+      { label: 'Backdrop: Horizon Glow', hint: 'Backdrop', run: function () { applyTheme(null, 'horizon', true); } }
+    ];
+    document.querySelectorAll('[data-cmdk-action]').forEach(function (node) {
+      items.push({
+        label: node.getAttribute('data-cmdk-action'),
+        hint: node.getAttribute('data-cmdk-hint') || 'Jump',
+        run: function () { node.click(); }
+      });
+    });
+    return items;
+  }
+
+  function renderCmdkList(query) {
+    if (!cmdkList) return;
+    clearNode(cmdkList);
+    var q = (query || '').trim().toLowerCase();
+    var matches = buildCmdkCommands().filter(function (c) {
+      return !q || c.label.toLowerCase().indexOf(q) !== -1 || c.hint.toLowerCase().indexOf(q) !== -1;
+    });
+    if (!matches.length) {
+      cmdkList.appendChild(el('div', { class: 'bgc-menu-item bgc-muted' }, 'No matching commands'));
+      return;
+    }
+    matches.forEach(function (cmd, idx) {
+      var btn = el('button', { type: 'button', class: 'bgc-cmdk-item' + (idx === 0 ? ' is-selected' : '') });
+      btn.appendChild(el('span', null, cmd.label));
+      btn.appendChild(el('span', { class: 'bgc-kbd' }, cmd.hint));
+      btn.addEventListener('click', function () {
+        cmd.run();
+        closeCmdk();
+      });
+      cmdkList.appendChild(btn);
+    });
+  }
+
+  function ensureCmdk() {
+    if (cmdkBackdrop) return;
+    cmdkBackdrop = el('div', { class: 'bgc-cmdk-backdrop bgc-hidden', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Command palette' });
+    var panel = el('div', { class: 'bgc-cmdk-panel glass-lit-ice' });
+    var row = el('div', { class: 'bgc-cmdk-input-row' });
+    row.appendChild(el('span', { class: 'bgc-kbd' }, '⌘K'));
+    cmdkInput = el('input', { type: 'text', class: 'bgc-input', placeholder: 'Search views, actions, or switch glass / backdrop...' });
+    cmdkInput.addEventListener('input', function () { renderCmdkList(cmdkInput.value); });
+    cmdkInput.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(cmdkList.querySelectorAll('.bgc-cmdk-item'));
+      var curIdx = items.findIndex(function (it) { return it.classList.contains('is-selected'); });
+      if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        var nextIdx = (curIdx + 1) % items.length;
+        items.forEach(function (it, i) { it.classList.toggle('is-selected', i === nextIdx); });
+        items[nextIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        var prevIdx = (curIdx - 1 + items.length) % items.length;
+        items.forEach(function (it, i) { it.classList.toggle('is-selected', i === prevIdx); });
+        items[prevIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        var active = cmdkList.querySelector('.is-selected');
+        if (active) active.click();
+      }
+    });
+    row.appendChild(cmdkInput);
+    row.appendChild(el('span', { class: 'bgc-kbd' }, 'Esc'));
+    cmdkList = el('div', { class: 'bgc-cmdk-list bgc-scroll' });
+    var foot = el('div', { class: 'bgc-cmdk-foot' });
+    foot.appendChild(el('span', null, '↑↓ Navigate · ↵ Select · Esc Close'));
+    foot.appendChild(el('span', { class: 'mono-data' }, 'Black Glass ⌘K'));
+    panel.appendChild(row);
+    panel.appendChild(cmdkList);
+    panel.appendChild(foot);
+    cmdkBackdrop.appendChild(panel);
+    document.body.appendChild(cmdkBackdrop);
+  }
+
+  function openCmdk() {
+    ensureCmdk();
+    cmdkBackdrop.classList.remove('bgc-hidden');
+    cmdkInput.value = '';
+    renderCmdkList('');
+    cmdkInput.focus();
+  }
+
+  function closeCmdk() {
+    if (cmdkBackdrop) cmdkBackdrop.classList.add('bgc-hidden');
+  }
+
+  function toggleCmdk() {
+    ensureCmdk();
+    if (cmdkBackdrop.classList.contains('bgc-hidden')) openCmdk();
+    else closeCmdk();
+  }
+
+  /* ================================================================
+     CONCENTRIC TOPOLOGY CANVAS (FOR TEMPLATE 01)
+     ================================================================ */
+  var topoStarted = false;
+  function startTopologyCanvas() {
+    var canvas = document.getElementById('bg-topology-canvas');
+    if (!canvas || topoStarted) return;
+    topoStarted = true;
+    var ctx = canvas.getContext('2d');
+    var nodes = [
+      { id: 'core', label: 'Control Core', ring: 0, angle: 0, group: 'fabric', status: 'emerald', detail: 'Primary HA Control Plane · 2/2 Healthy' },
+      { id: 'vlan-10', label: 'VLAN 10 Core', ring: 1, angle: -2.4, group: 'fabric', status: 'emerald', detail: '192.0.2.0/24 · 62% utilized' },
+      { id: 'dns-core', label: 'DNS', ring: 1, angle: -0.6, group: 'fabric', status: 'cyan', detail: '142.8k/24h · 28.4% blocked' },
+      { id: 'ntp-s2', label: 'NTP Stratum 2', ring: 1, angle: 0.7, group: 'fabric', status: 'emerald', detail: 'Locked ±0.42ms · NTS-KE :4460' },
+      { id: 'idp-oidc', label: 'Identity', ring: 1, angle: 2.0, group: 'fabric', status: 'cyan', detail: '14 Apps · OIDC PKCE + Passkeys' },
+      { id: 'hv-01', label: 'hv-01.example.local', ring: 2, angle: -2.7, group: 'metal', status: 'gold', detail: 'Hypervisor · Rack 1 U4 · 192.0.2.10' },
+      { id: 'hv-02', label: 'hv-02.example.local', ring: 2, angle: -1.8, group: 'metal', status: 'emerald', detail: 'Hypervisor · Rack 1 U6 · 192.0.2.11' },
+      { id: 'nas-01', label: 'nas-01.example.local', ring: 2, angle: 2.6, group: 'metal', status: 'emerald', detail: 'ZFS Pool · Rack 1 U8 · 192.0.2.20' },
+      { id: 'edge-gw', label: 'edge-gw-01', ring: 2, angle: -0.9, group: 'metal', status: 'emerald', detail: 'Edge Router · 192.0.2.1' },
+      { id: 'pg-01', label: 'pg-primary', ring: 3, angle: -2.9, group: 'workload', status: 'gold', detail: 'PostgreSQL · Pending service reload' },
+      { id: 'git-01', label: 'Git Forge', ring: 3, angle: 1.7, group: 'workload', status: 'cyan', detail: 'OIDC App · Runs on hv-01' },
+      { id: 'iot-04', label: 'sensor-04', ring: 3, angle: -1.4, group: 'signal', status: 'gold', detail: 'DHCP IP drifted .41 -> .44' }
+    ];
+    var edges = [
+      ['core', 'vlan-10', 38], ['core', 'dns-core', 62], ['core', 'ntp-s2', 8], ['core', 'idp-oidc', 6],
+      ['edge-gw', 'vlan-10', 44], ['edge-gw', 'dns-core', 51], ['vlan-10', 'hv-01', 28], ['vlan-10', 'hv-02', 22],
+      ['vlan-10', 'nas-01', 14], ['hv-01', 'pg-01', 34], ['hv-01', 'git-01', 12], ['idp-oidc', 'git-01', 4], ['vlan-10', 'iot-04', 9]
+    ];
+    var radii = [0, 96, 180, 255];
+    var filter = 'all';
+    var mode = 'hide';
+    var selected = nodes[0];
+    var tick = 0;
+
+    function resize() {
+      var rect = canvas.parentElement.getBoundingClientRect();
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, rect.width) * dpr;
+      canvas.height = Math.max(420, rect.height) * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function showNode(n) {
+      selected = n;
+      var t = document.getElementById('topo-node-title');
+      var d = document.getElementById('topo-node-detail');
+      var g = document.getElementById('topo-node-group');
+      if (t) t.textContent = n.label;
+      if (d) d.textContent = n.detail;
+      if (g) g.textContent = n.group.toUpperCase();
+    }
+    showNode(nodes[0]);
+
+    document.querySelectorAll('[data-topo-filter]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        filter = b.getAttribute('data-topo-filter');
+        document.querySelectorAll('[data-topo-filter]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      });
+    });
+    document.querySelectorAll('[data-topo-mode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        mode = b.getAttribute('data-topo-mode');
+        document.querySelectorAll('[data-topo-mode]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      });
+    });
+
+    canvas.addEventListener('click', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      var mx = e.clientX - rect.left - rect.width / 2;
+      var my = e.clientY - rect.top - rect.height / 2;
+      nodes.forEach(function (n) {
+        var nx = Math.cos(n.angle) * radii[n.ring];
+        var ny = Math.sin(n.angle) * radii[n.ring];
+        if (Math.hypot(mx - nx, my - ny) < 22) showNode(n);
+      });
+    });
+
+    function draw() {
+      var rect = canvas.getBoundingClientRect();
+      var cx = rect.width / 2;
+      var cy = rect.height / 2;
+      var isLight = getAppRoot().getAttribute('data-glass') === 'light';
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      radii.slice(1).forEach(function (r) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = isLight ? 'rgba(9,9,11,0.09)' : 'rgba(255,255,255,0.08)';
+        ctx.setLineDash([4, 6]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      var byId = {};
+      nodes.forEach(function (n) {
+        n.px = cx + Math.cos(n.angle) * radii[n.ring];
+        n.py = cy + Math.sin(n.angle) * radii[n.ring];
+        n.vis = filter === 'all' || n.group === filter;
+        byId[n.id] = n;
+      });
+
+      edges.forEach(function (ed, idx) {
+        var a = byId[ed[0]];
+        var b = byId[ed[1]];
+        if (!a || !b) return;
+        if (mode === 'hide' && (!a.vis || !b.vis)) return;
+        var dim = (!a.vis || !b.vis);
+        ctx.beginPath();
+        ctx.moveTo(a.px, a.py);
+        ctx.lineTo(b.px, b.py);
+        ctx.strokeStyle = isLight ? (dim ? 'rgba(9,9,11,0.05)' : 'rgba(9,9,11,0.18)') : (dim ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.16)');
+        ctx.stroke();
+
+        if (!dim && ed[2] > 0) {
+          var t = ((tick * (0.004 + ed[2] * 0.00008)) + idx * 0.17) % 1;
+          var sx = a.px + (b.px - a.px) * t;
+          var sy = a.py + (b.py - a.py) * t;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 2.3, 0, Math.PI * 2);
+          ctx.fillStyle = '#38BDF8';
+          ctx.fill();
+        }
+      });
+
+      var statusHex = { emerald: '#22C55E', cyan: '#38BDF8', gold: '#F59E0B', crimson: '#EF4444' };
+      nodes.forEach(function (n) {
+        if (mode === 'hide' && !n.vis) return;
+        ctx.globalAlpha = n.vis ? 1 : 0.2;
+        ctx.beginPath();
+        ctx.arc(n.px, n.py, n === selected ? 17 : 13, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? 'rgba(255,255,255,0.92)' : 'rgba(12,13,18,0.92)';
+        ctx.fill();
+        ctx.lineWidth = n === selected ? 2 : 1.3;
+        ctx.strokeStyle = statusHex[n.status] || '#38BDF8';
+        ctx.stroke();
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.fillStyle = isLight ? '#09090B' : '#E4E4E7';
+        ctx.textAlign = 'center';
+        ctx.fillText(n.label, n.px, n.py + 28);
+        ctx.globalAlpha = 1;
+      });
+
+      tick += 1;
+      window.requestAnimationFrame(draw);
+    }
+    window.requestAnimationFrame(draw);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initTheme();
+    initCharts();
+    initTilt();
+    initClocks();
+    initInteractions();
+  });
+
+  window.BlackGlass = {
+    applyTheme: applyTheme,
+    renderCharts: initCharts,
+    openCommandPalette: openCmdk
+  };
+})();
+
+  </script>
+</body>
+</html>
