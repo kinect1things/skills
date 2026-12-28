@@ -339,8 +339,8 @@
   border-radius: var(--radius-md);
   border: 1px solid var(--border-card);
   background: var(--tooltip-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow: var(--specular), var(--shadow-popover);
   pointer-events: none;
   font-size: 11px;
@@ -760,9 +760,9 @@ button.bgc-card {
   padding: 8px 11px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-card);
-  background: var(--bar-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: var(--glass-clear-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   box-shadow: var(--specular), 0 10px 24px -10px rgba(0, 0, 0, 0.8);
   font-size: 11.5px;
   cursor: pointer;
@@ -803,9 +803,9 @@ button.bgc-card {
   padding: 11px 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-card);
-  background: var(--bar-bg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  background: var(--glass-clear-bg);
+  backdrop-filter: blur(var(--glass-blur-card)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur-card)) saturate(var(--glass-saturate));
   box-shadow: var(--specular), var(--shadow);
   z-index: 4;
 }
@@ -847,7 +847,8 @@ button.bgc-card {
   border-radius: var(--radius-md);
   border: 1px solid rgba(239, 68, 68, 0.36);
   background: var(--bar-bg);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   font-size: 12px;
 }
 
@@ -1278,7 +1279,7 @@ button.bgc-card {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: #020204;
+  background: var(--bg-canvas);
 }
 
 .gallery-meta-strip {
@@ -1310,7 +1311,6 @@ button.bgc-card {
   height: 100%;
   border: none;
   background: var(--bg-canvas);
-  transition: width 200ms ease;
 }
 
 .gallery-frame-wrap.is-tablet .gallery-frame {

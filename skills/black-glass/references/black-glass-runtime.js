@@ -1125,7 +1125,7 @@
         newTask.appendChild(el('strong', null, titleVal));
         newTask.appendChild(el('span', { class: 'bgc-muted' }, crewVal));
         var act = el('div', { class: 'bgc-kanban-actions' });
-        act.appendChild(el('button', { type: 'button', class: 'bgc-kanban-step', 'data-kanban-move': 'prev' }, '←'));
+        act.appendChild(el('button', { type: 'button', class: 'bgc-kanban-step', 'data-kanban-move': 'prev', 'aria-label': 'Move card to previous stage' }, '←'));
         act.appendChild(el('button', { type: 'button', class: 'bgc-kanban-step', 'data-kanban-move': 'next' }, 'Move →'));
         newTask.appendChild(act);
         queuedCol.appendChild(newTask);

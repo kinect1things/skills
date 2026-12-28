@@ -1,0 +1,76 @@
+{
+  "skill_name": "black-glass",
+  "version": "2.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "mode": "build",
+      "prompt": "Using the black-glass skill, scaffold a multi-module platform landing page for Inventory, DNS, DHCP, Identity, Messaging, and Incidents with Dark/White Glass support.",
+      "expected_template": "01-product-hub",
+      "expectations": [
+        "Uses zero-left-pane 3-band layout (5-card top strip, 3x2 frosted glass squares with .brk corner brackets, live signals, scrollable activity)",
+        "Uses crisp single-noun titles with zero 'Thing & Thing' compound headings",
+        "Keeps personal account links (Profile, Passkeys, Sessions, Tokens, Appearance, Sign Out) inside the top-right user dropdown",
+        "Passes scripts/black-glass-lint.py --strict-csp with FLOOR=0"
+      ]
+    },
+    {
+      "id": 2,
+      "mode": "build",
+      "prompt": "Using black-glass, build a DNS request volume and pipeline comparison page showing last 30 days vs prior year plus a 5-stage conversion funnel.",
+      "expected_template": "02-comparison-analytics",
+      "expectations": [
+        "Uses 70/30 top split with dual-area solid-vs-dotted comparison chart and 3 stacked metric cards",
+        "Uses hatched-funnel for the 5-stage baseline vs current comparison",
+        "Uses declarative data-chart-config attributes with zero inline <script> or style= attributes",
+        "Uses one focal accent series rather than dual Y-axes"
+      ]
+    },
+    {
+      "id": 3,
+      "mode": "build",
+      "prompt": "Using black-glass, build a dense executive cluster health wall with Droste nested micro-frames, an arc gauge, diverging ingress/egress bars, and expandable module inspection.",
+      "expected_template": "03-obsidian-bento-wall",
+      "expectations": [
+        "Uses 12-column .bgc-bento grid with .bgc-droste-frame nested tonal wells",
+        "Never stacks backdrop-filter blur inside .bgc-droste-frame (BG-05)",
+        "Provides aria-label on every icon-only expand button (BG-06)",
+        "Supports both data-glass=dark and data-glass=light with zero hardcoded hex colors outside tokens"
+      ]
+    },
+    {
+      "id": 4,
+      "mode": "redesign",
+      "prompt": "Using black-glass redesign, reskin an existing Rust Askama/HTMX directory page into template 10-faceted-directory without breaking any forms, input names, or hx-post routes.",
+      "expected_template": "10-faceted-directory",
+      "expectations": [
+        "Runs black-glass-lint.py --snapshot-before before editing existing templates",
+        "Preserves every existing route, form action, input name, and hx-* attribute verified by --check-wiring",
+        "Preserves type-to-confirm guard on destructive actions and keeps submit enabled at rest",
+        "Uses overflow-x: clip (never overflow-x: hidden) so sticky table headers remain functional"
+      ]
+    },
+    {
+      "id": 5,
+      "mode": "audit",
+      "prompt": "Using black-glass audit, review ./web/templates and report glass accessibility, strict-CSP, and craft findings without editing any files.",
+      "expected_template": "none",
+      "expectations": [
+        "Makes zero edits to target files",
+        "Runs scripts/black-glass-lint.py and reports FLOOR, REFLEX, and FINISH counts accurately",
+        "Checks prefers-reduced-transparency, prefers-contrast: more, prefers-reduced-motion, and :focus-visible"
+      ]
+    },
+    {
+      "id": 6,
+      "mode": "build",
+      "prompt": "Using black-glass, build an interactive spatial topology stage with 4 toggleable services floating over a hub canvas plus a depth-fading connected integrations list.",
+      "expected_template": "07-spatial-control-stage",
+      "expectations": [
+        "Uses .bgc-glass-clear or clear density tokens for spatial callout cards over the grid canvas",
+        "Gives every role=switch toggle an explicit aria-label and wires live spoke line state",
+        "Maintains solid opaque readability under prefers-reduced-transparency: reduce and prefers-contrast: more"
+      ]
+    }
+  ]
+}

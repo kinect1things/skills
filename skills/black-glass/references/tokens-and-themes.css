@@ -67,6 +67,16 @@
   --track-bg: rgba(255, 255, 255, 0.06);
   --tooltip-bg: rgba(12, 13, 18, 0.96);
 
+  /* Optical Glass & Control Sizing Tokens */
+  --glass-blur: 20px;
+  --glass-blur-card: 22px;
+  --glass-blur-heavy: 26px;
+  --glass-saturate: 125%;
+  --glass-clear-bg: rgba(10, 11, 15, 0.42);
+  --ctrl-h-sm: 28px;
+  --ctrl-h-md: 32px;
+  --ctrl-h-lg: 40px;
+
   /* Layout Metrics */
   --radius-sm: 0.45rem;
   --radius-md: 0.75rem;
@@ -78,6 +88,7 @@
 
 [data-glass="light"] {
   color-scheme: light;
+  --glass-clear-bg: rgba(255, 255, 255, 0.48);
 
   /* Inverted Zinc White Transparent Glass Ladder */
   --bg-canvas: #F4F4F5;
@@ -131,11 +142,39 @@
   --tooltip-bg: rgba(255, 255, 255, 0.97);
 }
 
+/* OS Auto-Mode Parity when data-glass is not explicitly set */
+@media (prefers-color-scheme: light) {
+  :root:not([data-glass]) {
+    color-scheme: light;
+    --bg-canvas: #F4F4F5;
+    --surface-base: #F4F4F5;
+    --surface-panel: rgba(255, 255, 255, 0.78);
+    --surface-well: rgba(9, 9, 11, 0.036);
+    --surface-elevated: rgba(255, 255, 255, 0.94);
+    --bar-bg: rgba(255, 255, 255, 0.82);
+    --strip-bg: rgba(255, 255, 255, 0.76);
+    --card-bg: rgba(255, 255, 255, 0.76);
+    --card-hover: rgba(255, 255, 255, 0.94);
+    --rail-bg: rgba(255, 255, 255, 0.82);
+    --border-subtle: rgba(9, 9, 11, 0.09);
+    --border-card: rgba(9, 9, 11, 0.105);
+    --border-hover: rgba(9, 9, 11, 0.25);
+    --text-primary: #09090B;
+    --text-secondary: #52525B;
+    --text-muted: #71717A;
+    --text-faint: #A1A1AA;
+    --seg-bg: rgba(9, 9, 11, 0.045);
+    --seg-active: #FFFFFF;
+    --tooltip-bg: rgba(255, 255, 255, 0.97);
+  }
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.45;
@@ -289,39 +328,48 @@ a {
    ================================================================ */
 .console-topbar {
   background: var(--bar-bg);
-  backdrop-filter: blur(20px) saturate(120%);
-  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .console-strip {
   background: var(--strip-bg);
-  backdrop-filter: blur(20px) saturate(120%);
-  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   border: 1px solid var(--border-subtle);
   box-shadow: var(--specular);
 }
 
 .console-rail {
   background: var(--rail-bg);
-  backdrop-filter: blur(20px) saturate(120%);
-  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   border-right: 1px solid var(--border-subtle);
 }
 
 .console-footer {
   background: var(--bar-bg);
-  backdrop-filter: blur(20px) saturate(120%);
-  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   border-top: 1px solid var(--border-subtle);
 }
 
 .console-popover {
   background: var(--bar-bg);
-  backdrop-filter: blur(26px) saturate(140%);
-  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur-heavy)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur-heavy)) saturate(var(--glass-saturate));
   border: 1px solid var(--border-card);
   box-shadow: var(--specular), var(--shadow-popover);
+}
+
+/* Clear Optical Glass Variant (for pins/overlays over spatial maps & rich backdrops) */
+.bgc-glass-clear {
+  background: var(--glass-clear-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--border-card);
+  box-shadow: var(--specular);
 }
 
 .popover-tile {
@@ -376,8 +424,8 @@ a {
 .hud-module {
   position: relative;
   background: var(--card-bg);
-  backdrop-filter: blur(22px) saturate(130%);
-  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  backdrop-filter: blur(var(--glass-blur-card)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur-card)) saturate(var(--glass-saturate));
   border: 1px solid var(--border-card);
   border-bottom-color: rgba(0, 0, 0, 0.55);
   box-shadow:
@@ -591,7 +639,7 @@ a {
   flex-direction: column;
   background: var(--bg-canvas);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .bgc-app-locked {
@@ -791,26 +839,48 @@ a {
   padding: 12px 14px;
 }
 
-/* Monochrome Frosted-Glass Buttons & Controls (Zero Neon Glow) */
+/* Monochrome Frosted-Glass Buttons & Controls (Zero Neon Glow, 8-State Support) */
 .bgc-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 6px 12px;
+  min-height: var(--ctrl-h-md);
+  padding: 0 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   background: var(--seg-bg);
   color: var(--text-primary);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
 }
 
 .bgc-btn:hover {
   background: var(--seg-active);
   border-color: var(--border-hover);
+}
+
+.bgc-btn:focus-visible {
+  outline-color: var(--cyan);
+}
+
+:not([data-press="none"]) .bgc-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.bgc-btn.is-loading {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.bgc-btn-lg {
+  min-height: var(--ctrl-h-lg);
+  padding: 0 16px;
+  font-size: 13px;
 }
 
 .bgc-btn-primary {
@@ -848,7 +918,8 @@ a {
 }
 
 .bgc-btn-sm {
-  padding: 4px 9px;
+  min-height: var(--ctrl-h-sm);
+  padding: 0 9px;
   font-size: 11.5px;
 }
 
@@ -898,17 +969,33 @@ a {
 
 .bgc-field {
   width: 100%;
-  padding: 8px 11px;
+  min-height: var(--ctrl-h-md);
+  padding: 6px 11px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
+  outline: 2px solid transparent;
+  outline-offset: -3px;
   background: var(--surface-well);
   font-size: 12.5px;
   color: var(--text-primary);
 }
 
-.bgc-field:focus {
+.bgc-field:focus-visible {
   border-color: var(--border-hover);
-  outline: none;
+  outline-color: var(--cyan);
+}
+
+.bgc-field.is-error {
+  border-color: var(--crimson);
+}
+
+.bgc-field.is-success {
+  border-color: var(--emerald);
+}
+
+.bgc-field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .bgc-kbd {
@@ -1339,11 +1426,92 @@ a {
   .bgc-hide-sm { display: none; }
 }
 
+/* Opt-In Native Progressive Squircle Corners (zero clip-path hacks) */
+[data-corners="squircle"] .bgc-card,
+[data-corners="squircle"] .hud-module,
+[data-corners="squircle"] .bgc-droste-frame,
+[data-corners="squircle"] .bgc-btn,
+[data-corners="squircle"] .console-popover {
+  corner-shape: squircle;
+}
+
+/* Display Heading Overflow Guards */
+.bgc-h1,
+.bgc-h2,
+.bgc-h3 {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* Glass Accessibility: Opaque Solid Fallbacks for Reduced Transparency */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-glass="dark"] {
+    --glass-blur: 0px;
+    --glass-blur-card: 0px;
+    --glass-blur-heavy: 0px;
+    --bar-bg: #0B0C10;
+    --strip-bg: #0F1117;
+    --card-bg: #0F1117;
+    --card-hover: #171A23;
+    --rail-bg: #0B0C10;
+    --surface-panel: #0F1117;
+    --glass-clear-bg: #0F1117;
+  }
+
+  [data-glass="light"] {
+    --glass-blur: 0px;
+    --glass-blur-card: 0px;
+    --glass-blur-heavy: 0px;
+    --bar-bg: #FFFFFF;
+    --strip-bg: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --card-hover: #F4F4F5;
+    --rail-bg: #FFFFFF;
+    --surface-panel: #FFFFFF;
+    --glass-clear-bg: #FFFFFF;
+  }
+}
+
+/* Glass Accessibility: Stronger Borders & Opaque Surfaces for High Contrast */
+@media (prefers-contrast: more) {
+  :root,
+  [data-glass="dark"] {
+    --glass-blur: 0px;
+    --glass-blur-card: 0px;
+    --glass-blur-heavy: 0px;
+    --bar-bg: #07080B;
+    --strip-bg: #0C0D12;
+    --card-bg: #0C0D12;
+    --rail-bg: #07080B;
+    --border-subtle: rgba(255, 255, 255, 0.32);
+    --border-card: rgba(255, 255, 255, 0.42);
+    --border-hover: rgba(255, 255, 255, 0.72);
+    --text-secondary: #D4D4D8;
+    --text-muted: #A1A1AA;
+  }
+
+  [data-glass="light"] {
+    --glass-blur: 0px;
+    --glass-blur-card: 0px;
+    --glass-blur-heavy: 0px;
+    --bar-bg: #FFFFFF;
+    --strip-bg: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --rail-bg: #FFFFFF;
+    --border-subtle: rgba(9, 9, 11, 0.34);
+    --border-card: rgba(9, 9, 11, 0.44);
+    --border-hover: rgba(9, 9, 11, 0.78);
+    --text-secondary: #27272A;
+    --text-muted: #3F3F46;
   }
 }
