@@ -292,6 +292,19 @@
   }
 }
 
+/* Display heading overflow guard + optional progressive squircles */
+.hud-display-title,
+.inspector-title {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+:root[data-corners="squircle"] .hud-glass,
+:root[data-corners="squircle"] .hud-glass--clear,
+:root[data-corners="squircle"] .hud-inner {
+  corner-shape: squircle;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

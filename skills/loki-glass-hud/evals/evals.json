@@ -1,0 +1,46 @@
+{
+  "skill_name": "loki-glass-hud",
+  "version": "1.1.0",
+  "evals": [
+    {
+      "id": 1,
+      "mode": "build",
+      "prompt": "Using loki-glass-hud, build a 3D spatial cluster operations HUD for 4 hypervisor nodes with live throughput sparklines, a slide-over inspector, and a settings gear.",
+      "expectations": [
+        "Separates data/transport inside HudDataAdapter and configures entities[] in a domain config",
+        "Uses .hud-glass on outer wings and .hud-inner for nested cards (no double backdrop-filter)",
+        "Declares prefers-reduced-transparency, prefers-contrast: more, prefers-reduced-motion, and data-glass=solid fallbacks",
+        "Uses overflow-x: clip on scrollable drawers and gives every swatch/close/icon button an explicit aria-label"
+      ]
+    },
+    {
+      "id": 2,
+      "mode": "build",
+      "prompt": "Using loki-glass-hud, add 3D-projected node callouts over a WebGL Time Loom stage that fade cleanly near side wings.",
+      "expectations": [
+        "Positions callouts using transform: translate3d(...) rather than style.left/style.top in requestAnimationFrame",
+        "Clamps dt at 50ms with frame-rate-independent damping and pauses rAF on visibilitychange hidden",
+        "Renders a single static frame when prefers-reduced-motion: reduce is active"
+      ]
+    },
+    {
+      "id": 3,
+      "mode": "redesign",
+      "prompt": "Using loki-glass-hud redesign, wrap an existing monitoring React/Vite view in the Hybrid canopy without dropping any existing routes, actions, or form fields.",
+      "expectations": [
+        "Preserves all existing routes, buttons, inputs, and event wiring",
+        "Mounts HudStage3D behind the existing router shell instead of replacing domain state",
+        "Replaces decorative fluff with real sparklines and live adapter status readouts"
+      ]
+    },
+    {
+      "id": 4,
+      "mode": "audit",
+      "prompt": "Using loki-glass-hud audit, inspect an existing HUD page for glass legibility, accessibility fallbacks, and compositor performance without modifying files.",
+      "expectations": [
+        "Makes zero edits to target files",
+        "Checks glass-on-glass nesting, WCAG AA contrast with glow off, reduced-transparency/contrast/motion fallbacks, and rAF layout thrash"
+      ]
+    }
+  ]
+}

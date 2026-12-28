@@ -918,7 +918,7 @@
       flex-direction: column;
       gap: 14px;
       overflow-y: auto;
-      overflow-x: hidden;
+      overflow-x: clip;
       scrollbar-width: thin;
       scrollbar-color: rgba(var(--hud-accent-rgb), 0.25) transparent;
       opacity: 0;
@@ -1039,7 +1039,28 @@
 
     :focus-visible { outline: 2px solid var(--hud-accent); outline-offset: 2px; }
     :root[data-glass="solid"] .hud-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--hud-glass-bg-solid); }
-    @media (prefers-reduced-transparency: reduce) { .hud-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--hud-glass-bg-solid); } }
+    @media (prefers-reduced-transparency: reduce) {
+      .hud-glass,
+      .radial-ring-bg { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--hud-glass-bg-solid); }
+    }
+    @media (prefers-contrast: more) {
+      :root {
+        --hud-glass-bg: #05080F;
+        --hud-glass-bg-elevated: #05080F;
+        --hud-hairline: var(--hud-accent);
+        --hud-text-secondary: #DCE9F7;
+        --hud-text-muted: #BFD4E8;
+      }
+      .hud-glass,
+      .radial-ring-bg { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--hud-glass-bg-solid); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
 
     @media (max-width: 1080px) {
       body { overflow-y: auto; }

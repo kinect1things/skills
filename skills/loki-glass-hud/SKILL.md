@@ -27,6 +27,8 @@ Synthesizes proven craft from `JarvisOS`, `impeccable`, `frontend-ui-engineer`, 
 | **Live hue & preference switcher engine (JS)** | [references/theme-engine.js](references/theme-engine.js) |
 | **3 integrated background recipes** | [references/integrated-backgrounds.md](references/integrated-backgrounds.md) |
 | **Glass HUD component snippets** | [references/hud-components.md](references/hud-components.md) |
+| **Incorrect / Correct rule cards (glass, motion, a11y)** | [references/rules.md](references/rules.md) |
+| **Skill verification eval suite** | [evals/evals.json](evals/evals.json) |
 | **Priority-ranked ship gate & provenance** | [references/quality-checklist.md](references/quality-checklist.md) |
 
 ---
@@ -82,6 +84,7 @@ Follow the strict translation pipeline **`Domain Contract → Tokens → 3D Stag
 - **No fake sci-fi fluff:** No `LOADING...` filler, fake hex dumps, meaningless `AZ/EL` coordinates, or decorative sine waves standing in for real telemetry.
 - **No cheap flat 3D wireframes:** Always layer additive core + soft aura sheaths, soft radial-glow sprites, depth fog (`FogExp2`), or Fresnel GLSL shaders.
 - **Theme browser-default surfaces:** Style `::selection`, thin dark scrollbars (`scrollbar-width: thin`), `:focus-visible` rings, and `font-variant-numeric: tabular-nums`.
-- **Complete states & accessibility:** Handle `loading`, `empty`, `stale`, `error`, and `disabled` states; honor `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast: more`, plus the in-app `data-glass="solid"` toggle (required for Safari).
+- **Complete states & accessibility:** Handle `loading`, `empty`, `stale`, `error`, and `disabled` states; honor `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast: more`, plus the in-app `data-glass="solid"` toggle (required for Safari). Name every icon, close, and swatch control with `aria-label`, and use `overflow-x: clip` (never `overflow-x: hidden`) on scrollable panels so sticky headers stay intact.
+- **Explicit operating modes:** Default to **`build`** for greenfield HUDs; on an existing app, only restyle when asked to **`redesign`** (preserving all routes, forms, and handlers) or run a read-only **`audit`** without editing files.
 - **Compositor-grade 60/120Hz smoothness:** Use frame-rate-independent exponential damping (`1 - Math.exp(-lambda * dt)` with `dt` clamped at `50ms`), position 3D-projected DOM callouts strictly via `transform: translate3d(...)` (never `style.left`/`style.top` in `rAF`), pre-allocate scratch vectors outside the render loop (zero per-frame GC), and pause `requestAnimationFrame` on `visibilitychange` (`hidden`).
 - **Explicit z-index scale:** `0` 3D stage · `1` atmosphere · `2` canopy/callouts · `3` app shell · `15–25` docks/micro-HUD · `38–45` inspector/settings · `55–60` radial/command palette.

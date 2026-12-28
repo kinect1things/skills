@@ -247,7 +247,7 @@
   </button>
 
   <section id="settings-card" class="hud-glass hud-settings-card" role="dialog" aria-labelledby="settings-title" data-open="false">
-    <div class="pane__eyebrow" style="margin-bottom:12px;"><span id="settings-title">Framework &amp; Optics</span><button id="settings-close" type="button" class="settings-close">&times;</button></div>
+    <div class="pane__eyebrow" style="margin-bottom:12px;"><span id="settings-title">Framework &amp; Optics</span><button id="settings-close" type="button" class="settings-close" aria-label="Close settings">&times;</button></div>
 
     <div class="hud-inner settings-group">
       <div class="settings-label-row hud-mono"><span>Domain Config Preset</span></div>
@@ -271,12 +271,12 @@
     <div class="hud-inner settings-group">
       <div class="settings-label-row hud-mono"><span>Color Spectrum</span><strong id="hue-readout">39° GOLD</strong></div>
       <div class="hud-swatches">
-        <button class="hud-swatch" data-preset="gold"    aria-pressed="true"  style="--swatch:#EFC26A"></button>
-        <button class="hud-swatch" data-preset="emerald" aria-pressed="false" style="--swatch:#52D6B8"></button>
-        <button class="hud-swatch" data-preset="cyan"    aria-pressed="false" style="--swatch:#6AD8F5"></button>
-        <button class="hud-swatch" data-preset="crimson" aria-pressed="false" style="--swatch:#E87478"></button>
-        <button class="hud-swatch" data-preset="cobalt"  aria-pressed="false" style="--swatch:#74A8F8"></button>
-        <button class="hud-swatch" data-preset="frost"   aria-pressed="false" style="--swatch:#E5E9F0"></button>
+        <button type="button" class="hud-swatch" data-preset="gold"    aria-label="Gold theme"    aria-pressed="true"  style="--swatch:#EFC26A"></button>
+        <button type="button" class="hud-swatch" data-preset="emerald" aria-label="Emerald theme" aria-pressed="false" style="--swatch:#52D6B8"></button>
+        <button type="button" class="hud-swatch" data-preset="cyan"    aria-label="Cyan theme"    aria-pressed="false" style="--swatch:#6AD8F5"></button>
+        <button type="button" class="hud-swatch" data-preset="crimson" aria-label="Crimson theme" aria-pressed="false" style="--swatch:#E87478"></button>
+        <button type="button" class="hud-swatch" data-preset="cobalt"  aria-label="Cobalt theme"  aria-pressed="false" style="--swatch:#74A8F8"></button>
+        <button type="button" class="hud-swatch" data-preset="frost"   aria-label="Frost theme"   aria-pressed="false" style="--swatch:#E5E9F0"></button>
       </div>
       <input type="range" id="hue-slider" class="hud-range hud-range--hue" min="0" max="360" value="39" aria-label="Custom hue" />
     </div>
