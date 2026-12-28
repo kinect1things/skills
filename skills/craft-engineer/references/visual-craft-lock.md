@@ -44,11 +44,16 @@ Before touching any file in a repository that has a frontend or UI, inventory an
 When a hotspot includes frontend/UI code:
 1. **Refactor the seam, not the skin.** Move data shaping, polling, error normalization, and transport logic into a clean headless module (`*Adapter`, `*Store`, `*Client`), leaving the component's rendered DOM hierarchy, class names, CSS tokens, and shader/canvas math intact.
 2. **Never "clean up" aesthetics as a side effect.** If you notice a real visual defect (e.g., broken contrast, overlapping labels, overflow clipping), report it as a separate finding—do not silently restyle the page during an architecture or bug-fix pass.
-3. **Visual Parity Check (Mandatory if any UI/CSS/template file changed):**
-   - Run the deterministic **Pre-Commit Visual Diff Gate** before claiming completion on any non-visual task:
+3. **Visual & Wiring Parity Check (Mandatory if any UI/CSS/template file changed):**
+   - Before refactoring any UI/template seam, snapshot existing interactive controls (links, forms, handlers, `data-testid`) so none disappear silently:
+     ```bash
+     bash <skill_dir>/scripts/craft-gate.sh --wiring-record
+     ```
+   - After editing, run both the **Pre-Commit Visual Diff Gate** and the **Wiring Check Gate**:
      ```bash
      bash <skill_dir>/scripts/craft-gate.sh --visual
+     bash <skill_dir>/scripts/craft-gate.sh --wiring-check
      ```
-   - If the gate exits non-zero during a non-visual `deepen`, `fix`, or `security` pass, either **revert those visual hunks** or explicitly justify them to the user and obtain sign-off before finishing.
+   - If either gate exits non-zero during a non-visual `deepen`, `fix`, or `security` pass, restore the missing control / revert those visual hunks, or explicitly justify them to the user and obtain sign-off before finishing.
    - Verify DOM structure, root `data-*` attributes, CSS token definitions, and `z-index` strata are preserved.
    - When a dev server + headless browser (Playwright/DevTools) is available, verify desktop (`≥1280px`) and mobile (`390px`) render with zero console errors, zero broken glass/canvas layers, and preserved 3D/glass depth. If no browser is available, report visual parity as `UNOBSERVABLE`—never `PASS`.

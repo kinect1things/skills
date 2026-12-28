@@ -161,10 +161,23 @@ def check_destructive_git(command: str) -> str | None:
         except ValueError:
             tokens = seg.split()
 
+        bare = strip_command_prefixes(tokens)
+        if bare[:3] == ["gh", "repo", "create"]:
+            return (
+                "Blocked repo creation: only the owner creates repositories "
+                "(`gh repo create`). Work on a branch in an existing repo."
+            )
+
         parsed = parse_git_subcommand(tokens)
         if parsed is None:
             continue
         subcmd, args = parsed
+
+        if subcmd == "init":
+            return (
+                "Blocked repo creation: only the owner creates repositories (`git init`). "
+                "Test hooks or scripts inside an existing checkout or a git worktree."
+            )
         opts = opts_before_double_dash(args)
 
         if subcmd == "push" and (
@@ -285,6 +298,10 @@ def run_selftest() -> int:
         "git commit -n -m 'skip'",
         "git checkout -- .",
         "git restore --worktree .",
+        "git init",
+        "git -C /tmp/t init -q",
+        "T=$(mktemp -d) && git -C $T init",
+        "gh repo create example-org/x --private",
     ]
     allowed_cmds = [
         "git status -sb",
@@ -293,6 +310,8 @@ def run_selftest() -> int:
         'git commit -m "document git reset --hard hazard"',
         'grep "git reset --hard" README.md',
         'echo "git clean -fd"',
+        'grep -n "git init" notes.md',
+        "gh repo view example-org/x",
         "ls -la",
     ]
 

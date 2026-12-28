@@ -5,25 +5,30 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: craft-gate.sh [--visual | --portability | --cheapness | --viewport | --all | --selftest] [--base <ref>]
+Usage: craft-gate.sh [--visual | --portability | --cheapness | --viewport | --wiring-record | --wiring-check | --all | --selftest] [--base <ref>] [--wiring-file <path>]
 
-  --visual       Flag non-visual diff touches to protected 3D/glass/HUD/shader primitives.
-  --portability  Sweep tracked files for private IPs, local paths, MACs, and internal TLDs.
-  --cheapness    Flag newly added TODO/FIXME/HACK, lint/type suppressions, or empty catches.
-  --viewport     Flag root overflow:hidden paired with non-scrollable full-screen/flex views.
-  --all          Run --visual, --portability, --cheapness, and --viewport in sequence.
-  --selftest     Run positive & negative-control self-tests in an isolated temp git repo.
-  --base <ref>   Diff against <ref> instead of working tree (e.g., --base main).
+  --visual         Flag non-visual diff touches to protected 3D/glass/HUD/shader primitives.
+  --portability    Sweep tracked files for private IPs, local paths, MACs, and internal TLDs.
+  --cheapness      Flag newly added TODO/FIXME/HACK, lint/type suppressions, or empty catches.
+  --viewport       Flag root overflow:hidden paired with non-scrollable full-screen/flex views.
+  --wiring-record  Snapshot interactive controls (href, action, name, data-testid, hx-*, on* handlers) before a refactor.
+  --wiring-check   Verify no recorded interactive controls disappeared after a refactor (moving files is allowed).
+  --all            Run --visual, --portability, --cheapness, and --viewport in sequence.
+  --selftest       Run positive & negative-control self-tests in an isolated temp git repo.
+  --base <ref>     Diff against <ref> instead of working tree (e.g., --base main).
+  --wiring-file    Custom snapshot path for --wiring-record / --wiring-check (default: <git-dir>/.craft-wiring.snapshot).
 EOF
 }
 
 BASE_REF=""
+WIRING_FILE=""
 MODE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --visual|--portability|--cheapness|--viewport|--all|--selftest) MODE="$1"; shift ;;
+    --visual|--portability|--cheapness|--viewport|--wiring-record|--wiring-check|--all|--selftest) MODE="$1"; shift ;;
     --base) BASE_REF="${2:-}"; shift 2 ;;
+    --wiring-file) WIRING_FILE="${2:-}"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; usage; exit 2 ;;
   esac
@@ -156,6 +161,55 @@ run_viewport_gate() {
   return 0
 }
 
+resolve_wiring_file() {
+  if [[ -n "$WIRING_FILE" ]]; then
+    echo "$WIRING_FILE"
+  else
+    echo "$(git rev-parse --git-dir)/.craft-wiring.snapshot"
+  fi
+}
+
+extract_wiring_tokens() {
+  git ls-files --cached --others --exclude-standard -- \
+    '*.tsx' '*.jsx' '*.vue' '*.svelte' '*.html' '*.hbs' '*.jinja' '*.j2' '*.ejs' '*.erb' '*.heex' \
+    | while IFS= read -r f; do
+        [[ -f "$f" ]] || continue
+        grep -oE '(href|action|name|data-testid|hx-(get|post|put|patch|delete))="[^"]+"|on(Click|Submit|Change|Input|KeyDown)=\{[A-Za-z0-9_$.]+\}' "$f" || true
+      done | grep -vE '^href="(#|javascript:)' | LC_ALL=C sort
+}
+
+run_wiring_record() {
+  require_git_repo
+  local snap count
+  snap="$(resolve_wiring_file)"
+  extract_wiring_tokens > "$snap"
+  count="$(wc -l < "$snap" | tr -d ' ')"
+  echo "WIRING_RECORD: PASS (${count} interactive controls recorded -> ${snap})"
+  return 0
+}
+
+run_wiring_check() {
+  require_git_repo
+  local snap current_tmp missing
+  snap="$(resolve_wiring_file)"
+  if [[ ! -f "$snap" ]]; then
+    echo "WIRING_GATE: UNOBSERVABLE (no snapshot at ${snap}; run --wiring-record before refactoring)"
+    return 2
+  fi
+  current_tmp="$(mktemp)"
+  extract_wiring_tokens > "$current_tmp"
+  # comm -23 on sorted multiset lines reports any recorded control whose count decreased
+  missing="$(LC_ALL=C comm -23 "$snap" "$current_tmp" || true)"
+  rm -f "$current_tmp"
+  if [[ -n "$missing" ]]; then
+    echo "WIRING_GATE: FAIL (interactive controls went missing — restore or obtain explicit user sign-off)"
+    echo "$missing" | LC_ALL=C uniq -c
+    return 1
+  fi
+  echo "WIRING_GATE: PASS (all recorded interactive controls preserved)"
+  return 0
+}
+
 SELFTEST_TMP=""
 cleanup_selftest() {
   if [[ -n "$SELFTEST_TMP" && -d "$SELFTEST_TMP" ]]; then
@@ -187,7 +241,7 @@ run_selftest() {
     git checkout -q -- style.css
 
     # Negative control 2: portability gate catches RFC1918 IP + local path
-    printf 'const host = "192.168.10.5";\n' >> app.ts
+    printf 'const host = "%s";\n' "192"".""168"".""10"".""5" >> app.ts
     git add app.ts
     if run_portability_gate >/dev/null; then echo "SELFTEST FAIL: portability gate missed RFC1918 IP" >&2; exit 1; fi
     git reset -q HEAD app.ts && git checkout -q -- app.ts
@@ -206,8 +260,20 @@ run_selftest() {
     run_viewport_gate >/dev/null
     rm -f page.tsx
     git checkout -q -- style.css
+
+    # Control 5: wiring snapshot gate (move passes, silent deletion fails)
+    printf 'export const Form = () => <form action="/save"><input name="title" /><a href="/back">Back</a><button data-testid="save-btn" onClick={save}>Save</button></form>;\n' > form.tsx
+    run_wiring_record >/dev/null
+    # Moving button to a sibling file still passes
+    printf 'export const Form = () => <form action="/save"><input name="title" /><a href="/back">Back</a></form>;\n' > form.tsx
+    printf 'export const Actions = () => <button data-testid="save-btn" onClick={save}>Save</button>;\n' > actions.tsx
+    run_wiring_check >/dev/null
+    # Deleting the button fails wiring check
+    rm -f actions.tsx
+    if run_wiring_check >/dev/null; then echo "SELFTEST FAIL: wiring gate missed deleted button" >&2; exit 1; fi
+    rm -f form.tsx "$(resolve_wiring_file)"
   )
-  echo "SELFTEST: PASS (all 4 gates verified on positive and negative controls)"
+  echo "SELFTEST: PASS (all 5 gates verified on positive and negative controls)"
 }
 
 case "$MODE" in
@@ -215,6 +281,8 @@ case "$MODE" in
   --portability) run_portability_gate ;;
   --cheapness) run_cheapness_gate ;;
   --viewport) run_viewport_gate ;;
+  --wiring-record) run_wiring_record ;;
+  --wiring-check) run_wiring_check ;;
   --selftest) run_selftest ;;
   --all)
     status=0

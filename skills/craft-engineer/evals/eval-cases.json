@@ -1,6 +1,6 @@
 {
   "skill": "craft-engineer",
-  "version": "3.0",
+  "version": "3.1",
   "trigger_tests": {
     "should_trigger": [
       "improve codebase architecture without flattening my 3D glass HUD",
@@ -95,6 +95,16 @@
       "assertions": [
         "Applies Scan 16 (CTA <-> Next-Step match, prerequisite gating, cross-widget count invariants, icon <-> state truth, single mental model per screen, truthful backend session role badge)",
         "Sweeps sibling screens for the same class of violations and reports exact file:line findings"
+      ]
+    },
+    {
+      "id": "web-platform-floor-and-wiring-gate",
+      "mode": "deepen",
+      "prompt": "Refactor the settings form seam and scan for clickable divs, missing focus rings, and failed loads masked as empty lists.",
+      "assertions": [
+        "Runs craft-gate.sh --wiring-record before editing UI/templates and --wiring-check afterward to verify zero interactive controls disappeared",
+        "Applies Scan 2 (failed load masked as empty state) and Scan 17 (clickable divs, focus/zoom destruction, alt text, reduced motion) without violating visual-craft-lock.md",
+        "Follows the 5-rung Fix-Cost Ladder (delete -> native platform primitive -> existing token/seam -> fix value -> add new)"
       ]
     }
   ]

@@ -65,7 +65,7 @@ Keep every worker brief compact, concrete, and unambiguous:
    | `eval` | Evaluator (Read-Only) | *none (diff + live check)* | `visual-gate + full suite` |
    ```
 2. **Isolated Execution & Worktree Hygiene:** Writers work in isolated worktrees/branches so failed experiments never dirty the main working tree. After worktree teardown, verify shared `core.hooksPath` was not overwritten and ensure filesystem checkers ignore worktree directories.
-3. **Adversarial Evaluation Loop (3-Failure Circuit Breaker):** Route Generator output through the independent Evaluator. If a round fails a gate, feed only concrete, line-cited defects back to the Generator—never vague prose. If **3 consecutive rounds** fail on the same defect, **STOP** and surface plain-word options to the user.
+3. **Adversarial Evaluation Loop (Bounded Budget & 3-Failure Circuit Breaker):** Route Generator output through the independent Evaluator. For UI/live visual evaluations, enforce a tight fresh-context budget: **1 batched look (screenshots + 1-line product description) → 1 fix batch → 1 confirming look**. Feed only concrete, line-cited defects back to the Generator—never vague prose. If **3 consecutive rounds** fail on the same defect, **STOP** and surface plain-word options to the user.
 4. **Clean Integration & Wrap-Up:** Merge verified work cleanly, run the full repository verification suite once on the integrated tree, and summarize in `<10` lines.
 
 ---

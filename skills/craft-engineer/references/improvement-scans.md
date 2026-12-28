@@ -2,7 +2,7 @@
 
 When a user catches **one** violation—or asks for a sweep to tighten craft—never patch only that single line. Run a **class-wide scan** across all active pages, modules, and configs, then present a prioritized shortlist (or `BLOCKER/MAJOR/MINOR` list) so the entire codebase speaks with one clean cadence.
 
-All 16 scans below are **100% domain- and stack-agnostic** and obey `visual-craft-lock.md` (never flatten 3D glass, HUD, or bespoke spatial aesthetics).
+All 17 scans below are **100% domain- and stack-agnostic** and obey `visual-craft-lock.md` (never flatten 3D glass, HUD, or bespoke spatial aesthetics).
 
 ---
 
@@ -11,9 +11,11 @@ All 16 scans below are **100% domain- and stack-agnostic** and obey `visual-craf
 - **Compound `Thing & Thing` Headings & Parallel Grammar:** Flag split `A & B` titles, non-parallel sibling nav labels (prefer `Physical / Virtual / Network`), opaque ticker/code chips lacking spelled-out names, implementation/storage jargon in UI headers (`"SQLite-backed"`), and self-congratulatory `"Signed & Verified"` header badges.
 - **Duplicate Navigation & Labels:** Flag repeated links across header, sidebar, and footer, or duplicated badges/labels on the same screen.
 - **Leaked Inspiration Vendor Names:** Flag third-party reference/competitor product names left inside user-facing copy, tooltips, or headings.
+- **Dead-End Error Copy & Edit-at-Source:** Flag generic `"Oops! Something went wrong"` copy lacking cause + next step. When fixing user-facing text that originates from i18n/translation files, CMS entries, or config/props, update it at its source rather than hardcoding an override in the component.
 
 ## Scan 2: Truthful State & Zero-Fake-UI
-- **Fake Telemetry & Placeholder Chrome:** Flag hardcoded sparklines, static "live" counters, or decorative gauges pretending to be real metrics.
+- **Failed Load Masked as Empty State (Critical on Sight):** Flag fetch/query errors that fall through into an empty-state message (e.g., `"No items yet"`) instead of rendering a plain error state with a retry action.
+- **Fake Telemetry, Unexpiring Badges & Unverified Claims:** Flag hardcoded sparklines, static "live" counters (`"99.9%"`), unverified marketing claims (`"Trusted by 10,000+"`), hardcoded `"New"` badges with no expiry condition, and stock placeholder people (`pravatar`, `John Doe`, `Lorem ipsum`).
 - **Clean-Boot Zero-Seed Gate & Demo Pollution:** Boot against an empty temp data dir, complete first-boot setup (without `--demo`), and assert **zero** pre-seeded orgs, tenants, entities, or records—any default-seed helper (e.g., `with_default_org_*()`, `seed_default_*()`) invoked on a clean non-demo boot fails immediately. Flag hardcoded demo rows, KPI counts, RBAC grants, or fallback tenant/site slugs (`--demo` must be strictly opt-in).
 - **Catch-All Route Masking & Dead Plain-Text Entities:** Flag wildcard routes (`/{topic}/{sub}`) returning `200` placeholder pages instead of `404` (blinding dead-link checks), and table/card entity names that render as dead plain text instead of linking to their detail page.
 - **Exposed Dev / Simulation Controls:** Flag leftover debug, seed, or simulation triggers visible in normal operator surfaces.
@@ -93,6 +95,12 @@ All 16 scans below are **100% domain- and stack-agnostic** and obey `visual-craf
 - **Icon ↔ State Truth:** Never render success or completion icons (e.g., green checkmarks) on incomplete, pending, or unverified steps/items.
 - **Single Mental Model per Screen:** Flag two competing tables, views, or competing terms for the same underlying resource on one page (e.g., showing two separate tables with different nouns for the same entity).
 - **Truthful Session Role Badge:** Header/chrome role display must come directly from the authenticated backend session role—never from a 2-branch fallback ternary (e.g., `role === 'admin' ? 'Admin' : 'Owner'`) that silently mislabels other roles.
+
+## Scan 17: Web Platform & Accessibility Floor
+- **Non-Native Interactive Controls:** Flag clickable `<div>`/`<span>`/`<article>` elements with `onClick` instead of native `<button>` or `<a href>` (unreachable by keyboard and silent to screen readers).
+- **Focus & Zoom Destruction:** Flag `outline: none` without a replacement `:focus-visible` style, controls styled on `:hover` without `:focus-visible`, and viewport tags or listeners that disable zoom (`user-scalable=no`, `maximum-scale=1`).
+- **Missing Text Alternatives & Placeholder-as-Label:** Flag content images (`<img>`, `<Image>`, `<NuxtImg>`) missing `alt` text (decorative images must use `alt=""`) and form inputs relying solely on `placeholder` instead of a `<label>`.
+- **Hidden-at-Rest & Unbounded Motion:** Flag content initialized at `opacity: 0` waiting on client JS to become visible (breaks when JS fails/lags), missing `prefers-reduced-motion: reduce` fallbacks, blanket `transition-all`, and infinite decorative `animate-pulse`/`animate-bounce` on non-skeleton elements.
 
 ---
 
