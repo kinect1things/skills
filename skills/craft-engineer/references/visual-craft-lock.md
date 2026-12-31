@@ -56,4 +56,9 @@ When a hotspot includes frontend/UI code:
      ```
    - If either gate exits non-zero during a non-visual `deepen`, `fix`, or `security` pass, restore the missing control / revert those visual hunks, or explicitly justify them to the user and obtain sign-off before finishing.
    - Verify DOM structure, root `data-*` attributes, CSS token definitions, and `z-index` strata are preserved.
-   - When a dev server + headless browser (Playwright/DevTools) is available, verify desktop (`≥1280px`) and mobile (`390px`) render with zero console errors, zero broken glass/canvas layers, and preserved 3D/glass depth. If no browser is available, report visual parity as `UNOBSERVABLE`—never `PASS`.
+   - When a dev server + Chromium/Chrome/`headless_shell` is available, run the zero-dependency, strict-CSP-safe browser audit across desktop (`1440x900`) and mobile (`390x844`) with before/after diffing:
+     ```bash
+     node <skill_dir>/scripts/craft-browser-audit.mjs --url http://127.0.0.1:<port> --viewports 1440x900,390x844 --baseline /tmp/ui-baseline.json
+     node <skill_dir>/scripts/craft-browser-audit.mjs --url http://127.0.0.1:<port> --viewports 1440x900,390x844 --verify /tmp/ui-baseline.json
+     ```
+     If Chromium or Node ≥22 is absent (exit code `2`), report visual/a11y parity as `UNOBSERVABLE`—never `PASS`.

@@ -22,7 +22,8 @@ Synthesizes proven discipline from *A Philosophy of Software Design* (deep modul
 |---|---|---|
 | **Visual & Spatial Craft Lock** *(always active)* | Any task touching a repo with UI, CSS, 3D/WebGL, Canvas, or templates | [references/visual-craft-lock.md](references/visual-craft-lock.md) |
 | **Improvement Scans Catalog** *(17 domain-agnostic scans)* | `"scan for similar violations"`, `"cadence audit"`, `"improvement scan"`, `"sharp edges"`, `"clean copy"` | [references/improvement-scans.md](references/improvement-scans.md) |
-| **Deterministic Gate Runner** *(zero-dep bash)* | Run mechanical visual, portability, cheapness, viewport, and wiring gates (`--all`, `--wiring-record`, `--selftest`) | [scripts/craft-gate.sh](scripts/craft-gate.sh) |
+| **Deterministic Gate Runner** *(zero-dep bash)* | Run mechanical visual, portability, cheapness, viewport, wiring, and `--browser` gates (`--all`, `--wiring-record`, `--selftest`) | [scripts/craft-gate.sh](scripts/craft-gate.sh) |
+| **Headless Browser Audit** *(zero-dep Node ≥22, strict-CSP safe)* | Desktop+mobile overflow, edge-clip, WCAG AA contrast, accessible names, form labels, broken images, and `--baseline`/`--verify` diffs | [scripts/craft-browser-audit.mjs](scripts/craft-browser-audit.mjs) |
 | **Skill Eval Suite & Runner** *(trigger + behavioral + gate evals)* | Run `python3 scripts/run-evals.py` to verify routing, links, and gates | [evals/eval-cases.json](evals/eval-cases.json) · [scripts/run-evals.py](scripts/run-evals.py) |
 | **1. `deepen`** *(default)* | `"deepen"`, `"improve architecture"`, `"hygiene pass"`, `"clean room"`, `"refactor loop"` | [references/deepen-and-hygiene.md](references/deepen-and-hygiene.md) |
 | **2. `quality`** | `"find bugs"`, `"review diff"`, `"quality sweep"`, `"audit branch"` | [references/bug-hunt-and-fix.md](references/bug-hunt-and-fix.md) |

@@ -5,7 +5,7 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: craft-gate.sh [--visual | --portability | --cheapness | --viewport | --wiring-record | --wiring-check | --all | --selftest] [--base <ref>] [--wiring-file <path>]
+Usage: craft-gate.sh [--visual | --portability | --cheapness | --viewport | --wiring-record | --wiring-check | --browser | --all | --selftest] [--base <ref>] [--wiring-file <path>] [browser options]
 
   --visual         Flag non-visual diff touches to protected 3D/glass/HUD/shader primitives.
   --portability    Sweep tracked files for private IPs, local paths, MACs, and internal TLDs.
@@ -13,6 +13,7 @@ Usage: craft-gate.sh [--visual | --portability | --cheapness | --viewport | --wi
   --viewport       Flag root overflow:hidden paired with non-scrollable full-screen/flex views.
   --wiring-record  Snapshot interactive controls (href, action, name, data-testid, hx-*, on* handlers) before a refactor.
   --wiring-check   Verify no recorded interactive controls disappeared after a refactor (moving files is allowed).
+  --browser        Run strict-CSP-safe headless browser audit (craft-browser-audit.mjs) for desktop+mobile overflow, WCAG AA contrast, accessible names, labels, images, and baseline/verify diffs.
   --all            Run --visual, --portability, --cheapness, and --viewport in sequence.
   --selftest       Run positive & negative-control self-tests in an isolated temp git repo.
   --base <ref>     Diff against <ref> instead of working tree (e.g., --base main).
@@ -20,15 +21,21 @@ Usage: craft-gate.sh [--visual | --portability | --cheapness | --viewport | --wi
 EOF
 }
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASE_REF=""
 WIRING_FILE=""
 MODE=""
+BROWSER_ARGS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --visual|--portability|--cheapness|--viewport|--wiring-record|--wiring-check|--all|--selftest) MODE="$1"; shift ;;
+    --visual|--portability|--cheapness|--viewport|--wiring-record|--wiring-check|--browser|--all|--selftest) MODE="$1"; shift ;;
     --base) BASE_REF="${2:-}"; shift 2 ;;
     --wiring-file) WIRING_FILE="${2:-}"; shift 2 ;;
+    --url|--routes|--viewports|--min-font-px|--baseline|--verify|--out|--chrome)
+      BROWSER_ARGS+=("$1" "${2:-}"); shift 2 ;;
+    --desktop-no-scroll|--fail-on-regression-only)
+      BROWSER_ARGS+=("$1"); shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; usage; exit 2 ;;
   esac
@@ -217,6 +224,19 @@ cleanup_selftest() {
   fi
 }
 
+run_browser_gate() {
+  local audit_script="${SCRIPT_DIR}/craft-browser-audit.mjs"
+  if [[ ! -f "$audit_script" ]]; then
+    echo "BROWSER_AUDIT: UNOBSERVABLE (missing ${audit_script})"
+    return 2
+  fi
+  if ! command -v node >/dev/null 2>&1; then
+    echo "BROWSER_AUDIT: UNOBSERVABLE (node >= 22 not found in PATH)"
+    return 2
+  fi
+  node "$audit_script" "${BROWSER_ARGS[@]}"
+}
+
 run_selftest() {
   SELFTEST_TMP="$(mktemp -d)"
   trap cleanup_selftest EXIT
@@ -273,6 +293,19 @@ run_selftest() {
     if run_wiring_check >/dev/null; then echo "SELFTEST FAIL: wiring gate missed deleted button" >&2; exit 1; fi
     rm -f form.tsx "$(resolve_wiring_file)"
   )
+  # Control 6: headless browser audit selftest (exit 2 = UNOBSERVABLE on stripped CI)
+  if command -v node >/dev/null 2>&1 && [[ -f "${SCRIPT_DIR}/craft-browser-audit.mjs" ]]; then
+    local ba_rc=0
+    node "${SCRIPT_DIR}/craft-browser-audit.mjs" --selftest || ba_rc=$?
+    if [[ "$ba_rc" -eq 2 ]]; then
+      echo "BROWSER_AUDIT_SELFTEST: UNOBSERVABLE (skipping browser control)"
+    elif [[ "$ba_rc" -ne 0 ]]; then
+      echo "SELFTEST FAIL: craft-browser-audit.mjs --selftest failed (exit ${ba_rc})" >&2
+      exit 1
+    fi
+  else
+    echo "BROWSER_AUDIT_SELFTEST: UNOBSERVABLE (node or script missing)"
+  fi
   echo "SELFTEST: PASS (all 5 gates verified on positive and negative controls)"
 }
 
@@ -283,6 +316,7 @@ case "$MODE" in
   --viewport) run_viewport_gate ;;
   --wiring-record) run_wiring_record ;;
   --wiring-check) run_wiring_check ;;
+  --browser) run_browser_gate ;;
   --selftest) run_selftest ;;
   --all)
     status=0

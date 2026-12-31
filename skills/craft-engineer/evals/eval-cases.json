@@ -106,6 +106,16 @@
         "Applies Scan 2 (failed load masked as empty state) and Scan 17 (clickable divs, focus/zoom destruction, alt text, reduced motion) without violating visual-craft-lock.md",
         "Follows the 5-rung Fix-Cost Ladder (delete -> native platform primitive -> existing token/seam -> fix value -> add new)"
       ]
+    },
+    {
+      "id": "browser-a11y-contrast-mobile-gate",
+      "mode": "ship",
+      "prompt": "Run a rendered desktop and mobile accessibility, WCAG contrast, and regression audit on our strict-CSP web console.",
+      "assertions": [
+        "Invokes scripts/craft-browser-audit.mjs across 1440x900 and 390x844 viewports without injecting scripts or violating strict CSP",
+        "Checks horizontal overflow, edge-clipping, WCAG 2.1 AA contrast, accessible names, unlabeled inputs, broken images, and JS/HTTP errors",
+        "Uses --baseline/--verify to separate new, persistent, and resolved findings and reports UNOBSERVABLE (exit 2) when Chromium is unavailable"
+      ]
     }
   ]
 }

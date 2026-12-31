@@ -101,6 +101,7 @@ All 17 scans below are **100% domain- and stack-agnostic** and obey `visual-craf
 - **Focus & Zoom Destruction:** Flag `outline: none` without a replacement `:focus-visible` style, controls styled on `:hover` without `:focus-visible`, and viewport tags or listeners that disable zoom (`user-scalable=no`, `maximum-scale=1`).
 - **Missing Text Alternatives & Placeholder-as-Label:** Flag content images (`<img>`, `<Image>`, `<NuxtImg>`) missing `alt` text (decorative images must use `alt=""`) and form inputs relying solely on `placeholder` instead of a `<label>`.
 - **Hidden-at-Rest & Unbounded Motion:** Flag content initialized at `opacity: 0` waiting on client JS to become visible (breaks when JS fails/lags), missing `prefers-reduced-motion: reduce` fallbacks, blanket `transition-all`, and infinite decorative `animate-pulse`/`animate-bounce` on non-skeleton elements.
+- **Automated Rendered Audit:** Run `scripts/craft-browser-audit.mjs --url <url> --viewports 1440x900,390x844` to mechanically catch rendered WCAG AA contrast failures, empty accessible names, unlabeled form inputs, broken images, missing `alt`, tiny text, and mobile horizontal overflow under strict CSP without injecting scripts or styles.
 
 ---
 
